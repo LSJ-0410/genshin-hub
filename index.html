@@ -293,9 +293,9 @@
       border-left: 4px solid var(--gold);
       border-radius: var(--radius);
       margin-bottom: 9px;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: border-color 0.15s;
     }
-    .code-row:hover { transform: translateY(-1px); border-color: var(--border-hover); border-left-color: var(--gold); }
+    .code-row:hover { border-color: var(--border-hover); border-left-color: var(--gold); }
     .code-row.used { opacity: 0.52; border-left-color: var(--border); }
     .code-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 210px; }
     .code-check { width: 19px; height: 19px; margin-top: 3px; cursor: pointer; accent-color: var(--green); }
@@ -310,6 +310,7 @@
     .code-rewards { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
     .code-actions { display: flex; gap: 6px; align-items: center; }
 
+    /* 브리핑 카드 (본문 클릭 비활성, 하단 원문 버튼만 클릭) */
     .news-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -317,15 +318,12 @@
       border-radius: var(--radius);
       padding: 15px 16px;
       margin-bottom: 11px;
-      cursor: pointer;
       display: flex;
       gap: 14px;
       align-items: flex-start;
       justify-content: space-between;
-      transition: transform 0.16s, border-color 0.16s, background 0.16s;
       box-shadow: var(--shadow);
     }
-    .news-card:hover { transform: translateY(-2px); border-color: var(--border-hover); background: var(--surface-hover); }
     .news-card[data-cat="이벤트"] { border-left-color: var(--green); }
     .news-card[data-cat="방송"] { border-left-color: var(--purple); }
     .news-card[data-cat="리딤코드"] { border-left-color: var(--gold); }
@@ -342,27 +340,32 @@
       background: var(--surface-2);
     }
     .news-title { font-weight: 700; font-size: 0.98rem; margin: 6px 0 5px; }
-    .news-summary { font-size: 0.86rem; color: var(--text-muted); white-space: pre-line; margin-bottom: 10px; }
+    .news-summary { font-size: 0.86rem; color: var(--text-muted); white-space: pre-line; margin-bottom: 11px; }
     .news-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
     .link-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.76rem;
+      gap: 5px;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 7px;
+      padding: 5px 11px;
+      border-radius: 8px;
       text-decoration: none;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid transparent;
+      border: 1px solid rgba(99, 164, 255, 0.25);
+      cursor: pointer;
       transition: all 0.15s;
     }
-    .link-pill:hover { border-color: var(--accent); }
-    .link-pill-cafe { background: var(--green-soft); color: var(--green); }
-    .link-pill-cafe:hover { border-color: var(--green); }
+    .link-pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
 
+    /* 일정 카드 (본문 클릭 비활성, 하단 원문 버튼만 클릭) */
     .schedule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -374,14 +377,11 @@
       border-top: 3px solid var(--accent);
       border-radius: var(--radius);
       padding: 15px;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.16s, border-color 0.16s, background 0.16s;
       box-shadow: var(--shadow);
     }
-    .schedule-card:hover { transform: translateY(-2px); border-color: var(--border-hover); background: var(--surface-hover); }
     .schedule-card[data-cat="이벤트"] { border-top-color: var(--green); }
     .schedule-card[data-cat="방송"] { border-top-color: var(--purple); }
     .schedule-card[data-cat="점검"] { border-top-color: var(--red); }
@@ -583,7 +583,7 @@
 
       <div class="section-title" style="margin-top:26px;">
         <span>📰 오늘의 원신 핵심 브리핑</span>
-        <span id="todayBriefingDate" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">카드를 누르면 해당 원문 글로 바로 이동</span>
+        <span id="todayBriefingDate" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">하단 원문 버튼 클릭 시 이동</span>
       </div>
       <div id="todayBriefing"></div>
     </section>
@@ -591,7 +591,7 @@
     <section id="tab-schedule" class="panel">
       <div class="section-title">
         <span>📅 다가오는 원신 일정 (한국 시각 기준)</span>
-        <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">클릭 시 해당 공지 원문으로 바로 이동</span>
+        <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">하단 원문 버튼 클릭 시 이동</span>
       </div>
       <div id="scheduleList" class="schedule-grid"></div>
     </section>
@@ -704,22 +704,6 @@
 
     function isRealUrl(url) {
       return /^https?:\/\//i.test(String(url || "").trim());
-    }
-
-    function extractKeyword(keyword, title) {
-      const kw = String(keyword || "").trim();
-      if (kw) return kw;
-      const cleaned = String(title || "")
-        .replace(/\[[^\]]*\]|\([^)]*\)|《[^》]*》|«[^»]*»|['"“”‘’!?,.:~·]/g, " ")
-        .split(/\s+/)
-        .filter(w => w.length >= 2 && !["원신", "안내", "공지", "이벤트", "업데이트"].includes(w));
-      return cleaned.slice(0, 2).join(" ") || String(title || "").slice(0, 15);
-    }
-
-    function cafeInternalSearchUrl(keyword, title) {
-      const q = extractKeyword(keyword, title);
-      const clubId = (hubData && hubData.cafe_club_id) || "29893655";
-      return "https://cafe.naver.com/f-e/cafes/" + encodeURIComponent(clubId) + "/menus/0?viewType=L&ta=ARTICLE_COMMENT&page=1&q=" + encodeURIComponent(q);
     }
 
     function openExternal(url) {
@@ -876,15 +860,11 @@
     function buildNewsCardHtml(it) {
       const cat = escapeHtml(it.category || "이슈");
       const hasDirectUrl = isRealUrl(it.url);
-      const cafeSearch = cafeInternalSearchUrl(it.cafe_keyword, it.title);
-      const cardTarget = hasDirectUrl ? it.url : cafeSearch;
-      const isDirectCafePost = hasDirectUrl && it.url.includes("cafe.naver.com/genshin/");
-      const sourceLabel = escapeHtml(it.source_name || "원문 글");
+      const sourceLabel = escapeHtml(it.source_name || "공식");
       const imgUrl = isRealUrl(it.image) ? escapeHtml(it.image) : "";
-      const kwLabel = escapeHtml(extractKeyword(it.cafe_keyword, it.title));
 
       return `
-        <article class="news-card" data-cat="${cat}" data-url="${escapeHtml(cardTarget)}" onclick="openExternal(this.dataset.url)">
+        <article class="news-card" data-cat="${cat}">
           <div class="news-body">
             <div>
               <span class="badge badge-cat badge-cat-${cat}">${cat}</span>
@@ -892,18 +872,13 @@
             </div>
             <div class="news-title">${escapeHtml(it.title)}</div>
             <div class="news-summary">${escapeHtml(it.summary)}</div>
-            <div class="news-footer">
-              ${hasDirectUrl ? `
-                <a class="link-pill" href="${escapeHtml(it.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            ${hasDirectUrl ? `
+              <div class="news-footer">
+                <a class="link-pill" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
                   ${sourceLabel} 원문 보기 ↗
                 </a>
-              ` : ""}
-              ${!isDirectCafePost ? `
-                <a class="link-pill link-pill-cafe" href="${escapeHtml(cafeSearch)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                  ☕ 공식카페 내 '${kwLabel}' 검색 ↗
-                </a>
-              ` : ""}
-            </div>
+              </div>
+            ` : ""}
           </div>
           ${imgUrl ? `<img class="news-thumb" src="${imgUrl}" alt="공식 썸네일" loading="lazy" onerror="this.style.display='none'" />` : ""}
         </article>
@@ -924,7 +899,7 @@
       const latest = briefings[0];
       headlineEl.innerHTML = `<span>✦</span><span>${escapeHtml(latest.headline || "")}</span>`;
       headlineEl.style.display = latest.headline ? "flex" : "none";
-      document.getElementById("todayBriefingDate").textContent = (latest.updated_at || latest.date || "") + " · 클릭 시 원문 이동";
+      document.getElementById("todayBriefingDate").textContent = (latest.updated_at || latest.date || "") + " · 하단 버튼 클릭 시 이동";
 
       const items = latest.items || [];
       if (!items.length) {
@@ -945,28 +920,22 @@
       container.innerHTML = schedules.map(s => {
         const cat = escapeHtml(s.category || "일정");
         const hasDirectUrl = isRealUrl(s.url);
-        const cafeSearch = cafeInternalSearchUrl(s.cafe_keyword, s.title);
-        const cardTarget = hasDirectUrl ? s.url : cafeSearch;
-        const sourceLabel = escapeHtml(s.source_name || "원문 공지");
-        const kwLabel = escapeHtml(extractKeyword(s.cafe_keyword, s.title));
+        const sourceLabel = escapeHtml(s.source_name || "공식");
         return `
-          <article class="schedule-card" data-cat="${cat}" data-url="${escapeHtml(cardTarget)}" onclick="openExternal(this.dataset.url)">
+          <article class="schedule-card" data-cat="${cat}">
             <div>
               <span class="badge badge-cat badge-cat-${cat}">${cat}</span>
               <div class="schedule-date">${escapeHtml(s.date_kst || "일시 미정")}</div>
               <div style="font-weight:800; font-size:0.96rem; margin-bottom:6px;">${escapeHtml(s.title)}</div>
               <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">${escapeHtml(s.summary)}</div>
             </div>
-            <div class="news-footer">
-              ${hasDirectUrl ? `
-                <a class="link-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                  ${sourceLabel} 원문 ↗
+            ${hasDirectUrl ? `
+              <div class="news-footer">
+                <a class="link-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">
+                  ${sourceLabel} 원문 보기 ↗
                 </a>
-              ` : ""}
-              <a class="link-pill link-pill-cafe" href="${escapeHtml(cafeSearch)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                ☕ 카페 '${kwLabel}' ↗
-              </a>
-            </div>
+              </div>
+            ` : ""}
           </article>
         `;
       }).join("");
