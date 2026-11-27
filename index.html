@@ -1118,7 +1118,9 @@
 
       const star4List = Array.isArray(b.featured_4star) ? b.featured_4star.filter(Boolean) : [];
       const hasUrl = isRealUrl(b.url);
-      const hasImg = isRealUrl(b.image);
+      const rawImg = isRealUrl(b.image) ? b.image : "";
+      const isDuplicateImg = rawImg && banners.some((other, i) => i < currentBannerIdx && other.image === rawImg);
+      const hasImg = Boolean(rawImg && !isDuplicateImg);
       const subtitleParts = [];
       if (b.banner_title && b.banner_title !== b.featured_5star) subtitleParts.push(`「${b.banner_title}」`);
       if (b.summary) subtitleParts.push(b.summary);
