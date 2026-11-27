@@ -49,7 +49,7 @@ def diagnose_error(err_text):
     if "HTTP 403" in upper or "PERMISSION_DENIED" in upper:
         return "API 키 권한이 거부되었습니다. Google AI Studio에서 키가 정상 활성 상태인지 확인해 주세요."
     if "HTTP 404" in upper or "NOT_FOUND" in upper:
-        return "AI 모델 이름(gemini-2.5-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
+        return "AI 모델 이름(gemini-3.0-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
     if "HTTP 429" in upper or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
         return "무료 Gemini API 호출 한도를 잠시 초과했습니다. 보통 다음 자동 실행 시간에 정상 복구됩니다."
     if "TIMED OUT" in upper or "TIMEOUT" in upper or "URLERROR" in upper:
@@ -112,7 +112,7 @@ def collect_public_codes(steps):
 def call_gemini(prompt, use_search=True):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        f"gemini-3.0-flash:generateContent?key={GEMINI_API_KEY}"
     )
     gen_config = {"temperature": 0.2}
     if not use_search:
