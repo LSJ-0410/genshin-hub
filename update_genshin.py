@@ -1,0 +1,420 @@
+import os
+import sys
+import json
+import re
+import urllib.request
+import urllib.error
+from datetime import datetime, timezone, timedelta
+
+KST = timezone(timedelta(hours=9))
+DATA_FILE = "data.json"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+
+def fetch_json(url, timeout=15):
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "GenshinHubBot/1.0 (GitHub Actions)"}
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def clean_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        return ", ".join(str(v).strip() for v in value if v is not None and str(v).strip())
+    return str(value).strip()
+
+
+def record_step(steps, name, status, detail):
+    """단계별 실행 결과를 기록하고 로그에 출력"""
+    short_detail = detail[:300]
+    steps.append({
+        "name": name,
+        "status": status,   # OK | WARN | ERROR
+        "detail": short_detail
+    })
+    print(f"[{status}] {name} -> {short_detail}")
+
+
+def diagnose_error(err_text):
+    """영문 에러 메시지를 보고 추정 원인과 해결법을 한국어로 안내"""
+    msg = str(err_text)
+    upper = msg.upper()
+
+    if "GEMINI_API_KEY" in upper or "API_KEY_INVALID" in upper or "API KEY NOT VALID" in upper:
+        return "API 키가 없거나 잘못되었습니다. 깃허브 Settings > Secrets > Actions에서 GEMINI_API_KEY 값을 공백 없이 다시 입력해 주세요."
+    if "HTTP 403" in upper or "PERMISSION_DENIED" in upper:
+        return "API 키 권한이 거부되었습니다. Google AI Studio에서 키가 정상 활성 상태인지 확인해 주세요."
+    if "HTTP 404" in upper or "NOT_FOUND" in upper:
+        return "AI 모델 이름(gemini-2.5-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
+    if "HTTP 429" in upper or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
+        return "무료 Gemini API 호출 한도를 잠시 초과했습니다. 보통 다음 자동 실행 시간에 정상 복구됩니다."
+    if "TIMED OUT" in upper or "TIMEOUT" in upper or "URLERROR" in upper:
+        return "외부 서버 응답이 지연되거나 일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 실행해 보세요."
+    if "JSON" in upper or "EXPECTING VALUE" in upper:
+        return "AI가 정해진 데이터 형식(JSON)을 벗어나 응답했습니다. 다시 실행하면 대부분 정상 처리됩니다."
+    return "예상치 못한 오류가 발생했습니다. 아래 단계별 상세 메시지를 복사해서 알려주시면 바로 해결해 드립니다."
+
+
+def collect_public_codes(steps):
+    """여러 공개 원신 리딤코드 API에서 활성 코드를 교차 수집"""
+    found = {}
+
+    # 소스 1: hoyo-codes.seria.moe
+    try:
+        res = fetch_json("https://hoyo-codes.seria.moe/codes?game=genshin")
+        items = res.get("codes", []) if isinstance(res, dict) else []
+        count = 0
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            code = re.sub(r"[^A-Za-z0-9]", "", clean_text(item.get("code"))).upper()
+            if len(code) >= 6:
+                found[code] = {
+                    "code": code,
+                    "rewards": clean_text(item.get("rewards")),
+                    "source": "HoyoCodes API"
+                }
+                count += 1
+        if count > 0:
+            record_step(steps, "리딤코드 소스1 (HoyoCodes)", "OK", f"{count}개 수집 완료")
+        else:
+            record_step(steps, "리딤코드 소스1 (HoyoCodes)", "WARN", "접속은 성공했으나 수집된 코드가 0개입니다.")
+    except Exception as e:
+        record_step(steps, "리딤코드 소스1 (HoyoCodes)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
+
+    # 소스 2: api.ennead.cc
+    try:
+        res = fetch_json("https://api.ennead.cc/mihoyo/genshin/codes")
+        items = res.get("active", []) if isinstance(res, dict) else []
+        added = 0
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            code = re.sub(r"[^A-Za-z0-9]", "", clean_text(item.get("code"))).upper()
+            if len(code) >= 6 and code not in found:
+                found[code] = {
+                    "code": code,
+                    "rewards": clean_text(item.get("rewards")),
+                    "source": "Ennead API"
+                }
+                added += 1
+        record_step(steps, "리딤코드 소스2 (Ennead)", "OK", f"신규 {added}개 추가 병합 (누적 {len(found)}개)")
+    except Exception as e:
+        record_step(steps, "리딤코드 소스2 (Ennead)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
+
+    return list(found.values())
+
+
+def call_gemini(prompt, use_search=True):
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    )
+    gen_config = {"temperature": 0.2}
+    if not use_search:
+        gen_config["responseMimeType"] = "application/json"
+
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": gen_config
+    }
+    if use_search:
+        payload["tools"] = [{"google_search": {}}]
+
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"HTTP {e.code}: {err_body[:250]}")
+
+    candidates = result.get("candidates") or []
+    if not candidates:
+        raise RuntimeError(f"Gemini 응답이 비어 있습니다: {str(result)[:200]}")
+
+    parts = candidates[0].get("content", {}).get("parts") or []
+    text = "\n".join(p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text"))
+    if not text.strip():
+        raise RuntimeError("Gemini 응답 텍스트가 비어 있습니다.")
+    return text
+
+
+def extract_json(text):
+    cleaned = text.strip()
+    try:
+        return json.loads(cleaned)
+    except Exception:
+        pass
+    ticks = chr(96) * 3
+    pattern = ticks + r"(?:json)?\s*(\{.*\})\s*" + ticks
+    fence = re.search(pattern, cleaned, re.DOTALL)
+    if fence:
+        return json.loads(fence.group(1))
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        return json.loads(cleaned[start:end + 1])
+    raise ValueError("AI 응답에서 JSON 데이터를 추출하지 못했습니다.")
+
+
+def load_existing_data():
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+        except Exception:
+            pass
+    return {
+        "last_updated_kst": "",
+        "redeem_codes": [],
+        "schedules": [],
+        "briefings": [],
+        "system_status": {}
+    }
+
+
+def save_data(data):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def print_report(status_obj):
+    print("\n================ 실행 진단 리포트 ================")
+    print(f"최종 상태: {status_obj['overall']} ({status_obj['checked_at_kst']})")
+    for s in status_obj["steps"]:
+        print(f" - [{s['status']}] {s['name']}: {s['detail']}")
+    if status_obj.get("error_guide"):
+        print(f"진단 안내: {status_obj['error_guide']}")
+    print("==================================================\n")
+
+
+def main():
+    now_kst = datetime.now(KST)
+    today_str = now_kst.strftime("%Y-%m-%d")
+    now_label = now_kst.strftime("%Y-%m-%d %H:%M KST")
+
+    existing = load_existing_data()
+    steps = []
+    overall = "OK"
+    error_guide = ""
+    fatal_error = None
+
+    # 1단계: API 키 확인
+    if not GEMINI_API_KEY:
+        msg = "GEMINI_API_KEY 환경 변수가 비어 있습니다."
+        record_step(steps, "1. API 키 확인", "ERROR", msg)
+        overall = "ERROR"
+        error_guide = diagnose_error(msg)
+        existing["system_status"] = {
+            "overall": overall,
+            "checked_at_kst": now_label,
+            "steps": steps,
+            "error_guide": error_guide
+        }
+        save_data(existing)
+        print_report(existing["system_status"])
+        sys.exit(1)
+    else:
+        record_step(steps, "1. API 키 확인", "OK", f"정상 인식됨 (길이 {len(GEMINI_API_KEY)}자)")
+
+    # 2단계: 공개 리딤코드 API 교차 수집
+    public_codes = collect_public_codes(steps)
+    if any(s["status"] == "WARN" for s in steps):
+        overall = "WARNING"
+
+    # 3단계: Gemini AI 웹 검색 + 요약
+    prompt = f"""
+현재 한국 시각은 {now_label} 입니다.
+당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 자동 브리핑 비서입니다.
+
+구글 검색을 활용해 최신 정보를 확인하고, 아래 수집된 공개 API 리딤코드 목록과 교차 검증하여 한국 유저 기준으로 빠짐없이 정리해 주세요.
+
+[자동 수집된 활성 리딤코드 후보]
+{json.dumps(public_codes, ensure_ascii=False)}
+
+다음 항목을 반드시 검색해서 반영하세요:
+1. 현재 사용 가능한 모든 원신 리딤코드 (위 목록 + 최근 7일 내 새로 풀린 특별 방송/이벤트/웹이벤트 코드 포함, 만료된 코드는 제외, 보상 내용은 자연스러운 한국어로 번역 예: 원석 x60, 모험가의 경험 x5)
+2. 다가오는 주요 일정 (한국 시각 KST 기준: 특별 방송, 버전 업데이트/점검, 픽업 종료, 마감 임박 이벤트 등 3~6개)
+3. 오늘의 원신 핵심 이슈 브리핑 (공식 공지, 신규 이벤트, 특별 방송 소식, 한국/해외 주요 화제 등 3~6개)
+
+반드시 마크다운 코드블록 없이 순수 JSON 형식만 출력하세요. 다른 설명 문장은 절대 쓰지 마세요.
+{{
+  "redeem_codes": [
+    {{
+      "code": "영문대문자숫자코드",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "신규 / 특별방송 / 상시 등 짧은 설명",
+      "is_new": true
+    }}
+  ],
+  "schedules": [
+    {{
+      "title": "일정 제목",
+      "date_kst": "YYYY-MM-DD HH:MM KST 또는 기간",
+      "category": "방송 | 점검 | 이벤트 | 픽업",
+      "summary": "핵심 내용 한 줄 요약"
+    }}
+  ],
+  "briefing": {{
+    "headline": "오늘 원신 핵심 한 줄 요약",
+    "items": [
+      {{
+        "category": "리딤코드 | 공식공지 | 이벤트 | 방송 | 이슈",
+        "title": "소식 제목",
+        "summary": "한국 유저 기준 핵심 내용 2~3줄 요약",
+        "importance": "높음 | 보통"
+      }}
+    ]
+  }}
+}}
+"""
+
+    parsed = None
+    try:
+        raw = call_gemini(prompt, use_search=True)
+        parsed = extract_json(raw)
+        if not isinstance(parsed, dict):
+            raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
+        record_step(steps, "3. Gemini AI 분석 (웹 검색)", "OK", "최신 검색 및 한국어 요약 성공")
+    except Exception as e1:
+        record_step(steps, "3. Gemini AI 분석 (웹 검색)", "WARN", f"실패하여 기본 모드로 재시도 ({type(e1).__name__}: {e1})")
+        overall = "WARNING"
+        try:
+            raw = call_gemini(prompt, use_search=False)
+            parsed = extract_json(raw)
+            if not isinstance(parsed, dict):
+                raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
+            record_step(steps, "3-1. Gemini AI 분석 (기본 모드)", "OK", "기본 모드로 요약 복구 성공")
+            error_guide = "실시간 웹 검색 연동이 일시 실패하여 기본 모드로 대체 실행되었습니다. 수집된 공개 API 코드는 정상 반영됩니다."
+        except Exception as e2:
+            record_step(steps, "3-1. Gemini AI 분석 (기본 모드)", "ERROR", f"최종 실패 ({type(e2).__name__}: {e2})")
+            overall = "ERROR"
+            fatal_error = str(e2)
+            error_guide = diagnose_error(f"{e1} / {e2}")
+
+    # 4단계: 데이터 병합 및 저장 (AI 실패 시에도 기존 데이터는 유지하고 오류 상태만 기록)
+    if parsed is not None:
+        prev_code_map = {
+            c["code"]: c
+            for c in existing.get("redeem_codes", [])
+            if isinstance(c, dict) and c.get("code")
+        }
+        merged_codes = []
+        seen = set()
+
+        ai_codes = parsed.get("redeem_codes")
+        if not isinstance(ai_codes, list):
+            ai_codes = []
+
+        combined_sources = [c for c in ai_codes if isinstance(c, dict)] + [
+            {
+                "code": c["code"],
+                "rewards": c["rewards"] or "보상 정보 확인",
+                "note": "자동 수집",
+                "is_new": True
+            }
+            for c in public_codes
+        ]
+
+        for item in combined_sources:
+            code = re.sub(r"[^A-Za-z0-9]", "", clean_text(item.get("code"))).upper()
+            if len(code) < 6 or code in seen:
+                continue
+            seen.add(code)
+            prev = prev_code_map.get(code)
+            rewards = clean_text(item.get("rewards")) or (prev.get("rewards") if prev else "") or "보상 확인"
+            note = clean_text(item.get("note")) or (prev.get("note") if prev else "") or "활성 코드"
+            added_date = (prev.get("added_date") if prev else "") or today_str
+            merged_codes.append({
+                "code": code,
+                "rewards": rewards,
+                "note": note,
+                "added_date": added_date,
+                "is_new": bool(item.get("is_new", False)) if not prev else (added_date == today_str)
+            })
+
+        if not merged_codes and existing.get("redeem_codes"):
+            merged_codes = existing["redeem_codes"]
+
+        briefings = existing.get("briefings", [])
+        if not isinstance(briefings, list):
+            briefings = []
+
+        briefing_data = parsed.get("briefing")
+        if isinstance(briefing_data, dict):
+            raw_items = briefing_data.get("items")
+            clean_items = []
+            if isinstance(raw_items, list):
+                for it in raw_items:
+                    if isinstance(it, dict):
+                        clean_items.append({
+                            "category": clean_text(it.get("category")) or "이슈",
+                            "title": clean_text(it.get("title")) or "제목 없음",
+                            "summary": clean_text(it.get("summary")),
+                            "importance": clean_text(it.get("importance")) or "보통"
+                        })
+            new_briefing = {
+                "date": today_str,
+                "updated_at": now_label,
+                "headline": clean_text(briefing_data.get("headline")) or f"{today_str} 원신 브리핑",
+                "items": clean_items
+            }
+            briefings = [b for b in briefings if isinstance(b, dict) and b.get("date") != today_str]
+            briefings.insert(0, new_briefing)
+            briefings = briefings[:60]
+
+        raw_schedules = parsed.get("schedules")
+        if isinstance(raw_schedules, list) and raw_schedules:
+            schedules = [
+                {
+                    "title": clean_text(s.get("title")) or "일정",
+                    "date_kst": clean_text(s.get("date_kst")) or "일시 미정",
+                    "category": clean_text(s.get("category")) or "이벤트",
+                    "summary": clean_text(s.get("summary"))
+                }
+                for s in raw_schedules if isinstance(s, dict)
+            ]
+        else:
+            schedules = existing.get("schedules", [])
+
+        existing["last_updated_kst"] = now_label
+        existing["redeem_codes"] = merged_codes
+        existing["schedules"] = schedules
+        existing["briefings"] = briefings
+        record_step(
+            steps,
+            "4. 데이터 저장",
+            "OK",
+            f"리딤코드 {len(merged_codes)}개, 일정 {len(schedules)}개, 브리핑 {len(briefings)}일치 저장"
+        )
+    else:
+        record_step(steps, "4. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지 (오류 진단 정보만 기록)")
+
+    existing["system_status"] = {
+        "overall": overall,
+        "checked_at_kst": now_label,
+        "steps": steps,
+        "error_guide": error_guide
+    }
+    save_data(existing)
+    print_report(existing["system_status"])
+
+    if fatal_error:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
