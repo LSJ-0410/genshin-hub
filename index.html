@@ -718,12 +718,8 @@
 
     function cafeInternalSearchUrl(keyword, title) {
       const q = extractKeyword(keyword, title);
-      const clubId = hubData && hubData.cafe_club_id;
-      if (clubId) {
-        // 원신 공식 네이버 카페 내부 직접 검색 (로그인된 회원이면 카페 안에서 바로 검색 결과 표시)
-        return "https://m.cafe.naver.com/ca-fe/web/cafes/" + encodeURIComponent(clubId) + "/search/all?q=" + encodeURIComponent(q);
-      }
-      return "https://search.naver.com/search.naver?where=article&query=" + encodeURIComponent("원신 공식카페 " + q);
+      const clubId = (hubData && hubData.cafe_club_id) || "29893655";
+      return "https://cafe.naver.com/f-e/cafes/" + encodeURIComponent(clubId) + "/menus/0?viewType=L&ta=ARTICLE_COMMENT&page=1&q=" + encodeURIComponent(q);
     }
 
     function openExternal(url) {
