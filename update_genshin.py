@@ -322,7 +322,7 @@ def collect_pickup_calendar(steps, now_kst):
 
 
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 본문 내 기원1·기원2 이미지 모두 추출"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 본문 내 모든 이미지 추출"""
     collected = []
     seen_ids = set()
     headers = {
@@ -725,7 +725,7 @@ def main():
             "characters": b["characters"],
             "period_text": b["period_text"],
             "end_iso": b["end_iso"],
-            "image_count": len(b.get("images") or [])
+            "images": b.get("images") or []
         })
     for wp in wish_posts:
         ref_map[wp["ref_id"]] = {
@@ -743,7 +743,7 @@ def main():
             "date_kst": wp["date_kst"],
             "title": wp["title"],
             "detail_text": wp.get("detail_text") or wp.get("desc", ""),
-            "image_count": len(wp.get("images") or [])
+            "images": wp.get("images") or []
         })
 
     candidate_models = discover_gemini_models(steps, preferred_model=existing.get("active_model", ""))
@@ -757,7 +757,7 @@ def main():
 [1. 실시간 활성 리딤코드]
 {json.dumps(public_codes, ensure_ascii=False)}
 
-[2. 캐릭터 픽업 기원 후보 (캘린더 및 HoYoLAB 공식 기원 공지 본문)]
+[2. 캐릭터 픽업 기원 후보 (캘린더 및 HoYoLAB 공식 기원 공지 본문·이미지 목록)]
 {json.dumps(pickup_candidates, ensure_ascii=False)}
 
 [3. 실시간 수집된 원신 공식 공지·이벤트·뉴스 (고유번호 ref_id 포함)]
@@ -768,6 +768,7 @@ def main():
    - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(1기원, 2기원, 묶음 기원 등)을 공지 본문에 등장한 순서대로 1~3개 선별하세요.
    - **무기 기원('신의 주조', '무기 이벤트 기원', 'Epitome Invocation')은 절대 포함하지 마세요.**
    - 이미 종료된 이전 픽업 기원도 제외하세요.
+   - 각 배너 항목에 `chosen_image`를 넣을 때는 위 [2]의 `images` 배열에 실제로 들어 있는 이미지 URL 중 해당 캐릭터(1기원/2기원) 배너에 맞는 URL을 서로 겹치지 않게 선택하세요.
    - `end_iso`: 한국 시각(KST, +09:00) 기준 정확한 기원 종료 시각을 `YYYY-MM-DDTHH:MM:SS+09:00` 형식으로 기재하세요. 확인 불가하면 `""`.
 2. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요. 없는 코드는 지어내지 마세요.
 3. briefing.items: 위 [3]에서 한국 유저에게 중요한 소식 5~8개를 선별해 2~3줄로 요약하고, 근거 글의 `ref_id`를 정확히 기재하세요.
@@ -784,7 +785,8 @@ def main():
       "featured_4star": ["4성 캐릭1", "4성 캐릭2", "4성 캐릭3"],
       "period_text": "YYYY-MM-DD ~ YYYY-MM-DD HH:MM KST",
       "end_iso": "YYYY-MM-DDTHH:MM:SS+09:00",
-      "summary": "캐릭터 원소·특징 한 줄 소개"
+      "summary": "캐릭터 원소·특징 한 줄 소개",
+      "chosen_image": "선택한 배너 이미지 URL"
     }}
   ],
   "redeem_codes": [
@@ -879,9 +881,15 @@ def main():
                 end_iso = clean_text(b.get("end_iso")) or meta.get("end_iso", "")
                 period_text = clean_text(b.get("period_text")) or meta.get("period_text", "")
 
-                candidate_imgs = list(meta.get("images") or [])
+                candidate_imgs = []
+                ai_img = sanitize_url(b.get("chosen_image"))
+                if ai_img:
+                    candidate_imgs.append(ai_img)
+                for u in (meta.get("images") or []):
+                    if u and u not in candidate_imgs:
+                        candidate_imgs.append(u)
                 if meta.get("image") and meta["image"] not in candidate_imgs:
-                    candidate_imgs.insert(0, meta["image"])
+                    candidate_imgs.append(meta["image"])
 
                 if star5 and wish_posts:
                     for wp in wish_posts:
@@ -889,7 +897,7 @@ def main():
                             if not post_url and wp.get("url"):
                                 post_url = wp["url"]
                             for u in (wp.get("images") or []):
-                                if u not in candidate_imgs:
+                                if u and u not in candidate_imgs:
                                     candidate_imgs.append(u)
 
                 img_url = ""
