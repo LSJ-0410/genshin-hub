@@ -6,24 +6,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="원신 허브" />
-  <meta name="theme-color" content="#141720" />
+  <meta name="theme-color" content="#12151e" />
   <title>원신 데일리 허브</title>
   <style>
     :root {
-      --bg: #12151e;
+      --bg: #11141d;
       --bg-glow: radial-gradient(circle at 15% 0%, rgba(92, 138, 255, 0.16), transparent 45%),
-                 radial-gradient(circle at 85% 5%, rgba(235, 190, 98, 0.11), transparent 40%);
-      --surface: #1a1e2a;
-      --surface-2: #212636;
+                 radial-gradient(circle at 85% 5%, rgba(235, 190, 98, 0.12), transparent 40%);
+      --surface: rgba(25, 30, 42, 0.88);
+      --surface-solid: #191e2a;
+      --surface-2: rgba(33, 38, 54, 0.92);
       --surface-hover: #262c3e;
-      --border: #2c3347;
-      --border-hover: #465272;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(140, 175, 255, 0.35);
       --text: #eef1f7;
-      --text-muted: #9aa3b8;
+      --text-muted: #9ca6bc;
       --accent: #63a4ff;
       --accent-soft: rgba(99, 164, 255, 0.15);
       --gold: #f0c268;
-      --gold-soft: rgba(240, 194, 104, 0.15);
+      --gold-soft: rgba(240, 194, 104, 0.16);
       --green: #3fb950;
       --green-soft: rgba(63, 185, 80, 0.15);
       --purple: #b58cff;
@@ -33,25 +34,28 @@
       --red: #ff6b6b;
       --red-soft: rgba(255, 107, 107, 0.16);
       --radius: 13px;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --ambient-opacity: 0.26;
     }
 
     body.light {
-      --bg: #f5f7fb;
+      --bg: #f4f6fb;
       --bg-glow: radial-gradient(circle at 15% 0%, rgba(56, 128, 255, 0.10), transparent 45%),
                  radial-gradient(circle at 85% 5%, rgba(230, 165, 50, 0.09), transparent 40%);
-      --surface: #ffffff;
-      --surface-2: #f0f3f9;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(240, 243, 249, 0.95);
       --surface-hover: #edf2fb;
-      --border: #e1e6f0;
-      --border-hover: #b8c6e0;
+      --border: rgba(25, 38, 70, 0.1);
+      --border-hover: rgba(37, 99, 235, 0.35);
       --text: #1f2633;
       --text-muted: #657085;
       --accent: #2563eb;
       --accent-soft: rgba(37, 99, 235, 0.10);
       --gold: #b4730b;
       --gold-soft: rgba(234, 179, 8, 0.14);
-      --shadow: 0 4px 14px rgba(18, 32, 68, 0.06);
+      --shadow: 0 4px 16px rgba(18, 32, 68, 0.07);
+      --ambient-opacity: 0.16;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,6 +68,38 @@
       line-height: 1.55;
       min-height: 100vh;
       padding-bottom: 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 현재 픽업 배너 연동 은은한 상단 블러 배경 */
+    .ambient-bg {
+      position: fixed;
+      top: -40px;
+      left: -40px;
+      right: -40px;
+      height: 520px;
+      background-size: cover;
+      background-position: center 20%;
+      filter: blur(52px) saturate(1.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -2;
+      transition: opacity 0.6s ease, background-image 0.5s ease;
+    }
+    .ambient-bg.ready { opacity: var(--ambient-opacity); }
+    .ambient-fade {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 540px;
+      background: linear-gradient(180deg, rgba(17, 20, 29, 0.25) 0%, var(--bg) 96%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    body.light .ambient-fade {
+      background: linear-gradient(180deg, rgba(244, 246, 251, 0.3) 0%, var(--bg) 96%);
     }
 
     .container {
@@ -73,10 +109,12 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
@@ -86,10 +124,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .title-wrap h1 {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       display: flex;
@@ -98,9 +136,9 @@
     }
     .title-star { color: var(--gold); }
     .meta-time {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .header-actions {
       display: flex;
@@ -108,27 +146,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 13px;
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .stat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); }
-    .stat-value { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
-    .stat-gold { color: var(--gold); }
-    .stat-blue { color: var(--accent); }
-    .stat-purple { color: var(--purple); }
 
     .quick-links {
       display: flex;
@@ -143,7 +160,7 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: var(--bg);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
@@ -158,6 +175,249 @@
       color: var(--accent);
       transform: translateY(-1px);
     }
+
+    /* 현재 픽업 캐릭터 쇼케이스 */
+    .pickup-showcase {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .pickup-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7.2;
+      min-height: 215px;
+      max-height: 340px;
+      background: linear-gradient(135deg, #1b2236, #252c44);
+      overflow: hidden;
+    }
+    .pickup-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.5s ease, opacity 0.3s ease;
+    }
+    .pickup-stage:hover .pickup-img {
+      transform: scale(1.02);
+    }
+    .pickup-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 13, 22, 0.52) 0%,
+        rgba(10, 13, 22, 0.10) 40%,
+        rgba(10, 13, 22, 0.88) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px;
+      color: #fff;
+    }
+    .pickup-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pickup-phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 19, 32, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(240, 194, 104, 0.48);
+      color: #f6d283;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .pickup-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 19, 32, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .pickup-timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+    .pickup-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pickup-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .pickup-5star {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .star-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5c869, #d99426);
+      color: #1a1204;
+      text-shadow: none;
+    }
+    .pickup-subtitle {
+      font-size: 0.84rem;
+      color: rgba(240, 244, 255, 0.88);
+      margin-top: 3px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+    .pickup-4star-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .star4-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(181, 140, 255, 0.25);
+      border: 1px solid rgba(196, 165, 255, 0.45);
+      color: #ece0ff;
+    }
+    .pickup-official-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .pickup-official-btn:hover {
+      background: rgba(99, 164, 255, 0.85);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* 픽업 전환 바 */
+    .pickup-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .pickup-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .pickup-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .pickup-tab:hover { border-color: var(--gold); color: var(--text); }
+    .pickup-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .pickup-arrows {
+      display: flex;
+      gap: 5px;
+    }
+    .arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .arrow-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 요약 스탯 바 */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      box-shadow: var(--shadow);
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); }
+    .stat-value { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+    .stat-gold { color: var(--gold); }
+    .stat-blue { color: var(--accent); }
+    .stat-purple { color: var(--purple); }
 
     .btn {
       background: var(--surface-2);
@@ -205,6 +465,7 @@
       overflow-x: auto;
       padding: 4px;
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 18px;
@@ -310,7 +571,7 @@
     .code-rewards { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
     .code-actions { display: flex; gap: 6px; align-items: center; }
 
-    /* 브리핑 카드 (본문 클릭 비활성, 하단 원문 버튼만 클릭) */
+    /* 브리핑 카드 (좌측 하단 원문 버튼만 클릭) */
     .news-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -365,7 +626,7 @@
       transform: translateY(-1px);
     }
 
-    /* 일정 카드 (본문 클릭 비활성, 하단 원문 버튼만 클릭) */
+    /* 일정 카드 (좌측 하단 원문 버튼만 클릭) */
     .schedule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -408,7 +669,7 @@
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .input, .select {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -447,7 +708,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -456,7 +717,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--bg);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 14px;
       max-width: 540px;
@@ -476,7 +737,7 @@
     .diag-step {
       padding: 9px 11px;
       border-radius: 9px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       margin-bottom: 8px;
       font-size: 0.84rem;
@@ -490,7 +751,7 @@
       font-size: 0.85rem;
       margin-bottom: 12px;
     }
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 0.9rem; }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 0.9rem; }
     .toast {
       position: fixed;
       bottom: 22px;
@@ -510,6 +771,9 @@
     .toast.show { opacity: 1; }
 
     @media (max-width: 600px) {
+      .pickup-stage { aspect-ratio: 16 / 10.5; min-height: 225px; }
+      .pickup-5star { font-size: 1.12rem; }
+      .pickup-overlay { padding: 12px 13px; }
       .news-card { flex-direction: column-reverse; }
       .news-thumb { width: 100%; height: 150px; }
       .stats-row { gap: 7px; }
@@ -519,6 +783,10 @@
   </style>
 </head>
 <body>
+  <!-- 현재 픽업 캐릭터 연동 은은한 배경 블러 -->
+  <div class="ambient-bg" id="ambientBg"></div>
+  <div class="ambient-fade"></div>
+
   <div class="container">
     <header class="hero">
       <div class="header-top">
@@ -533,21 +801,6 @@
         </div>
       </div>
 
-      <div class="stats-row">
-        <div class="stat-card" onclick="switchTab('home')">
-          <div class="stat-label">미사용 리딤코드</div>
-          <div class="stat-value stat-gold" id="statUnused">-</div>
-        </div>
-        <div class="stat-card" onclick="switchTab('home')">
-          <div class="stat-label">오늘의 핵심 이슈</div>
-          <div class="stat-value stat-blue" id="statIssues">-</div>
-        </div>
-        <div class="stat-card" onclick="switchTab('schedule')">
-          <div class="stat-label">다가오는 일정</div>
-          <div class="stat-value stat-purple" id="statSchedules">-</div>
-        </div>
-      </div>
-
       <div class="quick-links">
         <a class="qlink" href="https://cafe.naver.com/genshin" target="_blank" rel="noopener">☕ 공식 네이버 카페 ↗</a>
         <a class="qlink" href="https://www.hoyolab.com/circles/2/27/official?page_type=27&page_sort=news" target="_blank" rel="noopener">🌟 HoYoLAB 공지 ↗</a>
@@ -557,6 +810,24 @@
         <a class="qlink" href="https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=ko-kr" target="_blank" rel="noopener">🗺️ 티바트 맵 ↗</a>
       </div>
     </header>
+
+    <!-- 현재 진행 중인 캐릭터 픽업 기원 쇼케이스 (무기 기원 제외) -->
+    <section id="pickupShowcase" class="pickup-showcase" style="display:none;"></section>
+
+    <div class="stats-row">
+      <div class="stat-card" onclick="switchTab('home')">
+        <div class="stat-label">미사용 리딤코드</div>
+        <div class="stat-value stat-gold" id="statUnused">-</div>
+      </div>
+      <div class="stat-card" onclick="switchTab('home')">
+        <div class="stat-label">오늘의 핵심 이슈</div>
+        <div class="stat-value stat-blue" id="statIssues">-</div>
+      </div>
+      <div class="stat-card" onclick="switchTab('schedule')">
+        <div class="stat-label">다가오는 일정</div>
+        <div class="stat-value stat-purple" id="statSchedules">-</div>
+      </div>
+    </div>
 
     <nav class="tabs">
       <button class="tab-btn active" data-tab="home">리딤코드 & 브리핑</button>
@@ -621,12 +892,12 @@
 
       <div class="quick-prompts">
         <button class="chip" onclick="askQuick('지금 안 쓴 리딤코드랑 보상 요약해줘')">안 쓴 리딤코드 요약</button>
-        <button class="chip" onclick="askQuick('이번 주에 놓치면 안 되는 원신 일정 알려줘')">놓치면 안 되는 일정</button>
+        <button class="chip" onclick="askQuick('지금 픽업 캐릭터랑 종료 일정 정리해줘')">현재 픽업 일정 정리</button>
         <button class="chip" onclick="askQuick('오늘 원신 주요 이슈 핵심만 3줄로 정리해줘')">오늘 이슈 3줄 정리</button>
       </div>
 
       <div id="chatBox" class="chat-box">
-        <div class="msg msg-ai">안녕하세요! 현재 수집된 원신 리딤코드·공식 공지·일정을 바탕으로 궁금한 점을 바로 물어보실 수 있습니다.</div>
+        <div class="msg msg-ai">안녕하세요! 현재 수집된 원신 픽업 기원·리딤코드·공식 공지·일정을 바탕으로 궁금한 점을 바로 물어보실 수 있습니다.</div>
       </div>
 
       <div class="chat-input-row">
@@ -692,6 +963,8 @@
     let hubData = null;
     let codeFilter = "unused";
     let chatHistory = [];
+    let currentBannerIdx = 0;
+    let countdownTimerId = null;
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -766,6 +1039,134 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    /* --- 캐릭터 픽업 쇼케이스 + 실시간 카운트다운 + 배경 블러 연동 --- */
+    function formatRemaining(endIso, fallbackPeriod) {
+      if (!endIso) return fallbackPeriod || "현재 픽업 진행 중";
+      const targetMs = Date.parse(endIso);
+      if (Number.isNaN(targetMs)) return fallbackPeriod || "현재 픽업 진행 중";
+
+      const diff = targetMs - Date.now();
+      if (diff <= 0) return "기원 종료 · 다음 업데이트 대기";
+
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+
+      if (days > 0) {
+        return `종료까지 ${days}일 ${pad(hours)}시간 ${pad(mins)}분 ${pad(secs)}초`;
+      }
+      return `종료 임박 ${pad(hours)}시간 ${pad(mins)}분 ${pad(secs)}초`;
+    }
+
+    function updateAmbientBackground(imageUrl) {
+      const bgEl = document.getElementById("ambientBg");
+      if (isRealUrl(imageUrl)) {
+        const safeCssUrl = imageUrl.replace(/"/g, "%22");
+        bgEl.style.backgroundImage = `url("${safeCssUrl}")`;
+        bgEl.classList.add("ready");
+      } else {
+        bgEl.classList.remove("ready");
+      }
+    }
+
+    function selectBanner(idx) {
+      const banners = (hubData && hubData.pickup_banners) || [];
+      if (!banners.length) return;
+      currentBannerIdx = ((idx % banners.length) + banners.length) % banners.length;
+      renderPickupShowcase();
+    }
+
+    function renderPickupShowcase() {
+      const box = document.getElementById("pickupShowcase");
+      const banners = (hubData && hubData.pickup_banners) || [];
+
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+
+      if (!banners.length) {
+        box.style.display = "none";
+        updateAmbientBackground("");
+        return;
+      }
+
+      if (currentBannerIdx >= banners.length) currentBannerIdx = 0;
+      const b = banners[currentBannerIdx];
+      updateAmbientBackground(b.image);
+
+      const star4List = Array.isArray(b.featured_4star) ? b.featured_4star.filter(Boolean) : [];
+      const hasUrl = isRealUrl(b.url);
+      const hasImg = isRealUrl(b.image);
+      const subtitleParts = [];
+      if (b.banner_title && b.banner_title !== b.featured_5star) subtitleParts.push(`「${b.banner_title}」`);
+      if (b.summary) subtitleParts.push(b.summary);
+
+      const controlsHtml = banners.length > 1 ? `
+        <div class="pickup-controls">
+          <div class="pickup-tabs">
+            ${banners.map((item, idx) => `
+              <button class="pickup-tab ${idx === currentBannerIdx ? "active" : ""}" onclick="selectBanner(${idx})">
+                <span>✦</span>
+                <span>${escapeHtml(item.featured_5star || item.banner_title || ("캐릭터 기원 " + (idx + 1)))}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="pickup-arrows">
+            <button class="arrow-btn" onclick="selectBanner(${currentBannerIdx - 1})" title="이전 픽업">‹</button>
+            <button class="arrow-btn" onclick="selectBanner(${currentBannerIdx + 1})" title="다음 픽업">›</button>
+          </div>
+        </div>
+      ` : "";
+
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="pickup-stage">
+          ${hasImg ? `<img class="pickup-img" src="${escapeHtml(b.image)}" alt="${escapeHtml(b.featured_5star)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+          <div class="pickup-overlay">
+            <div class="pickup-top-bar">
+              <span class="pickup-phase-pill">✦ ${escapeHtml(b.phase_label || "캐릭터 이벤트 기원")}</span>
+              <span class="pickup-timer-pill">
+                <span class="pickup-timer-dot"></span>
+                <span id="pickupCountdown">${escapeHtml(formatRemaining(b.end_iso, b.period_text))}</span>
+              </span>
+            </div>
+            <div class="pickup-bottom-bar">
+              <div class="pickup-info">
+                <div class="pickup-5star">
+                  <span class="star-tag">★5 PICK UP</span>
+                  <span>${escapeHtml(b.featured_5star || b.banner_title)}</span>
+                </div>
+                ${subtitleParts.length ? `<div class="pickup-subtitle">${escapeHtml(subtitleParts.join(" · "))}</div>` : ""}
+                ${star4List.length ? `
+                  <div class="pickup-4star-row">
+                    ${star4List.map(c => `<span class="star4-chip">★4 ${escapeHtml(c)}</span>`).join("")}
+                  </div>
+                ` : ""}
+              </div>
+              ${hasUrl ? `
+                <a class="pickup-official-btn" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">
+                  공식 기원 안내 ↗
+                </a>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+        ${controlsHtml}
+      `;
+
+      if (b.end_iso) {
+        countdownTimerId = setInterval(() => {
+          const el = document.getElementById("pickupCountdown");
+          if (el) el.textContent = formatRemaining(b.end_iso, b.period_text);
+        }, 1000);
+      }
+    }
+
+    /* --- 리딤코드 --- */
     function setCodeFilter(filter) {
       codeFilter = filter;
       document.querySelectorAll("[data-code-filter]").forEach(btn => {
@@ -880,7 +1281,7 @@
               </div>
             ` : ""}
           </div>
-          ${imgUrl ? `<img class="news-thumb" src="${imgUrl}" alt="공식 썸네일" loading="lazy" onerror="this.style.display='none'" />` : ""}
+          ${imgUrl ? `<img class="news-thumb" src="${imgUrl}" alt="공식 썸네일" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" />` : ""}
         </article>
       `;
     }
@@ -1118,6 +1519,7 @@
       const usedArr = Array.from(getUsedSet());
       const contextData = hubData ? {
         last_updated_kst: hubData.last_updated_kst,
+        pickup_banners: hubData.pickup_banners || [],
         redeem_codes: (hubData.redeem_codes || []).map(c => ({
           ...c,
           used_by_me: usedArr.includes(c.code)
@@ -1183,6 +1585,7 @@
         hubData = await res.json();
         document.getElementById("lastUpdated").textContent =
           "최근 자동 업데이트: " + (hubData.last_updated_kst || "기록 없음");
+        renderPickupShowcase();
         updateStats();
         renderCodes();
         renderTodayBriefing();
@@ -1192,6 +1595,7 @@
         renderDiagnostics(null);
       } catch (err) {
         document.getElementById("lastUpdated").textContent = "초기 데이터 대기 중";
+        renderPickupShowcase();
         updateStats();
         renderCodes();
         renderTodayBriefing();
