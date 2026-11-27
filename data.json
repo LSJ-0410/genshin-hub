@@ -1,61 +1,61 @@
 {
-  "last_updated_kst": "2026-11-28 04:40 KST",
+  "last_updated_kst": "2026-11-28 04:55 KST",
   "redeem_codes": [
     {
       "code": "PJ2KEBRAYSRM",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "최신 버전 리딤코드",
-      "added_date": "2026-11-28",
-      "is_new": true
-    },
-    {
-      "code": "QYJWFB784MFL",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "신규 이벤트 리딤코드",
-      "added_date": "2026-11-28",
-      "is_new": true
-    },
-    {
-      "code": "ARCHONSANSWERS",
-      "rewards": "원석 x40, 영웅의 경험 x3, 모라 x30,000",
-      "note": "웹 이벤트 / 특별 보상",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "POYMANSXF877",
-      "rewards": "원석 x20, 복제 지오드 x160",
       "note": "신규 리딤코드",
       "added_date": "2026-11-28",
       "is_new": true
     },
     {
       "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선국수 x5, 절운고추 닭고기 볶음 x5",
-      "note": "육성 재료 및 음식 패키지",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 마반 정제용 광석 x5, 생선 국수 x5, 절운고추 닭고기무침 x5",
+      "note": "육성 재화 및 요리 리딤코드",
       "added_date": "2026-11-28",
-      "is_new": false
+      "is_new": true
+    },
+    {
+      "code": "QYJWFB784MFL",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "원석 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
+    },
+    {
+      "code": "ARCHONSANSWERS",
+      "rewards": "원석 x40, 영웅의 경험 x3, 모라 x30,000",
+      "note": "특별 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
+    },
+    {
+      "code": "POYMANSXF877",
+      "rewards": "원석 x20, 구현의 수정 x160",
+      "note": "원석 및 재화 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
     },
     {
       "code": "QYJWQVRI39BE",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 지원 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
-      "is_new": false
+      "is_new": true
     },
     {
       "code": "QYJW21ZVV5Z8",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 지원 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
-      "is_new": false
+      "is_new": true
     },
     {
       "code": "QYJW92K1DS3X",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 지원 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
-      "is_new": false
+      "is_new": true
     },
     {
       "code": "AZHGG7H2ZQZS",
@@ -67,60 +67,95 @@
   ],
   "schedules": [
     {
-      "title": "현재 버전 메인 이벤트 마감",
-      "date_kst": "2026-12-01 04:59 KST",
+      "title": "「별세계 메모리얼」 웹이벤트",
+      "date_kst": "2026-11-27 ~ 2026-12-08 04:59 KST",
       "category": "이벤트",
-      "summary": "진행 중인 메인 테마 이벤트 종료 및 훈장/원석 보상 수령 마감"
+      "summary": "웹이벤트 임무 완료 시 구현의 수정, 별바다 세계 아이템 등 보상 획득",
+      "url": "https://www.hoyolab.com/article/47579095",
+      "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "현재 픽업 기원 종료",
-      "date_kst": "2026-12-01 18:59 KST",
+      "title": "「투지 포착」 촬영 도전 이벤트",
+      "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
+      "category": "이벤트",
+      "summary": "필드 내 재미있는 촬영 미션을 수행하고 보상 획득",
+      "url": "https://www.hoyolab.com/article/47558481",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "7.2 버전 천재 칼럼 공모전",
+      "date_kst": "2026-11-04 ~ 2026-12-15 23:59 KST",
+      "category": "이벤트",
+      "summary": "별세계 스테이지 후기 공유 시 원석 및 찬란한 쐐기석 획득 기회",
+      "url": "https://www.hoyolab.com/article/47313870",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "자백 & 린네아 이벤트 기원",
+      "date_kst": "2026-11-24 19:00 KST ~ 진행 중",
       "category": "픽업",
-      "summary": "현재 캐릭터 및 무기 이벤트 기원 마감 시간 주의"
-    },
-    {
-      "title": "다음 버전 특별 방송",
-      "date_kst": "2026-12-04 21:00 KST",
-      "category": "방송",
-      "summary": "차기 버전 신규 캐릭터, 스토리 및 300원석 리딤코드 공개 예정"
-    },
-    {
-      "title": "다음 버전 업데이트 점검",
-      "date_kst": "2026-12-16 07:00 KST",
-      "category": "점검",
-      "summary": "신규 버전 업데이트를 위한 약 5시간 서버 점검 예정"
+      "summary": "신규 5성 바위 원소 캐릭터 「자백」 및 「린네아」 획득 확률 증가",
+      "url": "https://www.hoyolab.com/article/47529570",
+      "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
     {
       "date": "2026-11-28",
-      "updated_at": "2026-11-28 04:40 KST",
-      "headline": "11월 말 원석 리딤코드 업데이트 및 메인 이벤트 마감 임박 브리핑",
+      "updated_at": "2026-11-28 04:55 KST",
+      "headline": "신규 웹이벤트 「별세계 메모리얼」 및 인게임 촬영 이벤트 「투지 포착」 진행 중!",
       "items": [
         {
-          "category": "리딤코드",
-          "title": "신규 원석 리딤코드 배포 안내",
-          "summary": "PJ2KEBRAYSRM, QYJWFB784MFL 등 원석을 포함한 신규 리딤코드가 추가되었습니다. 유효기간 만료 전 우편함으로 수령하세요.",
-          "importance": "높음"
+          "category": "이벤트",
+          "title": "웹이벤트 「별세계 메모리얼」 한정 오픈",
+          "summary": "11월 27일부터 12월 8일까지 진행되는 웹이벤트입니다. 기간 내 웹페이지 임무를 완료하면 구현의 수정과 「별바다 세계」 아이템 등 보상을 수령할 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47579095",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/26/0/0ee3d0023308c6f5a943f832649be10a_2187563357163375824.png"
         },
         {
           "category": "이벤트",
-          "title": "버전 메인 이벤트 마감 임박",
-          "summary": "현재 진행 중인 버전 메인 이벤트가 곧 종료됩니다. 미수령한 원석 및 교환소 보상 항목을 점검하시기 바랍니다.",
-          "importance": "높음"
+          "title": "「투지 포착」 촬영 도전 이벤트 시작",
+          "summary": "모험 등급 Lv.20 이상 및 지정 마신 임무를 완료한 여행자가 참여할 수 있는 촬영 이벤트입니다. 스네즈나야 모험 노트 연계 미션을 풀며 원석 보상을 노려볼 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47558481",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/24/a58365b36552d2a7687406804907c755_3008554181742531176.png"
         },
         {
-          "category": "방송",
-          "title": "차기 버전 특별 방송 일보",
-          "summary": "곧 다가올 신규 버전 프리뷰 특별 방송을 통해 원석 300개 리딤코드와 신규 콘텐츠 정보가 공개될 예정입니다.",
-          "importance": "보통"
+          "category": "공식공지",
+          "title": "바위 원소 신규 캐릭터 「자백」 & 「린네아」 기원 진행",
+          "summary": "7.2 버전 신규 바위 원소 캐릭터 「자백」과 「린네아」의 이벤트 기원이 활성화되어 있습니다. 심층 탐구 공지를 통해 각 캐릭터의 메커니즘과 배경 설정을 확인할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47529570",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/20/0/1f8c684714236e6bc07e1294d8121065_6765993265513299026.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "7.2 버전 충전센터 공유 이벤트 2회차",
+          "summary": "HoYoverse 공식 충전센터 첫 결제 시 원석 300개 획득 및 8% 보너스 특전이 제공되며, 홍보 이미지와 링크를 공유해 추가 보상에 응모할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47546927",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/23/c4fed2b5d525ff982f8dab299f69ef0e_4549009715091371065.jpg"
+        },
+        {
+          "category": "이슈",
+          "title": "원신 이용자 53만 명 참여 '원신 숲' 조성 성료",
+          "summary": "호요버스와 유저들이 참여한 걸음 기부 캠페인을 통해 한강에 '원신 숲'이 조성되었습니다. 게임 IP와 유저 연대가 선한 영향력으로 이어진 모범적인 사회공헌 사례로 평가받고 있습니다.",
+          "importance": "보통",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42SzRnTDByU1h4RVVVSVh6c0VmQmkwVmpMeXhzclRNcU5Td0tZZy1QWUdtX2FwckpQdUFhUXdpeVJaeDRxekExSk1rY1ZOMWVsazFISGUtZUxnZU03b1JXaA?oc=5",
+          "source_name": "뉴스1",
+          "image": ""
         }
       ]
     }
   ],
   "system_status": {
-    "overall": "WARNING",
-    "checked_at_kst": "2026-11-28 04:40 KST",
+    "overall": "OK",
+    "checked_at_kst": "2026-11-28 04:55 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -138,37 +173,47 @@
         "detail": "신규 3개 추가 병합 (누적 9개)"
       },
       {
+        "name": "2-3. 원신 공식 공지·이벤트 (HoYoLAB)",
+        "status": "OK",
+        "detail": "최신 공식 글 14개 및 원문 링크 확보"
+      },
+      {
+        "name": "2-4. 한국 원신 최신 뉴스 (RSS)",
+        "status": "OK",
+        "detail": "기사 8개 수집 완료"
+      },
+      {
         "name": "3. AI 모델 자동 탐색",
         "status": "OK",
-        "detail": "후보 24개 발견 (우선순위: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite)"
+        "detail": "후보 24개 (우선: gemini-3.5-flash, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash-lite)"
+      },
+      {
+        "name": "4. 모델 스킵 (gemini-3.5-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
       },
       {
         "name": "4. 모델 스킵 (gemini-3.8-flash)",
         "status": "WARN",
-        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
       },
       {
         "name": "4. 모델 스킵 (gemini-3.7-flash)",
         "status": "WARN",
-        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
+        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
       },
       {
-        "name": "4. 모델 스킵 (gemini-3.6-flash)",
-        "status": "WARN",
-        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
-      },
-      {
-        "name": "4. Gemini AI 분석 (gemini-3.5-flash 기본모드)",
+        "name": "4. Gemini AI 분석 (gemini-3.6-flash)",
         "status": "OK",
-        "detail": "기본 모드로 요약 성공"
+        "detail": "실시간피드 요약 모드 성공"
       },
       {
         "name": "5. 데이터 저장",
         "status": "OK",
-        "detail": "사용 모델: gemini-3.5-flash / 리딤코드 9개, 일정 4개, 브리핑 1일치 저장"
+        "detail": "모델: gemini-3.6-flash / 리딤코드 9개, 공식글 14개 기반 브리핑 저장"
       }
     ],
-    "error_guide": "실시간 웹 검색 연동이 일시 실패하여 기본 모드로 대체 실행되었습니다. 수집된 공개 API 코드는 정상 반영됩니다."
+    "error_guide": ""
   },
-  "active_model": "gemini-3.5-flash"
+  "active_model": "gemini-3.6-flash"
 }
