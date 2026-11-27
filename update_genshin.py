@@ -59,7 +59,6 @@ def is_weapon_banner(*texts):
 
 
 def parse_to_kst_dt(val):
-    """유닉스 타임스탬프(초/밀리초) 또는 날짜 문자열을 KST datetime으로 변환"""
     if val is None or val == "":
         return None
     if isinstance(val, (int, float)):
@@ -95,7 +94,7 @@ def parse_to_kst_dt(val):
 
 
 def extract_hoyolab_content(raw_content):
-    """HoYoLAB 게시글 본문(JSON 구조 또는 HTML)에서 텍스트와 삽입 이미지를 함께 추출"""
+    """HoYoLAB 게시글 본문에서 텍스트와 삽입된 모든 이미지 URL을 순서대로 추출"""
     if not raw_content:
         return "", []
     text_parts = []
@@ -113,12 +112,17 @@ def extract_hoyolab_content(raw_content):
                     text_parts.append(ins)
                 elif isinstance(ins, dict):
                     img = sanitize_url(ins.get("image"))
-                    if img:
+                    if img and img not in images:
                         images.append(img)
             cleaned = re.sub(r"\s+", " ", "".join(text_parts)).strip()
             return cleaned[:1000], images
     except Exception:
         pass
+
+    # HTML 형태인 경우 img src도 추출
+    for m in re.findall(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_str, re.IGNORECASE):
+        if m not in images:
+            images.append(m)
 
     cleaned = re.sub(r"<[^>]+>", " ", raw_str)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
@@ -202,7 +206,6 @@ def collect_public_codes(steps):
 
 
 def collect_pickup_calendar(steps, now_kst):
-    """실시간 기원 캘린더(Ennead)에서 현재 진행 중인 캐릭터 픽업 배너 수집 (무기 기원 제외)"""
     active_banners = []
     try:
         res = fetch_json("https://api.ennead.cc/mihoyo/genshin/calendar", timeout=15)
@@ -237,7 +240,6 @@ def collect_pickup_calendar(steps, now_kst):
             if is_weapon_banner(title, btype):
                 continue
 
-            # 기원/배너 항목만 선별 (events 배열에 일반 이벤트가 섞인 경우 구분)
             looks_like_wish = (
                 "wish" in btype.lower()
                 or "banner" in btype.lower()
@@ -252,7 +254,6 @@ def collect_pickup_calendar(steps, now_kst):
             start_dt = parse_to_kst_dt(item.get("start_time") or item.get("start") or item.get("begin_time"))
             end_dt = parse_to_kst_dt(item.get("end_time") or item.get("end"))
 
-            # 종료된 기원이나 아직 시작 전 기원은 제외
             if end_dt and end_dt < now_kst:
                 continue
             if start_dt and start_dt > now_kst + timedelta(hours=12):
@@ -272,6 +273,7 @@ def collect_pickup_calendar(steps, now_kst):
                 "period_text": period_str,
                 "end_iso": end_dt.isoformat() if end_dt else "",
                 "image": img,
+                "images": [img] if img else [],
                 "url": sanitize_url(item.get("url") or item.get("link")),
                 "source_name": "실시간 기원 캘린더"
             })
@@ -287,7 +289,7 @@ def collect_pickup_calendar(steps, now_kst):
 
 
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 기원 공지 상세 본문 확보"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 기원 공지 내 모든 배너 이미지 확보"""
     collected = []
     seen_ids = set()
     headers = {
@@ -323,14 +325,18 @@ def collect_hoyolab_official(steps):
                 except Exception:
                     dt_str = ""
 
-                img_url = ""
+                # 게시글의 모든 이미지를 순서대로 수집
+                all_imgs = []
                 image_list = entry.get("image_list") or []
-                if isinstance(image_list, list) and image_list:
-                    first_img = image_list[0]
-                    if isinstance(first_img, dict):
-                        img_url = sanitize_url(first_img.get("url"))
-                if not img_url:
-                    img_url = sanitize_url(post.get("cover"))
+                if isinstance(image_list, list):
+                    for img_obj in image_list:
+                        if isinstance(img_obj, dict):
+                            u = sanitize_url(img_obj.get("url"))
+                            if u and u not in all_imgs:
+                                all_imgs.append(u)
+                cover_url = sanitize_url(post.get("cover"))
+                if cover_url and cover_url not in all_imgs:
+                    all_imgs.append(cover_url)
 
                 desc = clean_text(post.get("desc")) or clean_text(post.get("content"))
                 desc_text, _ = extract_hoyolab_content(desc)
@@ -344,7 +350,8 @@ def collect_hoyolab_official(steps):
                     "created_ts": int(created_ts) if str(created_ts).isdigit() else 0,
                     "url": f"https://www.hoyolab.com/article/{post_id}",
                     "source_name": "HoYoLAB 공식",
-                    "image": img_url
+                    "image": all_imgs[0] if all_imgs else "",
+                    "images": all_imgs
                 })
         except Exception as e:
             print(f"[HoYoLAB type={news_type}] 스킵: {e}")
@@ -364,11 +371,11 @@ def collect_hoyolab_official(steps):
             "date_kst": item["date_kst"],
             "url": item["url"],
             "source_name": item["source_name"],
-            "image": item["image"]
+            "image": item["image"],
+            "images": list(item["images"])
         }
         result.append(entry)
 
-        # 캐릭터 기원 관련 공식 공지 판별 (무기 기원 제외)
         title = entry["title"]
         is_wish_post = (
             ("기원" in title or "확률 UP" in title or "확률 up" in title.lower())
@@ -377,7 +384,7 @@ def collect_hoyolab_official(steps):
         if is_wish_post and len(wish_posts) < 6:
             wish_posts.append(entry)
 
-    # 기원 공지는 상세 본문을 추가 조회해 정확한 종료 일시와 5성/4성 캐릭터 정보 확보
+    # 기원 공지는 본문 전체를 조회해 기원1·기원2 이미지 모두 순서대로 확보
     enriched_cnt = 0
     for wp in wish_posts:
         try:
@@ -389,8 +396,14 @@ def collect_hoyolab_official(steps):
                 wp["detail_text"] = full_text[:900]
                 wp["desc"] = full_text[:450]
                 enriched_cnt += 1
-            if not wp["image"] and extra_imgs:
-                wp["image"] = extra_imgs[0]
+            if extra_imgs:
+                merged = list(wp["images"])
+                for u in extra_imgs:
+                    if u not in merged:
+                        merged.append(u)
+                wp["images"] = merged
+                if not wp["image"]:
+                    wp["image"] = merged[0]
         except Exception as e:
             print(f"[HoYoLAB getPostFull {wp['post_id']}] 스킵: {e}")
 
@@ -427,7 +440,8 @@ def collect_korean_news_rss(steps):
                     "url": link,
                     "date_kst": pub_date,
                     "source_name": source_name or "뉴스",
-                    "image": ""
+                    "image": "",
+                    "images": []
                 })
         if items:
             record_step(steps, "2-5. 한국 원신 최신 뉴스 (RSS)", "OK", f"기사 {len(items)}개 수집 완료")
@@ -628,13 +642,14 @@ def main():
 
     has_live_feeds = bool(official_posts or news_items or calendar_banners)
 
-    # ref_id -> 실제 원문 메타데이터 매핑 (검증된 이미지 & 원문 URL만 허용)
+    # ref_id -> 실제 원문 메타데이터 매핑 (다중 이미지 리스트 포함)
     ref_map = {}
     for b in calendar_banners:
         ref_map[b["ref_id"]] = {
             "url": b["url"],
             "source_name": b["source_name"],
             "image": b["image"],
+            "images": b.get("images") or ([b["image"]] if b["image"] else []),
             "title": b["title"],
             "end_iso": b["end_iso"],
             "period_text": b["period_text"]
@@ -647,6 +662,7 @@ def main():
             "url": src["url"],
             "source_name": src["source_name"],
             "image": src.get("image", ""),
+            "images": src.get("images") or ([src["image"]] if src.get("image") else []),
             "title": src["title"],
             "end_iso": "",
             "period_text": ""
@@ -660,7 +676,6 @@ def main():
             "desc": src.get("desc", "")
         })
 
-    # 기원 후보 데이터 (캘린더 + HoYoLAB 기원 공지 상세 본문)
     pickup_candidates = []
     for b in calendar_banners:
         pickup_candidates.append({
@@ -670,32 +685,31 @@ def main():
             "characters": b["characters"],
             "period_text": b["period_text"],
             "end_iso": b["end_iso"],
-            "has_image": bool(b["image"])
+            "image_count": len(b.get("images") or [])
         })
     for wp in wish_posts:
-        # wish_posts가 official_posts[:25] 밖에 있을 수 있으므로 ref_map 보장
-        if wp["ref_id"] not in ref_map:
-            ref_map[wp["ref_id"]] = {
-                "url": wp["url"],
-                "source_name": wp["source_name"],
-                "image": wp.get("image", ""),
-                "title": wp["title"],
-                "end_iso": "",
-                "period_text": ""
-            }
+        ref_map[wp["ref_id"]] = {
+            "url": wp["url"],
+            "source_name": wp["source_name"],
+            "image": wp.get("image", ""),
+            "images": wp.get("images") or ([wp["image"]] if wp.get("image") else []),
+            "title": wp["title"],
+            "end_iso": "",
+            "period_text": ""
+        }
         pickup_candidates.append({
             "ref_id": wp["ref_id"],
             "source": "HoYoLAB 공식 기원 공지",
             "date_kst": wp["date_kst"],
             "title": wp["title"],
             "detail_text": wp.get("detail_text") or wp.get("desc", ""),
-            "has_image": bool(wp["image"])
+            "image_count": len(wp.get("images") or [])
         })
 
     # 3단계: 모델 탐색
     candidate_models = discover_gemini_models(steps, preferred_model=existing.get("active_model", ""))
 
-    # 4단계: Gemini AI 분석 (현재 진행 중인 캐릭터 픽업 + 리딤코드 + 브리핑 + 일정)
+    # 4단계: Gemini AI 분석
     prompt = f"""
 현재 한국 시각은 {now_label} 입니다.
 당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 데일리 허브 편집자입니다.
@@ -713,12 +727,11 @@ def main():
 
 매우 중요한 작성 규칙:
 1. pickup_banners (가장 중요):
-   - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(전반기/후반기 캐릭터 픽업, 묶음 기원 등)만 1~3개 선별하세요.
+   - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(캐릭터 이벤트 기원 1, 캐릭터 이벤트 기원 2, 묶음 기원)만 1~3개 선별하세요.
    - **무기 기원('신의 주조', '무기 이벤트 기원', 'Epitome Invocation')은 절대 포함하지 마세요.**
    - 이미 종료된 이전 픽업 기원도 제외하세요.
-   - 반드시 `has_image`가 true인 항목의 `ref_id`를 연결해 배너 사진이 표시되게 하세요.
-   - `end_iso`: 한국 시각(KST, +09:00) 기준 정확한 기원 종료 시각을 `YYYY-MM-DDTHH:MM:SS+09:00` 형식으로 기재하세요 (예: `2026-12-01T15:59:59+09:00`). 본문에서 정확한 종료 일시를 확인할 수 없으면 빈 문자열 `""`로 두세요.
-   - 하나의 통합 공지 글에 캐릭터 픽업 2개가 함께 적혀 있다면, 같은 `ref_id`를 써서 2개의 항목으로 나누어 정리해도 됩니다.
+   - 하나의 통합 공지 글에 캐릭터 픽업 2개가 함께 적혀 있다면, 공지 본문에 나온 순서대로(기원 1 -> 기원 2) 같은 `ref_id`를 써서 2개의 항목으로 나누어 정리하세요.
+   - `end_iso`: 한국 시각(KST, +09:00) 기준 정확한 기원 종료 시각을 `YYYY-MM-DDTHH:MM:SS+09:00` 형식으로 기재하세요. 확인 불가하면 `""`.
 2. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요. 없는 코드는 지어내지 마세요.
 3. briefing.items: 위 [3]에서 한국 유저에게 중요한 소식 5~8개를 선별해 2~3줄로 요약하고, 근거 글의 `ref_id`를 정확히 기재하세요.
 4. schedules: 위 [3]에 실제 근거 글이 있는 진행 중/예정 일정 4~6개를 정리하고, 근거 글의 `ref_id`를 기재하세요. 근거 없는 일정은 지어내지 마세요.
@@ -809,10 +822,10 @@ def main():
 
     # 5단계: 데이터 검증 및 저장
     if parsed is not None:
-        # 5-1. 캐릭터 픽업 배너 정제 (무기 기원 이중 차단 + 검증된 이미지/원문 매핑)
         raw_banners = parsed.get("pickup_banners")
         final_banners = []
         seen_banner_keys = set()
+        used_banner_images = set()
 
         if isinstance(raw_banners, list):
             for b in raw_banners:
@@ -826,22 +839,35 @@ def main():
 
                 rid = clean_text(b.get("ref_id")).upper()
                 meta = ref_map.get(rid) or {}
-                img_url = meta.get("image", "")
                 post_url = meta.get("url", "")
                 end_iso = clean_text(b.get("end_iso")) or meta.get("end_iso", "")
                 period_text = clean_text(b.get("period_text")) or meta.get("period_text", "")
 
-                # 이미지가 비어 있거나 HoYoLAB 원문 링크가 비어 있으면 관련 기원 공지에서 보강
-                if (not img_url or not post_url) and wish_posts:
+                # 같은 ref_id(통합 공지)를 공유할 때 기원1/기원2가 서로 다른 이미지를 받도록 순서대로 배정
+                candidate_imgs = list(meta.get("images") or [])
+                if meta.get("image") and meta["image"] not in candidate_imgs:
+                    candidate_imgs.insert(0, meta["image"])
+
+                # 다른 기원 공지에 해당 캐릭터 전용 글이 있으면 그 이미지도 후보에 추가
+                if star5 and wish_posts:
                     for wp in wish_posts:
-                        if star5 and (star5 in wp["title"] or star5 in wp.get("detail_text", "")):
-                            if not img_url and wp.get("image"):
-                                img_url = wp["image"]
+                        if star5 in wp["title"] or star5 in wp.get("detail_text", ""):
                             if not post_url and wp.get("url"):
                                 post_url = wp["url"]
-                            break
+                            for u in (wp.get("images") or []):
+                                if u not in candidate_imgs:
+                                    candidate_imgs.append(u)
 
-                # 종료 시각이 명백히 지난 배너는 스킵
+                img_url = ""
+                for u in candidate_imgs:
+                    if u not in used_banner_images:
+                        img_url = u
+                        break
+                if not img_url and candidate_imgs:
+                    img_url = candidate_imgs[0]
+                if img_url:
+                    used_banner_images.add(img_url)
+
                 end_dt = parse_to_kst_dt(end_iso)
                 if end_dt and end_dt < now_kst - timedelta(hours=1):
                     continue
@@ -867,7 +893,6 @@ def main():
                     "url": post_url
                 })
 
-        # AI가 배너를 비웠을 경우를 대비한 자동 안전장치 (수집된 기원 후보에서 직접 구성)
         if not final_banners:
             for cb in calendar_banners[:2]:
                 final_banners.append({
@@ -897,7 +922,7 @@ def main():
 
         final_banners = final_banners[:4]
 
-        # 5-2. 리딤코드 병합
+        # 리딤코드 병합
         prev_code_map = {
             c["code"]: c
             for c in existing.get("redeem_codes", [])
@@ -940,7 +965,7 @@ def main():
         if not merged_codes and existing.get("redeem_codes"):
             merged_codes = existing["redeem_codes"]
 
-        # 5-3. 브리핑 저장
+        # 브리핑 저장
         briefings = existing.get("briefings", [])
         if not isinstance(briefings, list):
             briefings = []
@@ -976,7 +1001,7 @@ def main():
             briefings.insert(0, new_briefing)
             briefings = briefings[:60]
 
-        # 5-4. 일정 저장
+        # 일정 저장
         raw_schedules = parsed.get("schedules")
         if isinstance(raw_schedules, list) and raw_schedules:
             schedules = []
@@ -1009,7 +1034,7 @@ def main():
             steps,
             "5. 데이터 저장",
             "OK",
-            f"모델: {used_model} / 픽업 배너 {len(final_banners)}개, 리딤코드 {len(merged_codes)}개, 일정 {len(schedules)}건 저장"
+            f"모델: {used_model} / 픽업 배너 {len(final_banners)}개(고유 이미지 {len(used_banner_images)}장), 리딤코드 {len(merged_codes)}개 저장"
         )
     else:
         record_step(steps, "5. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지")
