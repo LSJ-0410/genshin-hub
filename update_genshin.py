@@ -18,16 +18,6 @@ EXCLUDED_MODEL_KEYWORDS = (
     "imagen", "nano", "learnlm", "vision"
 )
 
-DEFAULT_URLS = {
-    "리딤코드": "https://genshin.hoyoverse.com/ko/gift",
-    "방송": "https://www.youtube.com/@GenshinImpact_KR",
-    "공식공지": "https://www.hoyolab.com/circles/2/27/official?page_type=27&page_sort=news",
-    "이벤트": "https://www.hoyolab.com/circles/2/27/official?page_type=27&page_sort=events",
-    "점검": "https://genshin.hoyoverse.com/ko/news",
-    "픽업": "https://cafe.naver.com/genshin",
-    "이슈": "https://cafe.naver.com/genshin",
-}
-
 
 def fetch_bytes(url, headers=None, timeout=15):
     req_headers = {
@@ -57,6 +47,15 @@ def sanitize_url(url, fallback=""):
     if u.startswith("https://") or u.startswith("http://"):
         return u
     return fallback
+
+
+def make_short_keyword(title):
+    """카페 내부 검색이 잘 걸리도록 제목에서 불필요한 괄호/기호를 제거해 핵심 2어절 추출"""
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|《[^》]*》|«[^»]*»|「|」|『|』|['\"“”‘’!?,.:~·]", " ", clean_text(title))
+    words = [w for w in s.split() if len(w) >= 2 and w not in ("원신", "안내", "공지", "이벤트", "업데이트", "진행", "개최")]
+    if words:
+        return " ".join(words[:2])
+    return clean_text(title)[:15]
 
 
 def record_step(steps, name, status, detail):
@@ -136,7 +135,7 @@ def collect_public_codes(steps):
 
 
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/정보 직접 수집 (실제 링크+썸네일 확보)"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/정보 폭넓게 수집 (진행중 픽업·이벤트 원문 확보)"""
     collected = []
     seen_ids = set()
     headers = {
@@ -153,7 +152,7 @@ def collect_hoyolab_official(steps):
 
     for news_type, label in type_map:
         try:
-            url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=6&type={news_type}"
+            url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=15&type={news_type}"
             res = fetch_json(url, headers=headers, timeout=15)
             items = res.get("data", {}).get("list", []) if isinstance(res, dict) else []
             for entry in items:
@@ -186,7 +185,6 @@ def collect_hoyolab_official(steps):
                 desc = re.sub(r"\s+", " ", desc).strip()[:280]
 
                 collected.append({
-                    "id": post_id,
                     "category": label,
                     "title": subject,
                     "desc": desc,
@@ -200,26 +198,111 @@ def collect_hoyolab_official(steps):
             print(f"[HoYoLAB type={news_type}] 스킵: {e}")
 
     collected.sort(key=lambda x: x.get("created_ts", 0), reverse=True)
-    result = [
-        {k: v for k, v in item.items() if k != "created_ts"}
-        for item in collected[:14]
-    ]
+    result = []
+    for idx, item in enumerate(collected[:25], start=1):
+        clean_item = {k: v for k, v in item.items() if k != "created_ts"}
+        clean_item["ref_id"] = f"H{idx}"
+        result.append(clean_item)
+
     if result:
-        record_step(steps, "2-3. 원신 공식 공지·이벤트 (HoYoLAB)", "OK", f"최신 공식 글 {len(result)}개 및 원문 링크 확보")
+        record_step(steps, "2-3. 원신 공식 공지·이벤트 (HoYoLAB)", "OK", f"최신 공식 원문 {len(result)}개 확보 (진행중 이벤트·기원 포함)")
     else:
         record_step(steps, "2-3. 원신 공식 공지·이벤트 (HoYoLAB)", "WARN", "공식 글 목록을 가져오지 못했습니다.")
     return result
 
 
+def collect_naver_official_cafe(steps, saved_club_id=""):
+    """원신 공식 네이버 카페(cafe.naver.com/genshin) clubId 확보 및 공식 공지 글 수집 시도"""
+    club_id = clean_text(saved_club_id)
+    cafe_headers = {
+        "Referer": "https://cafe.naver.com/genshin",
+        "Origin": "https://cafe.naver.com"
+    }
+
+    # 1) clubId 자동 조회
+    if not club_id:
+        try:
+            gate = fetch_json(
+                "https://apis.naver.com/cafe-web/cafe2/CafeGateInfo.json?cluburl=genshin",
+                headers=cafe_headers,
+                timeout=12
+            )
+            cid = gate.get("message", {}).get("result", {}).get("cafeInfoView", {}).get("cafeId")
+            if cid:
+                club_id = str(cid)
+        except Exception:
+            pass
+
+    if not club_id:
+        try:
+            html = fetch_bytes("https://cafe.naver.com/genshin", timeout=12).decode("utf-8", errors="ignore")
+            m = re.search(r'(?:g_sClubId\s*=\s*"|clubid=)(\d{6,10})', html, re.IGNORECASE)
+            if m:
+                club_id = m.group(1)
+        except Exception:
+            pass
+
+    # 2) 공식 게시판 글 직접 수집 시도 (가능한 경우 정확한 글번호 URL 확보)
+    cafe_posts = []
+    if club_id:
+        try:
+            list_url = (
+                "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json"
+                f"?search.clubid={club_id}&search.page=1&userDisplay=30&search.boardtype=L"
+            )
+            res = fetch_json(list_url, headers=cafe_headers, timeout=12)
+            raw_list = res.get("message", {}).get("result", {}).get("articleList", [])
+            official_menu_kw = ("공지", "이벤트", "업데이트", "안내", "소식", "방송", "개발자", "기원")
+            idx = 0
+            for item in raw_list:
+                if not isinstance(item, dict):
+                    continue
+                aid = clean_text(item.get("articleId"))
+                subject = clean_text(item.get("subject"))
+                menu_name = clean_text(item.get("menuName"))
+                writer = clean_text(item.get("writerNickname"))
+                is_notice = bool(item.get("notice")) or any(k in menu_name for k in official_menu_kw) or ("페이몬" in writer) or ("GM" in writer.upper())
+                if not aid or not subject or not is_notice:
+                    continue
+                idx += 1
+                ts = item.get("writeDateTimestamp") or 0
+                try:
+                    dt_str = datetime.fromtimestamp(int(ts) / 1000, tz=KST).strftime("%Y-%m-%d %H:%M KST")
+                except Exception:
+                    dt_str = ""
+                cafe_posts.append({
+                    "ref_id": f"C{idx}",
+                    "category": "공식공지" if "공지" in menu_name else ("이벤트" if "이벤트" in menu_name else "소식"),
+                    "title": subject,
+                    "desc": f"[{menu_name}] {subject}",
+                    "date_kst": dt_str,
+                    "url": f"https://cafe.naver.com/genshin/{aid}",
+                    "source_name": "공식 네이버 카페",
+                    "image": sanitize_url(item.get("representImage"))
+                })
+                if len(cafe_posts) >= 8:
+                    break
+        except Exception as e:
+            print(f"[Naver Cafe 글목록] 스킵: {e}")
+
+    if club_id and cafe_posts:
+        record_step(steps, "2-4. 공식 네이버 카페 연동", "OK", f"카페 ID({club_id}) 확인 및 공식 글 {len(cafe_posts)}개 직접 링크 확보")
+    elif club_id:
+        record_step(steps, "2-4. 공식 네이버 카페 연동", "OK", f"카페 ID({club_id}) 확보 -> 카페 내부 바로 검색 링크 활성화")
+    else:
+        record_step(steps, "2-4. 공식 네이버 카페 연동", "WARN", "카페 ID 자동 조회 실패 (해외 서버 제한 가능성)")
+
+    return club_id, cafe_posts
+
+
 def collect_korean_news_rss(steps):
-    """구글 뉴스 한국어 원신 최신 기사 RSS 수집 (실제 기사 링크 확보)"""
     items = []
     try:
         q = urllib.parse.quote("원신")
         url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
         raw_xml = fetch_bytes(url, timeout=15)
         root = ET.fromstring(raw_xml)
-        for item in root.findall("./channel/item")[:8]:
+        for idx, item in enumerate(root.findall("./channel/item")[:8], start=1):
             title = clean_text(item.findtext("title"))
             link = sanitize_url(item.findtext("link"))
             pub_date = clean_text(item.findtext("pubDate"))
@@ -227,17 +310,19 @@ def collect_korean_news_rss(steps):
             source_name = clean_text(source_el.text) if source_el is not None else "뉴스"
             if title and link:
                 items.append({
+                    "ref_id": f"N{idx}",
                     "title": title,
                     "url": link,
-                    "date": pub_date,
-                    "source_name": source_name or "뉴스"
+                    "date_kst": pub_date,
+                    "source_name": source_name or "뉴스",
+                    "image": ""
                 })
         if items:
-            record_step(steps, "2-4. 한국 원신 최신 뉴스 (RSS)", "OK", f"기사 {len(items)}개 수집 완료")
+            record_step(steps, "2-5. 한국 원신 최신 뉴스 (RSS)", "OK", f"기사 {len(items)}개 수집 완료")
         else:
-            record_step(steps, "2-4. 한국 원신 최신 뉴스 (RSS)", "WARN", "수집된 기사가 없습니다.")
+            record_step(steps, "2-5. 한국 원신 최신 뉴스 (RSS)", "WARN", "수집된 기사가 없습니다.")
     except Exception as e:
-        record_step(steps, "2-4. 한국 원신 최신 뉴스 (RSS)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
+        record_step(steps, "2-5. 한국 원신 최신 뉴스 (RSS)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
     return items
 
 
@@ -276,7 +361,6 @@ def discover_gemini_models(steps, preferred_model=""):
 
         candidates.sort(key=rank_model, reverse=True)
 
-        # 이전에 성공했던 모델이 있으면 최우선으로 올려 빠른 실행 유도
         if preferred_model:
             pref_full = preferred_model if preferred_model.startswith("models/") else f"models/{preferred_model}"
             if pref_full in candidates:
@@ -372,6 +456,7 @@ def load_existing_data():
     return {
         "last_updated_kst": "",
         "active_model": "",
+        "cafe_club_id": "",
         "redeem_codes": [],
         "schedules": [],
         "briefings": [],
@@ -423,43 +508,58 @@ def main():
     else:
         record_step(steps, "1. API 키 확인", "OK", f"정상 인식됨 (길이 {len(GEMINI_API_KEY)}자)")
 
-    # 2단계: 실시간 데이터 수집 (리딤코드 + 공식 공지/이벤트 + 최신 뉴스)
+    # 2단계: 실시간 데이터 수집
     public_codes = collect_public_codes(steps)
     official_posts = collect_hoyolab_official(steps)
+    cafe_club_id, cafe_posts = collect_naver_official_cafe(steps, saved_club_id=existing.get("cafe_club_id", ""))
     news_items = collect_korean_news_rss(steps)
-    has_live_feeds = bool(official_posts or news_items)
 
-    # 실제 수집된 URL/이미지 매핑 (AI가 임의로 가짜 링크를 만들지 못하게 검증용)
-    valid_url_to_meta = {}
-    for p in official_posts:
-        valid_url_to_meta[p["url"]] = {"source_name": p["source_name"], "image": p["image"]}
-    for n in news_items:
-        valid_url_to_meta[n["url"]] = {"source_name": n["source_name"], "image": ""}
+    all_sources = official_posts + cafe_posts + news_items
+    has_live_feeds = bool(all_sources)
 
-    # 3단계: 모델 탐색 (이전에 성공한 모델을 최우선 배치)
+    # ref_id -> 실제 원문 메타데이터 매핑 (가짜 링크/메인페이지 방지용)
+    ref_map = {}
+    prompt_sources = []
+    for src in all_sources:
+        rid = src["ref_id"]
+        ref_map[rid] = {
+            "url": src["url"],
+            "source_name": src["source_name"],
+            "image": src.get("image", ""),
+            "title": src["title"]
+        }
+        prompt_sources.append({
+            "ref_id": rid,
+            "source": src["source_name"],
+            "category": src.get("category", "뉴스"),
+            "date_kst": src.get("date_kst", ""),
+            "title": src["title"],
+            "desc": src.get("desc", "")
+        })
+
+    # 3단계: 모델 탐색
     candidate_models = discover_gemini_models(steps, preferred_model=existing.get("active_model", ""))
 
-    # 4단계: Gemini AI 요약 (수집된 실제 공식 공지·이벤트·뉴스를 바탕으로 정확한 원문 링크 포함 요약)
+    # 4단계: Gemini AI 요약 (반드시 실제 근거 글의 ref_id를 지정하도록 강제)
     prompt = f"""
 현재 한국 시각은 {now_label} 입니다.
 당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 데일리 허브 편집자입니다.
 
-아래는 방금 실시간으로 수집한 원신 공식 데이터입니다. 이 실제 데이터를 최우선 근거로 삼아 한국 유저가 한눈에 보기 쉽게 정리해 주세요.
+아래는 방금 실시간으로 수집한 실제 원신 데이터입니다.
 
-[1. 실시간 수집된 활성 리딤코드]
+[1. 실시간 활성 리딤코드]
 {json.dumps(public_codes, ensure_ascii=False)}
 
-[2. 실시간 수집된 원신 한국 공식 공지·이벤트 (HoYoLAB)]
-{json.dumps(official_posts, ensure_ascii=False)}
+[2. 실시간 수집된 원문 게시글 목록 (고유번호 ref_id 포함)]
+{json.dumps(prompt_sources, ensure_ascii=False)}
 
-[3. 실시간 수집된 한국 원신 최신 뉴스 (RSS)]
-{json.dumps(news_items, ensure_ascii=False)}
-
-작성 규칙 (매우 중요):
-1. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요(예: 원석 x60, 모험가의 경험 x5). 없는 가짜 코드는 절대 지어내지 마세요.
-2. briefing.items: 위 [2]와 [3]에서 한국 유저에게 중요한 소식(배포/웹이벤트/인게임 이벤트/특별방송/공식공지/주요이슈) 4~7개를 선별해 핵심 내용을 2~3줄로 명확하게 요약하세요.
-   - 반드시 각 항목에 원문 출처의 정확한 `url`, `source_name`, `image`를 위 입력 데이터에서 그대로 복사해 넣으세요. 절대 없는 URL을 지어내지 마세요.
-3. schedules: 위 [2]와 [3]에 언급된 다가오는 일정(이벤트 기간, 방송, 점검, 픽업 등) 3~6개를 정리하고, 관련 원문 `url`과 `source_name`을 함께 넣으세요.
+매우 중요한 작성 규칙:
+1. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요(예: 원석 x60, 모험가의 경험 x5). 없는 코드는 지어내지 마세요.
+2. briefing.items: 위 [2]에서 한국 유저에게 중요한 소식(배포/웹이벤트/인게임 이벤트/픽업기원/특별방송/공식공지/주요이슈) 5~8개를 선별해 핵심 내용을 2~3줄로 요약하세요.
+   - 반드시 각 항목의 근거가 된 글의 `ref_id` (예: "H1", "C2", "N1")를 정확히 기재하세요.
+   - `cafe_keyword`: 공식 네이버 카페에서 관련 글을 바로 찾을 때 쓸 **짧은 핵심 단어 1~2개**만 적으세요 (예: "특별 방송", "기원", "웹이벤트" 등. 문장 금지).
+3. schedules: 위 [2]의 실제 게시글 안에 언급된 진행 중이거나 다가오는 일정(픽업 기원, 이벤트, 특별 방송, 점검 등) 4~6개를 정리하세요.
+   - **반드시 위 [2]에 실제 근거 게시글이 있는 일정만 작성하고, 그 글의 `ref_id`를 정확히 기재하세요.** 근거 글(`ref_id`)이 없는 일정은 절대 추측해서 지어내지 마세요!
 
 반드시 마크다운 코드블록 없이 순수 JSON 형식만 출력하세요.
 {{
@@ -473,25 +573,24 @@ def main():
   ],
   "schedules": [
     {{
+      "ref_id": "H3",
       "title": "일정 제목",
       "date_kst": "YYYY-MM-DD HH:MM KST 또는 기간",
       "category": "방송 | 점검 | 이벤트 | 픽업",
       "summary": "핵심 내용 한 줄 요약",
-      "url": "원문 실제 URL",
-      "source_name": "HoYoLAB 공식"
+      "cafe_keyword": "핵심단어 1~2개"
     }}
   ],
   "briefing": {{
     "headline": "오늘 원신 핵심 한 줄 요약",
     "items": [
       {{
+        "ref_id": "H1",
         "category": "리딤코드 | 공식공지 | 이벤트 | 방송 | 이슈",
         "title": "소식 제목",
         "summary": "한국 유저 기준 핵심 내용 2~3줄 요약",
         "importance": "높음 | 보통",
-        "url": "원문 실제 URL",
-        "source_name": "HoYoLAB 공식",
-        "image": "원문 썸네일 URL (없으면 빈 문자열)"
+        "cafe_keyword": "핵심단어 1~2개"
       }}
     ]
   }}
@@ -504,7 +603,6 @@ def main():
 
     for model_name in candidate_models[:6]:
         short_name = model_name.replace("models/", "")
-        # 실시간 공식 피드가 이미 확보되었으면 빠르고 안정적인 JSON 모드로 바로 요약
         try_modes = [False] if has_live_feeds else [True, False]
 
         for use_search in try_modes:
@@ -537,7 +635,7 @@ def main():
         fatal_error = all_err
         error_guide = diagnose_error(all_err)
 
-    # 5단계: 데이터 병합 및 저장
+    # 5단계: ref_id 기반 정확한 원문 URL 매핑 및 저장
     if parsed is not None:
         prev_code_map = {
             c["code"]: c
@@ -593,21 +691,19 @@ def main():
                 for it in raw_items:
                     if not isinstance(it, dict):
                         continue
-                    cat = clean_text(it.get("category")) or "이슈"
-                    raw_url = sanitize_url(it.get("url"))
-                    meta = valid_url_to_meta.get(raw_url)
-                    # 실제 수집된 링크면 그대로 쓰고, 아니면 안전한 공식 링크로 연결
-                    final_url = raw_url if meta else (raw_url or DEFAULT_URLS.get(cat, "https://cafe.naver.com/genshin"))
-                    final_source = clean_text(it.get("source_name")) or (meta["source_name"] if meta else "공식 채널")
-                    final_img = sanitize_url(it.get("image")) or (meta["image"] if meta else "")
+                    rid = clean_text(it.get("ref_id")).upper()
+                    meta = ref_map.get(rid)
+                    title = clean_text(it.get("title")) or (meta["title"] if meta else "제목 없음")
+                    kw = clean_text(it.get("cafe_keyword")) or make_short_keyword(title)
                     clean_items.append({
-                        "category": cat,
-                        "title": clean_text(it.get("title")) or "제목 없음",
+                        "category": clean_text(it.get("category")) or "이슈",
+                        "title": title,
                         "summary": clean_text(it.get("summary")),
                         "importance": clean_text(it.get("importance")) or "보통",
-                        "url": final_url,
-                        "source_name": final_source,
-                        "image": final_img
+                        "url": meta["url"] if meta else "",
+                        "source_name": meta["source_name"] if meta else "",
+                        "image": meta["image"] if meta else "",
+                        "cafe_keyword": kw
                     })
 
             new_briefing = {
@@ -626,30 +722,36 @@ def main():
             for s in raw_schedules:
                 if not isinstance(s, dict):
                     continue
-                cat = clean_text(s.get("category")) or "이벤트"
-                raw_url = sanitize_url(s.get("url"))
-                meta = valid_url_to_meta.get(raw_url)
+                rid = clean_text(s.get("ref_id")).upper()
+                meta = ref_map.get(rid)
+                title = clean_text(s.get("title")) or (meta["title"] if meta else "일정")
+                kw = clean_text(s.get("cafe_keyword")) or make_short_keyword(title)
                 schedules.append({
-                    "title": clean_text(s.get("title")) or "일정",
+                    "title": title,
                     "date_kst": clean_text(s.get("date_kst")) or "일시 미정",
-                    "category": cat,
+                    "category": clean_text(s.get("category")) or "이벤트",
                     "summary": clean_text(s.get("summary")),
-                    "url": raw_url or DEFAULT_URLS.get(cat, "https://genshin.hoyoverse.com/ko/news"),
-                    "source_name": clean_text(s.get("source_name")) or (meta["source_name"] if meta else "공식 안내")
+                    "url": meta["url"] if meta else "",
+                    "source_name": meta["source_name"] if meta else "",
+                    "cafe_keyword": kw
                 })
         else:
             schedules = existing.get("schedules", [])
 
         existing["last_updated_kst"] = now_label
         existing["active_model"] = used_model
+        if cafe_club_id:
+            existing["cafe_club_id"] = cafe_club_id
         existing["redeem_codes"] = merged_codes
         existing["schedules"] = schedules
         existing["briefings"] = briefings
+
+        linked_sched = sum(1 for s in schedules if s.get("url"))
         record_step(
             steps,
             "5. 데이터 저장",
             "OK",
-            f"모델: {used_model} / 리딤코드 {len(merged_codes)}개, 공식글 {len(official_posts)}개 기반 브리핑 저장"
+            f"모델: {used_model} / 리딤코드 {len(merged_codes)}개, 원문연결 일정 {linked_sched}/{len(schedules)}건 저장"
         )
     else:
         record_step(steps, "5. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지")
