@@ -72,7 +72,6 @@
       padding: 20px 16px;
     }
 
-    /* 상단 히어로 헤더 */
     .hero {
       background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
       border: 1px solid var(--border);
@@ -110,7 +109,6 @@
       flex-wrap: wrap;
     }
 
-    /* 요약 스탯 바 */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -125,17 +123,13 @@
       cursor: pointer;
       transition: border-color 0.15s, transform 0.15s;
     }
-    .stat-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
     .stat-label { font-size: 0.75rem; color: var(--text-muted); }
     .stat-value { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
     .stat-gold { color: var(--gold); }
     .stat-blue { color: var(--accent); }
     .stat-purple { color: var(--purple); }
 
-    /* 공식 사이트 퀵 바로가기 */
     .quick-links {
       display: flex;
       gap: 7px;
@@ -165,7 +159,6 @@
       transform: translateY(-1px);
     }
 
-    /* 버튼 */
     .btn {
       background: var(--surface-2);
       color: var(--text);
@@ -188,14 +181,8 @@
       color: #fff;
     }
     .btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
-    .btn-gold {
-      background: var(--gold-soft);
-      border-color: rgba(240, 194, 104, 0.35);
-      color: var(--gold);
-    }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    /* 상태 배지 */
     .status-pill {
       padding: 6px 11px;
       border-radius: 999px;
@@ -212,7 +199,6 @@
     .status-ERROR { background: var(--red-soft); color: var(--red); border-color: rgba(255, 107, 107, 0.35); }
     .status-WAIT { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
 
-    /* 탭 네비게이션 */
     .tabs {
       display: flex;
       gap: 6px;
@@ -243,7 +229,6 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* 섹션 타이틀 & 카드 */
     .section-title {
       font-size: 1.02rem;
       font-weight: 800;
@@ -263,7 +248,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* 오늘의 한 줄 요약 배너 */
     .headline-box {
       background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
       border: 1px solid rgba(99, 164, 255, 0.28);
@@ -277,7 +261,6 @@
       gap: 8px;
     }
 
-    /* 리딤코드 */
     .code-filters {
       display: flex;
       gap: 6px;
@@ -313,24 +296,9 @@
       transition: transform 0.15s, border-color 0.15s;
     }
     .code-row:hover { transform: translateY(-1px); border-color: var(--border-hover); border-left-color: var(--gold); }
-    .code-row.used {
-      opacity: 0.52;
-      border-left-color: var(--border);
-    }
-    .code-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      flex: 1;
-      min-width: 210px;
-    }
-    .code-check {
-      width: 19px;
-      height: 19px;
-      margin-top: 3px;
-      cursor: pointer;
-      accent-color: var(--green);
-    }
+    .code-row.used { opacity: 0.52; border-left-color: var(--border); }
+    .code-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 210px; }
+    .code-check { width: 19px; height: 19px; margin-top: 3px; cursor: pointer; accent-color: var(--green); }
     .code-str {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 1.02rem;
@@ -339,18 +307,9 @@
       color: var(--gold);
     }
     .code-row.used .code-str { text-decoration: line-through; color: var(--text-muted); }
-    .code-rewards {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-    .code-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .code-rewards { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
+    .code-actions { display: flex; gap: 6px; align-items: center; }
 
-    /* 클릭 가능한 브리핑 카드 */
     .news-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -366,11 +325,7 @@
       transition: transform 0.16s, border-color 0.16s, background 0.16s;
       box-shadow: var(--shadow);
     }
-    .news-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-    }
+    .news-card:hover { transform: translateY(-2px); border-color: var(--border-hover); background: var(--surface-hover); }
     .news-card[data-cat="이벤트"] { border-left-color: var(--green); }
     .news-card[data-cat="방송"] { border-left-color: var(--purple); }
     .news-card[data-cat="리딤코드"] { border-left-color: var(--gold); }
@@ -386,26 +341,10 @@
       flex-shrink: 0;
       background: var(--surface-2);
     }
-    .news-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin: 6px 0 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .news-summary {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      white-space: pre-line;
-      margin-bottom: 10px;
-    }
-    .news-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
+    .news-title { font-weight: 700; font-size: 0.98rem; margin: 6px 0 5px; }
+    .news-summary { font-size: 0.86rem; color: var(--text-muted); white-space: pre-line; margin-bottom: 10px; }
+    .news-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
     .link-pill {
       display: inline-flex;
       align-items: center;
@@ -421,13 +360,9 @@
       transition: all 0.15s;
     }
     .link-pill:hover { border-color: var(--accent); }
-    .link-pill-cafe {
-      background: var(--green-soft);
-      color: var(--green);
-    }
+    .link-pill-cafe { background: var(--green-soft); color: var(--green); }
     .link-pill-cafe:hover { border-color: var(--green); }
 
-    /* 일정 그리드 카드 (클릭 가능) */
     .schedule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -446,23 +381,13 @@
       transition: transform 0.16s, border-color 0.16s, background 0.16s;
       box-shadow: var(--shadow);
     }
-    .schedule-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: var(--surface-hover);
-    }
+    .schedule-card:hover { transform: translateY(-2px); border-color: var(--border-hover); background: var(--surface-hover); }
     .schedule-card[data-cat="이벤트"] { border-top-color: var(--green); }
     .schedule-card[data-cat="방송"] { border-top-color: var(--purple); }
     .schedule-card[data-cat="점검"] { border-top-color: var(--red); }
     .schedule-card[data-cat="픽업"] { border-top-color: var(--gold); }
-    .schedule-date {
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 700;
-      margin: 8px 0 5px;
-    }
+    .schedule-date { font-size: 0.82rem; color: var(--gold); font-weight: 700; margin: 8px 0 5px; }
 
-    /* 태그 배지 */
     .badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -481,13 +406,7 @@
     .badge-cat-리딤코드 { background: var(--gold-soft); color: var(--gold); }
     .badge-cat-이슈 { background: var(--red-soft); color: var(--red); }
 
-    /* 검색 및 필터 바 */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .input, .select {
       background: var(--surface);
       color: var(--text);
@@ -500,7 +419,6 @@
     .input:focus, .select:focus { border-color: var(--accent); }
     .input-grow { flex: 1; min-width: 180px; }
 
-    /* AI 채팅창 */
     .chat-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -521,20 +439,11 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .msg-user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #4b8bff, #2d6df6);
-      color: #fff;
-    }
-    .msg-ai {
-      align-self: flex-start;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
+    .msg-user { align-self: flex-end; background: linear-gradient(135deg, #4b8bff, #2d6df6); color: #fff; }
+    .msg-ai { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
     .chat-input-row { display: flex; gap: 8px; }
     .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 
-    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -581,12 +490,7 @@
       font-size: 0.85rem;
       margin-bottom: 12px;
     }
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 0.9rem; }
     .toast {
       position: fixed;
       bottom: 22px;
@@ -616,7 +520,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- 상단 히어로 & 퀵 링크 -->
     <header class="hero">
       <div class="header-top">
         <div class="title-wrap">
@@ -662,7 +565,6 @@
       <button class="tab-btn" data-tab="ai">AI 질문</button>
     </nav>
 
-    <!-- 탭 1: 리딤코드 & 오늘 브리핑 -->
     <section id="tab-home" class="panel active">
       <div id="headlineBox" class="headline-box" style="display:none;"></div>
 
@@ -681,21 +583,19 @@
 
       <div class="section-title" style="margin-top:26px;">
         <span>📰 오늘의 원신 핵심 브리핑</span>
-        <span id="todayBriefingDate" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">카드를 누르면 원문 페이지로 이동</span>
+        <span id="todayBriefingDate" style="font-size:0.78rem; color:var(--text-muted); font-weight:500;">카드를 누르면 해당 원문 글로 바로 이동</span>
       </div>
       <div id="todayBriefing"></div>
     </section>
 
-    <!-- 탭 2: 주요 일정 -->
     <section id="tab-schedule" class="panel">
       <div class="section-title">
         <span>📅 다가오는 원신 일정 (한국 시각 기준)</span>
-        <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">클릭 시 안내 페이지 이동</span>
+        <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">클릭 시 해당 공지 원문으로 바로 이동</span>
       </div>
       <div id="scheduleList" class="schedule-grid"></div>
     </section>
 
-    <!-- 탭 3: 과거 브리핑 검색 -->
     <section id="tab-archive" class="panel">
       <div class="filter-bar">
         <input type="text" id="searchInput" class="input input-grow" placeholder="키워드 검색 (예: 리딤코드, 방송, 이벤트, 점검...)" oninput="renderArchive()" />
@@ -714,7 +614,6 @@
       <div id="archiveList"></div>
     </section>
 
-    <!-- 탭 4: AI 즉석 질문 -->
     <section id="tab-ai" class="panel">
       <div id="aiKeyNotice" class="guide-box" style="display:none;">
         즉석 질문 기능을 쓰려면 우측 상단 <b>[설정]</b>에서 무료 Gemini API 키를 한 번만 입력해 주세요. 키는 내 기기 브라우저에만 안전하게 저장됩니다.
@@ -803,18 +702,34 @@
         .replace(/'/g, "&#39;");
     }
 
-    function safeUrl(url, fallback = "https://cafe.naver.com/genshin") {
-      const s = String(url || "").trim();
-      return /^https?:\/\//i.test(s) ? s : fallback;
+    function isRealUrl(url) {
+      return /^https?:\/\//i.test(String(url || "").trim());
     }
 
-    function cafeSearchUrl(title) {
-      const q = encodeURIComponent("원신 " + String(title || "").slice(0, 40));
-      return "https://search.naver.com/search.naver?where=article&query=" + q;
+    function extractKeyword(keyword, title) {
+      const kw = String(keyword || "").trim();
+      if (kw) return kw;
+      const cleaned = String(title || "")
+        .replace(/\[[^\]]*\]|\([^)]*\)|《[^》]*》|«[^»]*»|['"“”‘’!?,.:~·]/g, " ")
+        .split(/\s+/)
+        .filter(w => w.length >= 2 && !["원신", "안내", "공지", "이벤트", "업데이트"].includes(w));
+      return cleaned.slice(0, 2).join(" ") || String(title || "").slice(0, 15);
+    }
+
+    function cafeInternalSearchUrl(keyword, title) {
+      const q = extractKeyword(keyword, title);
+      const clubId = hubData && hubData.cafe_club_id;
+      if (clubId) {
+        // 원신 공식 네이버 카페 내부 직접 검색 (로그인된 회원이면 카페 안에서 바로 검색 결과 표시)
+        return "https://m.cafe.naver.com/ca-fe/web/cafes/" + encodeURIComponent(clubId) + "/search/all?q=" + encodeURIComponent(q);
+      }
+      return "https://search.naver.com/search.naver?where=article&query=" + encodeURIComponent("원신 공식카페 " + q);
     }
 
     function openExternal(url) {
-      window.open(safeUrl(url), "_blank", "noopener");
+      if (isRealUrl(url)) {
+        window.open(url, "_blank", "noopener");
+      }
     }
 
     function showToast(msg) {
@@ -964,13 +879,16 @@
 
     function buildNewsCardHtml(it) {
       const cat = escapeHtml(it.category || "이슈");
-      const targetUrl = safeUrl(it.url, "https://cafe.naver.com/genshin");
-      const sourceLabel = escapeHtml(it.source_name || "원문 바로가기");
-      const cafeUrl = cafeSearchUrl(it.title);
-      const imgUrl = it.image && /^https?:\/\//i.test(it.image) ? escapeHtml(it.image) : "";
+      const hasDirectUrl = isRealUrl(it.url);
+      const cafeSearch = cafeInternalSearchUrl(it.cafe_keyword, it.title);
+      const cardTarget = hasDirectUrl ? it.url : cafeSearch;
+      const isDirectCafePost = hasDirectUrl && it.url.includes("cafe.naver.com/genshin/");
+      const sourceLabel = escapeHtml(it.source_name || "원문 글");
+      const imgUrl = isRealUrl(it.image) ? escapeHtml(it.image) : "";
+      const kwLabel = escapeHtml(extractKeyword(it.cafe_keyword, it.title));
 
       return `
-        <article class="news-card" data-cat="${cat}" onclick="openExternal('${escapeHtml(targetUrl)}')">
+        <article class="news-card" data-cat="${cat}" data-url="${escapeHtml(cardTarget)}" onclick="openExternal(this.dataset.url)">
           <div class="news-body">
             <div>
               <span class="badge badge-cat badge-cat-${cat}">${cat}</span>
@@ -979,12 +897,16 @@
             <div class="news-title">${escapeHtml(it.title)}</div>
             <div class="news-summary">${escapeHtml(it.summary)}</div>
             <div class="news-footer">
-              <a class="link-pill" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                ${sourceLabel} 바로가기 ↗
-              </a>
-              <a class="link-pill link-pill-cafe" href="${escapeHtml(cafeUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                ☕ 카페 관련 글 ↗
-              </a>
+              ${hasDirectUrl ? `
+                <a class="link-pill" href="${escapeHtml(it.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                  ${sourceLabel} 원문 보기 ↗
+                </a>
+              ` : ""}
+              ${!isDirectCafePost ? `
+                <a class="link-pill link-pill-cafe" href="${escapeHtml(cafeSearch)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                  ☕ 공식카페 내 '${kwLabel}' 검색 ↗
+                </a>
+              ` : ""}
             </div>
           </div>
           ${imgUrl ? `<img class="news-thumb" src="${imgUrl}" alt="공식 썸네일" loading="lazy" onerror="this.style.display='none'" />` : ""}
@@ -1006,7 +928,7 @@
       const latest = briefings[0];
       headlineEl.innerHTML = `<span>✦</span><span>${escapeHtml(latest.headline || "")}</span>`;
       headlineEl.style.display = latest.headline ? "flex" : "none";
-      document.getElementById("todayBriefingDate").textContent = (latest.updated_at || latest.date || "") + " · 클릭 시 이동";
+      document.getElementById("todayBriefingDate").textContent = (latest.updated_at || latest.date || "") + " · 클릭 시 원문 이동";
 
       const items = latest.items || [];
       if (!items.length) {
@@ -1026,10 +948,13 @@
       }
       container.innerHTML = schedules.map(s => {
         const cat = escapeHtml(s.category || "일정");
-        const targetUrl = safeUrl(s.url, "https://genshin.hoyoverse.com/ko/news");
-        const sourceLabel = escapeHtml(s.source_name || "공식 안내");
+        const hasDirectUrl = isRealUrl(s.url);
+        const cafeSearch = cafeInternalSearchUrl(s.cafe_keyword, s.title);
+        const cardTarget = hasDirectUrl ? s.url : cafeSearch;
+        const sourceLabel = escapeHtml(s.source_name || "원문 공지");
+        const kwLabel = escapeHtml(extractKeyword(s.cafe_keyword, s.title));
         return `
-          <article class="schedule-card" data-cat="${cat}" onclick="openExternal('${escapeHtml(targetUrl)}')">
+          <article class="schedule-card" data-cat="${cat}" data-url="${escapeHtml(cardTarget)}" onclick="openExternal(this.dataset.url)">
             <div>
               <span class="badge badge-cat badge-cat-${cat}">${cat}</span>
               <div class="schedule-date">${escapeHtml(s.date_kst || "일시 미정")}</div>
@@ -1037,8 +962,13 @@
               <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">${escapeHtml(s.summary)}</div>
             </div>
             <div class="news-footer">
-              <a class="link-pill" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-                ${sourceLabel} 보기 ↗
+              ${hasDirectUrl ? `
+                <a class="link-pill" href="${escapeHtml(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                  ${sourceLabel} 원문 ↗
+                </a>
+              ` : ""}
+              <a class="link-pill link-pill-cafe" href="${escapeHtml(cafeSearch)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                ☕ 카페 '${kwLabel}' ↗
               </a>
             </div>
           </article>
@@ -1132,7 +1062,6 @@
       `;
     }
 
-    // 설정 기능
     function saveApiKey() {
       const val = document.getElementById("apiKeyInput").value.trim();
       if (!val) {
@@ -1183,7 +1112,6 @@
       showToast("체크 기록을 초기화했습니다.");
     }
 
-    // AI 채팅 기능 (수집기가 찾아낸 정상 모델 자동 연동)
     function updateAiNotice() {
       const hasKey = !!(localStorage.getItem(STORAGE_KEY) || "").trim();
       document.getElementById("aiKeyNotice").style.display = hasKey ? "none" : "block";
