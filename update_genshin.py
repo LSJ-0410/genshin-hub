@@ -22,6 +22,11 @@ WEAPON_BANNER_KEYWORDS = (
     "신의 주조", "무기 이벤트", "무기 기원", "epitome", "weapon"
 )
 
+IMAGE_EXT_RE = re.compile(
+    r"https?://[^\s\"'<>\\)]+?\.(?:png|jpe?g|webp|gif)(?:\?[^\s\"'<>\\)]*)?",
+    re.IGNORECASE
+)
+
 
 def fetch_bytes(url, headers=None, timeout=15):
     req_headers = {
@@ -93,8 +98,43 @@ def parse_to_kst_dt(val):
     return None
 
 
+def collect_images_recursive(obj, out_list):
+    """중첩된 JSON/문자열에서 등장 순서대로 이미지 URL을 모두 수집"""
+    if obj is None:
+        return
+    if isinstance(obj, str):
+        s = obj.strip()
+        if s.startswith("{") or s.startswith("["):
+            try:
+                parsed = json.loads(s)
+                collect_images_recursive(parsed, out_list)
+                return
+            except Exception:
+                pass
+        for m in IMAGE_EXT_RE.findall(s):
+            u = sanitize_url(m)
+            if u and u not in out_list:
+                out_list.append(u)
+        for m in re.findall(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', s, re.IGNORECASE):
+            u = sanitize_url(m)
+            if u and u not in out_list:
+                out_list.append(u)
+    elif isinstance(obj, list):
+        for elem in obj:
+            collect_images_recursive(elem, out_list)
+    elif isinstance(obj, dict):
+        for k in ("image", "url", "cover", "icon", "img"):
+            if k in obj and isinstance(obj[k], str):
+                u = sanitize_url(obj[k])
+                if u and IMAGE_EXT_RE.search(u) and u not in out_list:
+                    out_list.append(u)
+        for v in obj.values():
+            if isinstance(v, (dict, list, str)):
+                collect_images_recursive(v, out_list)
+
+
 def extract_hoyolab_content(raw_content):
-    """HoYoLAB 게시글 본문에서 텍스트와 삽입된 모든 이미지 URL을 순서대로 추출"""
+    """HoYoLAB 게시글 본문에서 텍스트와 모든 이미지 URL을 순서대로 추출"""
     if not raw_content:
         return "", []
     text_parts = []
@@ -110,20 +150,13 @@ def extract_hoyolab_content(raw_content):
                 ins = op.get("insert")
                 if isinstance(ins, str):
                     text_parts.append(ins)
-                elif isinstance(ins, dict):
-                    img = sanitize_url(ins.get("image"))
-                    if img and img not in images:
-                        images.append(img)
+            collect_images_recursive(parsed, images)
             cleaned = re.sub(r"\s+", " ", "".join(text_parts)).strip()
             return cleaned[:1000], images
     except Exception:
         pass
 
-    # HTML 형태인 경우 img src도 추출
-    for m in re.findall(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw_str, re.IGNORECASE):
-        if m not in images:
-            images.append(m)
-
+    collect_images_recursive(raw_str, images)
     cleaned = re.sub(r"<[^>]+>", " ", raw_str)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned[:1000], images
@@ -289,7 +322,7 @@ def collect_pickup_calendar(steps, now_kst):
 
 
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 기원 공지 내 모든 배너 이미지 확보"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 본문 내 기원1·기원2 이미지 모두 추출"""
     collected = []
     seen_ids = set()
     headers = {
@@ -325,7 +358,6 @@ def collect_hoyolab_official(steps):
                 except Exception:
                     dt_str = ""
 
-                # 게시글의 모든 이미지를 순서대로 수집
                 all_imgs = []
                 image_list = entry.get("image_list") or []
                 if isinstance(image_list, list):
@@ -384,18 +416,28 @@ def collect_hoyolab_official(steps):
         if is_wish_post and len(wish_posts) < 6:
             wish_posts.append(entry)
 
-    # 기원 공지는 본문 전체를 조회해 기원1·기원2 이미지 모두 순서대로 확보
     enriched_cnt = 0
+    total_wish_imgs = 0
     for wp in wish_posts:
         try:
             full_url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={wp['post_id']}"
             full_res = fetch_json(full_url, headers=headers, timeout=12)
-            full_post = full_res.get("data", {}).get("post", {}).get("post") or {}
-            full_text, extra_imgs = extract_hoyolab_content(full_post.get("content") or full_post.get("structured_content"))
+            full_data = full_res.get("data") or {}
+            full_post_wrapper = full_data.get("post") or {}
+            full_post = full_post_wrapper.get("post") if isinstance(full_post_wrapper.get("post"), dict) else full_post_wrapper
+
+            raw_body = (
+                full_post.get("content")
+                or full_post.get("structured_content")
+                or full_post.get("multi_language_content")
+                or full_data
+            )
+            full_text, extra_imgs = extract_hoyolab_content(raw_body)
             if full_text:
-                wp["detail_text"] = full_text[:900]
+                wp["detail_text"] = full_text[:950]
                 wp["desc"] = full_text[:450]
                 enriched_cnt += 1
+
             if extra_imgs:
                 merged = list(wp["images"])
                 for u in extra_imgs:
@@ -404,6 +446,7 @@ def collect_hoyolab_official(steps):
                 wp["images"] = merged
                 if not wp["image"]:
                     wp["image"] = merged[0]
+            total_wish_imgs += len(wp["images"])
         except Exception as e:
             print(f"[HoYoLAB getPostFull {wp['post_id']}] 스킵: {e}")
 
@@ -412,7 +455,7 @@ def collect_hoyolab_official(steps):
             steps,
             "2-4. 원신 공식 공지·기원 (HoYoLAB)",
             "OK",
-            f"공식 원문 {len(result)}개 확보 (캐릭터 기원 공지 {len(wish_posts)}개 · 본문 분석 {enriched_cnt}개)"
+            f"공식 원문 {len(result)}개 (기원 공지 {len(wish_posts)}개 · 추출 이미지 {total_wish_imgs}장)"
         )
     else:
         record_step(steps, "2-4. 원신 공식 공지·기원 (HoYoLAB)", "WARN", "공식 글 목록을 가져오지 못했습니다.")
@@ -616,7 +659,6 @@ def main():
     error_guide = ""
     fatal_error = None
 
-    # 1단계: API 키 확인
     if not GEMINI_API_KEY:
         msg = "GEMINI_API_KEY 환경 변수가 비어 있습니다."
         record_step(steps, "1. API 키 확인", "ERROR", msg)
@@ -634,7 +676,6 @@ def main():
     else:
         record_step(steps, "1. API 키 확인", "OK", f"정상 인식됨 (길이 {len(GEMINI_API_KEY)}자)")
 
-    # 2단계: 실시간 데이터 수집
     public_codes = collect_public_codes(steps)
     calendar_banners = collect_pickup_calendar(steps, now_kst)
     official_posts, wish_posts = collect_hoyolab_official(steps)
@@ -642,7 +683,6 @@ def main():
 
     has_live_feeds = bool(official_posts or news_items or calendar_banners)
 
-    # ref_id -> 실제 원문 메타데이터 매핑 (다중 이미지 리스트 포함)
     ref_map = {}
     for b in calendar_banners:
         ref_map[b["ref_id"]] = {
@@ -706,10 +746,8 @@ def main():
             "image_count": len(wp.get("images") or [])
         })
 
-    # 3단계: 모델 탐색
     candidate_models = discover_gemini_models(steps, preferred_model=existing.get("active_model", ""))
 
-    # 4단계: Gemini AI 분석
     prompt = f"""
 현재 한국 시각은 {now_label} 입니다.
 당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 데일리 허브 편집자입니다.
@@ -727,10 +765,9 @@ def main():
 
 매우 중요한 작성 규칙:
 1. pickup_banners (가장 중요):
-   - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(캐릭터 이벤트 기원 1, 캐릭터 이벤트 기원 2, 묶음 기원)만 1~3개 선별하세요.
+   - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(1기원, 2기원, 묶음 기원 등)을 공지 본문에 등장한 순서대로 1~3개 선별하세요.
    - **무기 기원('신의 주조', '무기 이벤트 기원', 'Epitome Invocation')은 절대 포함하지 마세요.**
    - 이미 종료된 이전 픽업 기원도 제외하세요.
-   - 하나의 통합 공지 글에 캐릭터 픽업 2개가 함께 적혀 있다면, 공지 본문에 나온 순서대로(기원 1 -> 기원 2) 같은 `ref_id`를 써서 2개의 항목으로 나누어 정리하세요.
    - `end_iso`: 한국 시각(KST, +09:00) 기준 정확한 기원 종료 시각을 `YYYY-MM-DDTHH:MM:SS+09:00` 형식으로 기재하세요. 확인 불가하면 `""`.
 2. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요. 없는 코드는 지어내지 마세요.
 3. briefing.items: 위 [3]에서 한국 유저에게 중요한 소식 5~8개를 선별해 2~3줄로 요약하고, 근거 글의 `ref_id`를 정확히 기재하세요.
@@ -820,7 +857,6 @@ def main():
         fatal_error = all_err
         error_guide = diagnose_error(all_err)
 
-    # 5단계: 데이터 검증 및 저장
     if parsed is not None:
         raw_banners = parsed.get("pickup_banners")
         final_banners = []
@@ -843,12 +879,10 @@ def main():
                 end_iso = clean_text(b.get("end_iso")) or meta.get("end_iso", "")
                 period_text = clean_text(b.get("period_text")) or meta.get("period_text", "")
 
-                # 같은 ref_id(통합 공지)를 공유할 때 기원1/기원2가 서로 다른 이미지를 받도록 순서대로 배정
                 candidate_imgs = list(meta.get("images") or [])
                 if meta.get("image") and meta["image"] not in candidate_imgs:
                     candidate_imgs.insert(0, meta["image"])
 
-                # 다른 기원 공지에 해당 캐릭터 전용 글이 있으면 그 이미지도 후보에 추가
                 if star5 and wish_posts:
                     for wp in wish_posts:
                         if star5 in wp["title"] or star5 in wp.get("detail_text", ""):
@@ -922,7 +956,6 @@ def main():
 
         final_banners = final_banners[:4]
 
-        # 리딤코드 병합
         prev_code_map = {
             c["code"]: c
             for c in existing.get("redeem_codes", [])
@@ -965,7 +998,6 @@ def main():
         if not merged_codes and existing.get("redeem_codes"):
             merged_codes = existing["redeem_codes"]
 
-        # 브리핑 저장
         briefings = existing.get("briefings", [])
         if not isinstance(briefings, list):
             briefings = []
@@ -1001,7 +1033,6 @@ def main():
             briefings.insert(0, new_briefing)
             briefings = briefings[:60]
 
-        # 일정 저장
         raw_schedules = parsed.get("schedules")
         if isinstance(raw_schedules, list) and raw_schedules:
             schedules = []
