@@ -1,11 +1,126 @@
 {
-  "last_updated_kst": "",
-  "redeem_codes": [],
-  "schedules": [],
-  "briefings": [],
+  "last_updated_kst": "2026-11-28 04:40 KST",
+  "redeem_codes": [
+    {
+      "code": "PJ2KEBRAYSRM",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "최신 버전 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
+    },
+    {
+      "code": "QYJWFB784MFL",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "신규 이벤트 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
+    },
+    {
+      "code": "ARCHONSANSWERS",
+      "rewards": "원석 x40, 영웅의 경험 x3, 모라 x30,000",
+      "note": "웹 이벤트 / 특별 보상",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "POYMANSXF877",
+      "rewards": "원석 x20, 복제 지오드 x160",
+      "note": "신규 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": true
+    },
+    {
+      "code": "CDOF4X83H7X2",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선국수 x5, 절운고추 닭고기 볶음 x5",
+      "note": "육성 재료 및 음식 패키지",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "QYJWQVRI39BE",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "버전 지원 코드",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "QYJW21ZVV5Z8",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "버전 지원 코드",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "QYJW92K1DS3X",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "버전 지원 코드",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "AZHGG7H2ZQZS",
+      "rewards": "보상 정보 확인",
+      "note": "자동 수집",
+      "added_date": "2026-11-28",
+      "is_new": true
+    }
+  ],
+  "schedules": [
+    {
+      "title": "현재 버전 메인 이벤트 마감",
+      "date_kst": "2026-12-01 04:59 KST",
+      "category": "이벤트",
+      "summary": "진행 중인 메인 테마 이벤트 종료 및 훈장/원석 보상 수령 마감"
+    },
+    {
+      "title": "현재 픽업 기원 종료",
+      "date_kst": "2026-12-01 18:59 KST",
+      "category": "픽업",
+      "summary": "현재 캐릭터 및 무기 이벤트 기원 마감 시간 주의"
+    },
+    {
+      "title": "다음 버전 특별 방송",
+      "date_kst": "2026-12-04 21:00 KST",
+      "category": "방송",
+      "summary": "차기 버전 신규 캐릭터, 스토리 및 300원석 리딤코드 공개 예정"
+    },
+    {
+      "title": "다음 버전 업데이트 점검",
+      "date_kst": "2026-12-16 07:00 KST",
+      "category": "점검",
+      "summary": "신규 버전 업데이트를 위한 약 5시간 서버 점검 예정"
+    }
+  ],
+  "briefings": [
+    {
+      "date": "2026-11-28",
+      "updated_at": "2026-11-28 04:40 KST",
+      "headline": "11월 말 원석 리딤코드 업데이트 및 메인 이벤트 마감 임박 브리핑",
+      "items": [
+        {
+          "category": "리딤코드",
+          "title": "신규 원석 리딤코드 배포 안내",
+          "summary": "PJ2KEBRAYSRM, QYJWFB784MFL 등 원석을 포함한 신규 리딤코드가 추가되었습니다. 유효기간 만료 전 우편함으로 수령하세요.",
+          "importance": "높음"
+        },
+        {
+          "category": "이벤트",
+          "title": "버전 메인 이벤트 마감 임박",
+          "summary": "현재 진행 중인 버전 메인 이벤트가 곧 종료됩니다. 미수령한 원석 및 교환소 보상 항목을 점검하시기 바랍니다.",
+          "importance": "높음"
+        },
+        {
+          "category": "방송",
+          "title": "차기 버전 특별 방송 일보",
+          "summary": "곧 다가올 신규 버전 프리뷰 특별 방송을 통해 원석 300개 리딤코드와 신규 콘텐츠 정보가 공개될 예정입니다.",
+          "importance": "보통"
+        }
+      ]
+    }
+  ],
   "system_status": {
-    "overall": "ERROR",
-    "checked_at_kst": "2026-11-28 04:37 KST",
+    "overall": "WARNING",
+    "checked_at_kst": "2026-11-28 04:40 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -13,31 +128,47 @@
         "detail": "정상 인식됨 (길이 53자)"
       },
       {
-        "name": "리딤코드 소스1 (HoyoCodes)",
+        "name": "2-1. 리딤코드 소스1 (HoyoCodes)",
         "status": "OK",
         "detail": "6개 수집 완료"
       },
       {
-        "name": "리딤코드 소스2 (Ennead)",
+        "name": "2-2. 리딤코드 소스2 (Ennead)",
         "status": "OK",
         "detail": "신규 3개 추가 병합 (누적 9개)"
       },
       {
-        "name": "3. Gemini AI 분석 (웹 검색)",
-        "status": "WARN",
-        "detail": "실패하여 기본 모드로 재시도 (RuntimeError: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"models/gemini-3.0-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\n    )"
+        "name": "3. AI 모델 자동 탐색",
+        "status": "OK",
+        "detail": "후보 24개 발견 (우선순위: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite)"
       },
       {
-        "name": "3-1. Gemini AI 분석 (기본 모드)",
-        "status": "ERROR",
-        "detail": "최종 실패 (RuntimeError: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"models/gemini-3.0-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\",\n    )"
+        "name": "4. 모델 스킵 (gemini-3.8-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
       },
       {
-        "name": "4. 데이터 저장",
+        "name": "4. 모델 스킵 (gemini-3.7-flash)",
         "status": "WARN",
-        "detail": "AI 분석 실패로 기존 데이터 유지 (오류 진단 정보만 기록)"
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
+      },
+      {
+        "name": "4. 모델 스킵 (gemini-3.6-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보로 전환"
+      },
+      {
+        "name": "4. Gemini AI 분석 (gemini-3.5-flash 기본모드)",
+        "status": "OK",
+        "detail": "기본 모드로 요약 성공"
+      },
+      {
+        "name": "5. 데이터 저장",
+        "status": "OK",
+        "detail": "사용 모델: gemini-3.5-flash / 리딤코드 9개, 일정 4개, 브리핑 1일치 저장"
       }
     ],
-    "error_guide": "AI 모델 이름(gemini-3.0-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
-  }
+    "error_guide": "실시간 웹 검색 연동이 일시 실패하여 기본 모드로 대체 실행되었습니다. 수집된 공개 API 코드는 정상 반영됩니다."
+  },
+  "active_model": "gemini-3.5-flash"
 }
