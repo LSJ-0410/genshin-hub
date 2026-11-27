@@ -1,0 +1,51 @@
+name: Genshin Daily Briefing
+
+on:
+  schedule:
+    # 한국 시각(KST) 기준 매일 00:15, 06:15, 12:15, 18:15 자동 실행
+    - cron: '15 3,9,15,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 불러오기
+        uses: actions/checkout@v4
+
+      - name: Python 환경 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 원신 리딤코드 및 이슈 수집 실행
+        id: run_bot
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_genshin.py
+
+      - name: 수집 결과 및 진단 상태 저장
+        run: |
+          if [ ! -f data.json ]; then
+            echo "data.json 파일이 생성되지 않았습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --staged --quiet; then
+            echo "변경된 데이터가 없습니다."
+          else
+            git commit -m "chore: update genshin briefing data"
+            git push
+          fi
+
+      - name: 실행 오류 최종 확인
+        if: steps.run_bot.outcome == 'failure'
+        run: |
+          echo "수집 중 오류가 발생했습니다. 위 단계의 [실행 진단 리포트]와 웹사이트의 [시스템 상태]를 확인해 주세요."
+          exit 1
