@@ -18,6 +18,10 @@ EXCLUDED_MODEL_KEYWORDS = (
     "imagen", "nano", "learnlm", "vision"
 )
 
+WEAPON_BANNER_KEYWORDS = (
+    "신의 주조", "무기 이벤트", "무기 기원", "epitome", "weapon"
+)
+
 
 def fetch_bytes(url, headers=None, timeout=15):
     req_headers = {
@@ -49,13 +53,76 @@ def sanitize_url(url, fallback=""):
     return fallback
 
 
-def make_short_keyword(title):
-    """카페 내부 검색이 잘 걸리도록 제목에서 불필요한 괄호/기호를 제거해 핵심 2어절 추출"""
-    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|《[^》]*》|«[^»]*»|「|」|『|』|['\"“”‘’!?,.:~·]", " ", clean_text(title))
-    words = [w for w in s.split() if len(w) >= 2 and w not in ("원신", "안내", "공지", "이벤트", "업데이트", "진행", "개최")]
-    if words:
-        return " ".join(words[:2])
-    return clean_text(title)[:15]
+def is_weapon_banner(*texts):
+    joined = " ".join(clean_text(t) for t in texts).lower()
+    return any(k in joined for k in WEAPON_BANNER_KEYWORDS)
+
+
+def parse_to_kst_dt(val):
+    """유닉스 타임스탬프(초/밀리초) 또는 날짜 문자열을 KST datetime으로 변환"""
+    if val is None or val == "":
+        return None
+    if isinstance(val, (int, float)):
+        ts = float(val)
+        if ts > 1e12:
+            ts /= 1000.0
+        if ts > 1e8:
+            try:
+                return datetime.fromtimestamp(ts, tz=KST)
+            except Exception:
+                return None
+        return None
+
+    s = str(val).strip()
+    if s.isdigit():
+        return parse_to_kst_dt(int(s))
+
+    iso_try = s.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(iso_try)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return dt.astimezone(KST)
+    except Exception:
+        pass
+
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y/%m/%d %H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:19], fmt).replace(tzinfo=KST)
+        except Exception:
+            continue
+    return None
+
+
+def extract_hoyolab_content(raw_content):
+    """HoYoLAB 게시글 본문(JSON 구조 또는 HTML)에서 텍스트와 삽입 이미지를 함께 추출"""
+    if not raw_content:
+        return "", []
+    text_parts = []
+    images = []
+    raw_str = str(raw_content).strip()
+
+    try:
+        parsed = json.loads(raw_str)
+        if isinstance(parsed, list):
+            for op in parsed:
+                if not isinstance(op, dict):
+                    continue
+                ins = op.get("insert")
+                if isinstance(ins, str):
+                    text_parts.append(ins)
+                elif isinstance(ins, dict):
+                    img = sanitize_url(ins.get("image"))
+                    if img:
+                        images.append(img)
+            cleaned = re.sub(r"\s+", " ", "".join(text_parts)).strip()
+            return cleaned[:1000], images
+    except Exception:
+        pass
+
+    cleaned = re.sub(r"<[^>]+>", " ", raw_str)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned[:1000], images
 
 
 def record_step(steps, name, status, detail):
@@ -134,8 +201,93 @@ def collect_public_codes(steps):
     return list(found.values())
 
 
+def collect_pickup_calendar(steps, now_kst):
+    """실시간 기원 캘린더(Ennead)에서 현재 진행 중인 캐릭터 픽업 배너 수집 (무기 기원 제외)"""
+    active_banners = []
+    try:
+        res = fetch_json("https://api.ennead.cc/mihoyo/genshin/calendar", timeout=15)
+        raw_items = []
+        if isinstance(res, dict):
+            for key in ("banners", "character_banners", "events", "current", "active"):
+                val = res.get(key)
+                if isinstance(val, list):
+                    raw_items.extend(val)
+        elif isinstance(res, list):
+            raw_items = res
+
+        seen_titles = set()
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            title = clean_text(item.get("name") or item.get("title") or item.get("banner_name"))
+            btype = clean_text(item.get("type") or item.get("category") or item.get("type_name"))
+            img = sanitize_url(item.get("image") or item.get("banner") or item.get("image_url") or item.get("img"))
+            chars = item.get("characters") or item.get("featured") or []
+            if isinstance(chars, list):
+                char_names = [
+                    clean_text(c.get("name") if isinstance(c, dict) else c)
+                    for c in chars if c
+                ]
+                char_names = [c for c in char_names if c]
+            else:
+                char_names = []
+
+            if not title or title in seen_titles:
+                continue
+            if is_weapon_banner(title, btype):
+                continue
+
+            # 기원/배너 항목만 선별 (events 배열에 일반 이벤트가 섞인 경우 구분)
+            looks_like_wish = (
+                "wish" in btype.lower()
+                or "banner" in btype.lower()
+                or "기원" in title
+                or "기원" in btype
+                or "character" in btype.lower()
+                or bool(char_names)
+            )
+            if not looks_like_wish:
+                continue
+
+            start_dt = parse_to_kst_dt(item.get("start_time") or item.get("start") or item.get("begin_time"))
+            end_dt = parse_to_kst_dt(item.get("end_time") or item.get("end"))
+
+            # 종료된 기원이나 아직 시작 전 기원은 제외
+            if end_dt and end_dt < now_kst:
+                continue
+            if start_dt and start_dt > now_kst + timedelta(hours=12):
+                continue
+
+            seen_titles.add(title)
+            period_str = ""
+            if start_dt and end_dt:
+                period_str = f"{start_dt.strftime('%Y-%m-%d %H:%M')} ~ {end_dt.strftime('%Y-%m-%d %H:%M')} KST"
+            elif end_dt:
+                period_str = f"~ {end_dt.strftime('%Y-%m-%d %H:%M')} KST 종료"
+
+            active_banners.append({
+                "ref_id": f"B{len(active_banners) + 1}",
+                "title": title,
+                "characters": char_names,
+                "period_text": period_str,
+                "end_iso": end_dt.isoformat() if end_dt else "",
+                "image": img,
+                "url": sanitize_url(item.get("url") or item.get("link")),
+                "source_name": "실시간 기원 캘린더"
+            })
+
+        if active_banners:
+            record_step(steps, "2-3. 픽업 기원 캘린더 (Ennead)", "OK", f"진행 중 캐릭터 기원 {len(active_banners)}개 확보")
+        else:
+            record_step(steps, "2-3. 픽업 기원 캘린더 (Ennead)", "OK", "캘린더 응답 확인 -> HoYoLAB 공식 기원 공지와 교차 분석 진행")
+    except Exception as e:
+        record_step(steps, "2-3. 픽업 기원 캘린더 (Ennead)", "WARN", f"캘린더 접속 스킵 ({type(e).__name__}) -> HoYoLAB 공식 기원 공지로 자동 대체")
+
+    return active_banners
+
+
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/정보 폭넓게 수집 (진행중 픽업·이벤트 원문 확보)"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 기원 공지 상세 본문 확보"""
     collected = []
     seen_ids = set()
     headers = {
@@ -152,7 +304,7 @@ def collect_hoyolab_official(steps):
 
     for news_type, label in type_map:
         try:
-            url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=15&type={news_type}"
+            url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=20&type={news_type}"
             res = fetch_json(url, headers=headers, timeout=15)
             items = res.get("data", {}).get("list", []) if isinstance(res, dict) else []
             for entry in items:
@@ -181,13 +333,13 @@ def collect_hoyolab_official(steps):
                     img_url = sanitize_url(post.get("cover"))
 
                 desc = clean_text(post.get("desc")) or clean_text(post.get("content"))
-                desc = re.sub(r"<[^>]+>", " ", desc)
-                desc = re.sub(r"\s+", " ", desc).strip()[:280]
+                desc_text, _ = extract_hoyolab_content(desc)
 
                 collected.append({
+                    "post_id": post_id,
                     "category": label,
                     "title": subject,
-                    "desc": desc,
+                    "desc": desc_text[:300],
                     "date_kst": dt_str,
                     "created_ts": int(created_ts) if str(created_ts).isdigit() else 0,
                     "url": f"https://www.hoyolab.com/article/{post_id}",
@@ -199,100 +351,60 @@ def collect_hoyolab_official(steps):
 
     collected.sort(key=lambda x: x.get("created_ts", 0), reverse=True)
     result = []
-    for idx, item in enumerate(collected[:25], start=1):
-        clean_item = {k: v for k, v in item.items() if k != "created_ts"}
-        clean_item["ref_id"] = f"H{idx}"
-        result.append(clean_item)
+    wish_posts = []
+
+    for idx, item in enumerate(collected[:35], start=1):
+        rid = f"H{idx}"
+        entry = {
+            "ref_id": rid,
+            "post_id": item["post_id"],
+            "category": item["category"],
+            "title": item["title"],
+            "desc": item["desc"],
+            "date_kst": item["date_kst"],
+            "url": item["url"],
+            "source_name": item["source_name"],
+            "image": item["image"]
+        }
+        result.append(entry)
+
+        # 캐릭터 기원 관련 공식 공지 판별 (무기 기원 제외)
+        title = entry["title"]
+        is_wish_post = (
+            ("기원" in title or "확률 UP" in title or "확률 up" in title.lower())
+            and not is_weapon_banner(title)
+        )
+        if is_wish_post and len(wish_posts) < 6:
+            wish_posts.append(entry)
+
+    # 기원 공지는 상세 본문을 추가 조회해 정확한 종료 일시와 5성/4성 캐릭터 정보 확보
+    enriched_cnt = 0
+    for wp in wish_posts:
+        try:
+            full_url = f"https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={wp['post_id']}"
+            full_res = fetch_json(full_url, headers=headers, timeout=12)
+            full_post = full_res.get("data", {}).get("post", {}).get("post") or {}
+            full_text, extra_imgs = extract_hoyolab_content(full_post.get("content") or full_post.get("structured_content"))
+            if full_text:
+                wp["detail_text"] = full_text[:900]
+                wp["desc"] = full_text[:450]
+                enriched_cnt += 1
+            if not wp["image"] and extra_imgs:
+                wp["image"] = extra_imgs[0]
+        except Exception as e:
+            print(f"[HoYoLAB getPostFull {wp['post_id']}] 스킵: {e}")
 
     if result:
-        record_step(steps, "2-3. 원신 공식 공지·이벤트 (HoYoLAB)", "OK", f"최신 공식 원문 {len(result)}개 확보 (진행중 이벤트·기원 포함)")
+        record_step(
+            steps,
+            "2-4. 원신 공식 공지·기원 (HoYoLAB)",
+            "OK",
+            f"공식 원문 {len(result)}개 확보 (캐릭터 기원 공지 {len(wish_posts)}개 · 본문 분석 {enriched_cnt}개)"
+        )
     else:
-        record_step(steps, "2-3. 원신 공식 공지·이벤트 (HoYoLAB)", "WARN", "공식 글 목록을 가져오지 못했습니다.")
-    return result
+        record_step(steps, "2-4. 원신 공식 공지·기원 (HoYoLAB)", "WARN", "공식 글 목록을 가져오지 못했습니다.")
 
-
-def collect_naver_official_cafe(steps, saved_club_id=""):
-    """원신 공식 네이버 카페(cafe.naver.com/genshin) clubId 확보 및 공식 공지 글 수집 시도"""
-    club_id = clean_text(saved_club_id)
-    cafe_headers = {
-        "Referer": "https://cafe.naver.com/genshin",
-        "Origin": "https://cafe.naver.com"
-    }
-
-    # 1) clubId 자동 조회
-    if not club_id:
-        try:
-            gate = fetch_json(
-                "https://apis.naver.com/cafe-web/cafe2/CafeGateInfo.json?cluburl=genshin",
-                headers=cafe_headers,
-                timeout=12
-            )
-            cid = gate.get("message", {}).get("result", {}).get("cafeInfoView", {}).get("cafeId")
-            if cid:
-                club_id = str(cid)
-        except Exception:
-            pass
-
-    if not club_id:
-        try:
-            html = fetch_bytes("https://cafe.naver.com/genshin", timeout=12).decode("utf-8", errors="ignore")
-            m = re.search(r'(?:g_sClubId\s*=\s*"|clubid=)(\d{6,10})', html, re.IGNORECASE)
-            if m:
-                club_id = m.group(1)
-        except Exception:
-            pass
-
-    # 2) 공식 게시판 글 직접 수집 시도 (가능한 경우 정확한 글번호 URL 확보)
-    cafe_posts = []
-    if club_id:
-        try:
-            list_url = (
-                "https://apis.naver.com/cafe-web/cafe2/ArticleListV2dot1.json"
-                f"?search.clubid={club_id}&search.page=1&userDisplay=30&search.boardtype=L"
-            )
-            res = fetch_json(list_url, headers=cafe_headers, timeout=12)
-            raw_list = res.get("message", {}).get("result", {}).get("articleList", [])
-            official_menu_kw = ("공지", "이벤트", "업데이트", "안내", "소식", "방송", "개발자", "기원")
-            idx = 0
-            for item in raw_list:
-                if not isinstance(item, dict):
-                    continue
-                aid = clean_text(item.get("articleId"))
-                subject = clean_text(item.get("subject"))
-                menu_name = clean_text(item.get("menuName"))
-                writer = clean_text(item.get("writerNickname"))
-                is_notice = bool(item.get("notice")) or any(k in menu_name for k in official_menu_kw) or ("페이몬" in writer) or ("GM" in writer.upper())
-                if not aid or not subject or not is_notice:
-                    continue
-                idx += 1
-                ts = item.get("writeDateTimestamp") or 0
-                try:
-                    dt_str = datetime.fromtimestamp(int(ts) / 1000, tz=KST).strftime("%Y-%m-%d %H:%M KST")
-                except Exception:
-                    dt_str = ""
-                cafe_posts.append({
-                    "ref_id": f"C{idx}",
-                    "category": "공식공지" if "공지" in menu_name else ("이벤트" if "이벤트" in menu_name else "소식"),
-                    "title": subject,
-                    "desc": f"[{menu_name}] {subject}",
-                    "date_kst": dt_str,
-                    "url": f"https://cafe.naver.com/genshin/{aid}",
-                    "source_name": "공식 네이버 카페",
-                    "image": sanitize_url(item.get("representImage"))
-                })
-                if len(cafe_posts) >= 8:
-                    break
-        except Exception as e:
-            print(f"[Naver Cafe 글목록] 스킵: {e}")
-
-    if club_id and cafe_posts:
-        record_step(steps, "2-4. 공식 네이버 카페 연동", "OK", f"카페 ID({club_id}) 확인 및 공식 글 {len(cafe_posts)}개 직접 링크 확보")
-    elif club_id:
-        record_step(steps, "2-4. 공식 네이버 카페 연동", "OK", f"카페 ID({club_id}) 확보 -> 카페 내부 바로 검색 링크 활성화")
-    else:
-        record_step(steps, "2-4. 공식 네이버 카페 연동", "WARN", "카페 ID 자동 조회 실패 (해외 서버 제한 가능성)")
-
-    return club_id, cafe_posts
+    return result, wish_posts
 
 
 def collect_korean_news_rss(steps):
@@ -409,7 +521,7 @@ def call_gemini(model_name, prompt, use_search=False):
         method="POST"
     )
     try:
-        with urllib.request.urlopen(req, timeout=50) as resp:
+        with urllib.request.urlopen(req, timeout=55) as resp:
             result = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="ignore")
@@ -456,7 +568,7 @@ def load_existing_data():
     return {
         "last_updated_kst": "",
         "active_model": "",
-        "cafe_club_id": "",
+        "pickup_banners": [],
         "redeem_codes": [],
         "schedules": [],
         "briefings": [],
@@ -510,23 +622,34 @@ def main():
 
     # 2단계: 실시간 데이터 수집
     public_codes = collect_public_codes(steps)
-    official_posts = collect_hoyolab_official(steps)
-    cafe_club_id, cafe_posts = collect_naver_official_cafe(steps, saved_club_id=existing.get("cafe_club_id", ""))
+    calendar_banners = collect_pickup_calendar(steps, now_kst)
+    official_posts, wish_posts = collect_hoyolab_official(steps)
     news_items = collect_korean_news_rss(steps)
 
-    all_sources = official_posts + cafe_posts + news_items
-    has_live_feeds = bool(all_sources)
+    has_live_feeds = bool(official_posts or news_items or calendar_banners)
 
-    # ref_id -> 실제 원문 메타데이터 매핑 (가짜 링크/메인페이지 방지용)
+    # ref_id -> 실제 원문 메타데이터 매핑 (검증된 이미지 & 원문 URL만 허용)
     ref_map = {}
+    for b in calendar_banners:
+        ref_map[b["ref_id"]] = {
+            "url": b["url"],
+            "source_name": b["source_name"],
+            "image": b["image"],
+            "title": b["title"],
+            "end_iso": b["end_iso"],
+            "period_text": b["period_text"]
+        }
+
     prompt_sources = []
-    for src in all_sources:
+    for src in official_posts[:25] + news_items:
         rid = src["ref_id"]
         ref_map[rid] = {
             "url": src["url"],
             "source_name": src["source_name"],
             "image": src.get("image", ""),
-            "title": src["title"]
+            "title": src["title"],
+            "end_iso": "",
+            "period_text": ""
         }
         prompt_sources.append({
             "ref_id": rid,
@@ -537,32 +660,83 @@ def main():
             "desc": src.get("desc", "")
         })
 
+    # 기원 후보 데이터 (캘린더 + HoYoLAB 기원 공지 상세 본문)
+    pickup_candidates = []
+    for b in calendar_banners:
+        pickup_candidates.append({
+            "ref_id": b["ref_id"],
+            "source": "Ennead 캘린더",
+            "title": b["title"],
+            "characters": b["characters"],
+            "period_text": b["period_text"],
+            "end_iso": b["end_iso"],
+            "has_image": bool(b["image"])
+        })
+    for wp in wish_posts:
+        # wish_posts가 official_posts[:25] 밖에 있을 수 있으므로 ref_map 보장
+        if wp["ref_id"] not in ref_map:
+            ref_map[wp["ref_id"]] = {
+                "url": wp["url"],
+                "source_name": wp["source_name"],
+                "image": wp.get("image", ""),
+                "title": wp["title"],
+                "end_iso": "",
+                "period_text": ""
+            }
+        pickup_candidates.append({
+            "ref_id": wp["ref_id"],
+            "source": "HoYoLAB 공식 기원 공지",
+            "date_kst": wp["date_kst"],
+            "title": wp["title"],
+            "detail_text": wp.get("detail_text") or wp.get("desc", ""),
+            "has_image": bool(wp["image"])
+        })
+
     # 3단계: 모델 탐색
     candidate_models = discover_gemini_models(steps, preferred_model=existing.get("active_model", ""))
 
-    # 4단계: Gemini AI 요약 (반드시 실제 근거 글의 ref_id를 지정하도록 강제)
+    # 4단계: Gemini AI 분석 (현재 진행 중인 캐릭터 픽업 + 리딤코드 + 브리핑 + 일정)
     prompt = f"""
 현재 한국 시각은 {now_label} 입니다.
 당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 데일리 허브 편집자입니다.
 
-아래는 방금 실시간으로 수집한 실제 원신 데이터입니다.
+아래 실시간 수집 데이터를 바탕으로 한국 유저에게 딱 맞게 정리해 주세요.
 
 [1. 실시간 활성 리딤코드]
 {json.dumps(public_codes, ensure_ascii=False)}
 
-[2. 실시간 수집된 원문 게시글 목록 (고유번호 ref_id 포함)]
+[2. 캐릭터 픽업 기원 후보 (캘린더 및 HoYoLAB 공식 기원 공지 본문)]
+{json.dumps(pickup_candidates, ensure_ascii=False)}
+
+[3. 실시간 수집된 원신 공식 공지·이벤트·뉴스 (고유번호 ref_id 포함)]
 {json.dumps(prompt_sources, ensure_ascii=False)}
 
 매우 중요한 작성 규칙:
-1. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요(예: 원석 x60, 모험가의 경험 x5). 없는 코드는 지어내지 마세요.
-2. briefing.items: 위 [2]에서 한국 유저에게 중요한 소식(배포/웹이벤트/인게임 이벤트/픽업기원/특별방송/공식공지/주요이슈) 5~8개를 선별해 핵심 내용을 2~3줄로 요약하세요.
-   - 반드시 각 항목의 근거가 된 글의 `ref_id` (예: "H1", "C2", "N1")를 정확히 기재하세요.
-   - `cafe_keyword`: 공식 네이버 카페에서 관련 글을 바로 찾을 때 쓸 **짧은 핵심 단어 1~2개**만 적으세요 (예: "특별 방송", "기원", "웹이벤트" 등. 문장 금지).
-3. schedules: 위 [2]의 실제 게시글 안에 언급된 진행 중이거나 다가오는 일정(픽업 기원, 이벤트, 특별 방송, 점검 등) 4~6개를 정리하세요.
-   - **반드시 위 [2]에 실제 근거 게시글이 있는 일정만 작성하고, 그 글의 `ref_id`를 정확히 기재하세요.** 근거 글(`ref_id`)이 없는 일정은 절대 추측해서 지어내지 마세요!
+1. pickup_banners (가장 중요):
+   - 위 [2]에서 현재 시각({now_label}) 기준 **지금 진행 중인 캐릭터 이벤트 기원**(전반기/후반기 캐릭터 픽업, 묶음 기원 등)만 1~3개 선별하세요.
+   - **무기 기원('신의 주조', '무기 이벤트 기원', 'Epitome Invocation')은 절대 포함하지 마세요.**
+   - 이미 종료된 이전 픽업 기원도 제외하세요.
+   - 반드시 `has_image`가 true인 항목의 `ref_id`를 연결해 배너 사진이 표시되게 하세요.
+   - `end_iso`: 한국 시각(KST, +09:00) 기준 정확한 기원 종료 시각을 `YYYY-MM-DDTHH:MM:SS+09:00` 형식으로 기재하세요 (예: `2026-12-01T15:59:59+09:00`). 본문에서 정확한 종료 일시를 확인할 수 없으면 빈 문자열 `""`로 두세요.
+   - 하나의 통합 공지 글에 캐릭터 픽업 2개가 함께 적혀 있다면, 같은 `ref_id`를 써서 2개의 항목으로 나누어 정리해도 됩니다.
+2. redeem_codes: 위 [1]의 리딤코드 보상을 자연스러운 한국어로 번역하세요. 없는 코드는 지어내지 마세요.
+3. briefing.items: 위 [3]에서 한국 유저에게 중요한 소식 5~8개를 선별해 2~3줄로 요약하고, 근거 글의 `ref_id`를 정확히 기재하세요.
+4. schedules: 위 [3]에 실제 근거 글이 있는 진행 중/예정 일정 4~6개를 정리하고, 근거 글의 `ref_id`를 기재하세요. 근거 없는 일정은 지어내지 마세요.
 
 반드시 마크다운 코드블록 없이 순수 JSON 형식만 출력하세요.
 {{
+  "pickup_banners": [
+    {{
+      "ref_id": "H2",
+      "phase_label": "캐릭터 이벤트 기원 | 캐릭터 이벤트 기원-2 | 묶음 기원",
+      "banner_title": "기원 이름",
+      "featured_5star": "5성 픽업 캐릭터 이름 (한국어)",
+      "featured_4star": ["4성 캐릭1", "4성 캐릭2", "4성 캐릭3"],
+      "period_text": "YYYY-MM-DD ~ YYYY-MM-DD HH:MM KST",
+      "end_iso": "YYYY-MM-DDTHH:MM:SS+09:00",
+      "summary": "캐릭터 원소·특징 한 줄 소개"
+    }}
+  ],
   "redeem_codes": [
     {{
       "code": "영문대문자숫자코드",
@@ -577,8 +751,7 @@ def main():
       "title": "일정 제목",
       "date_kst": "YYYY-MM-DD HH:MM KST 또는 기간",
       "category": "방송 | 점검 | 이벤트 | 픽업",
-      "summary": "핵심 내용 한 줄 요약",
-      "cafe_keyword": "핵심단어 1~2개"
+      "summary": "핵심 내용 한 줄 요약"
     }}
   ],
   "briefing": {{
@@ -589,8 +762,7 @@ def main():
         "category": "리딤코드 | 공식공지 | 이벤트 | 방송 | 이슈",
         "title": "소식 제목",
         "summary": "한국 유저 기준 핵심 내용 2~3줄 요약",
-        "importance": "높음 | 보통",
-        "cafe_keyword": "핵심단어 1~2개"
+        "importance": "높음 | 보통"
       }}
     ]
   }}
@@ -635,8 +807,97 @@ def main():
         fatal_error = all_err
         error_guide = diagnose_error(all_err)
 
-    # 5단계: ref_id 기반 정확한 원문 URL 매핑 및 저장
+    # 5단계: 데이터 검증 및 저장
     if parsed is not None:
+        # 5-1. 캐릭터 픽업 배너 정제 (무기 기원 이중 차단 + 검증된 이미지/원문 매핑)
+        raw_banners = parsed.get("pickup_banners")
+        final_banners = []
+        seen_banner_keys = set()
+
+        if isinstance(raw_banners, list):
+            for b in raw_banners:
+                if not isinstance(b, dict):
+                    continue
+                phase = clean_text(b.get("phase_label")) or "캐릭터 이벤트 기원"
+                btitle = clean_text(b.get("banner_title"))
+                star5 = clean_text(b.get("featured_5star"))
+                if is_weapon_banner(phase, btitle, star5):
+                    continue
+
+                rid = clean_text(b.get("ref_id")).upper()
+                meta = ref_map.get(rid) or {}
+                img_url = meta.get("image", "")
+                post_url = meta.get("url", "")
+                end_iso = clean_text(b.get("end_iso")) or meta.get("end_iso", "")
+                period_text = clean_text(b.get("period_text")) or meta.get("period_text", "")
+
+                # 이미지가 비어 있거나 HoYoLAB 원문 링크가 비어 있으면 관련 기원 공지에서 보강
+                if (not img_url or not post_url) and wish_posts:
+                    for wp in wish_posts:
+                        if star5 and (star5 in wp["title"] or star5 in wp.get("detail_text", "")):
+                            if not img_url and wp.get("image"):
+                                img_url = wp["image"]
+                            if not post_url and wp.get("url"):
+                                post_url = wp["url"]
+                            break
+
+                # 종료 시각이 명백히 지난 배너는 스킵
+                end_dt = parse_to_kst_dt(end_iso)
+                if end_dt and end_dt < now_kst - timedelta(hours=1):
+                    continue
+                valid_end_iso = end_dt.isoformat() if end_dt else ""
+
+                raw_star4 = b.get("featured_4star")
+                star4 = [clean_text(x) for x in raw_star4 if clean_text(x)][:4] if isinstance(raw_star4, list) else []
+
+                dedup_key = (star5 or btitle).lower()
+                if not dedup_key or dedup_key in seen_banner_keys:
+                    continue
+                seen_banner_keys.add(dedup_key)
+
+                final_banners.append({
+                    "phase_label": phase,
+                    "banner_title": btitle or meta.get("title", "캐릭터 이벤트 기원"),
+                    "featured_5star": star5 or btitle or "현재 픽업 캐릭터",
+                    "featured_4star": star4,
+                    "period_text": period_text,
+                    "end_iso": valid_end_iso,
+                    "summary": clean_text(b.get("summary")),
+                    "image": img_url,
+                    "url": post_url
+                })
+
+        # AI가 배너를 비웠을 경우를 대비한 자동 안전장치 (수집된 기원 후보에서 직접 구성)
+        if not final_banners:
+            for cb in calendar_banners[:2]:
+                final_banners.append({
+                    "phase_label": "캐릭터 이벤트 기원",
+                    "banner_title": cb["title"],
+                    "featured_5star": cb["characters"][0] if cb["characters"] else cb["title"],
+                    "featured_4star": cb["characters"][1:4] if len(cb["characters"]) > 1 else [],
+                    "period_text": cb["period_text"],
+                    "end_iso": cb["end_iso"],
+                    "summary": "현재 진행 중인 캐릭터 픽업 기원",
+                    "image": cb["image"],
+                    "url": cb["url"]
+                })
+        if not final_banners:
+            for wp in wish_posts[:2]:
+                final_banners.append({
+                    "phase_label": "캐릭터 이벤트 기원",
+                    "banner_title": wp["title"],
+                    "featured_5star": wp["title"],
+                    "featured_4star": [],
+                    "period_text": wp["date_kst"] + " 공지",
+                    "end_iso": "",
+                    "summary": wp["desc"][:120],
+                    "image": wp["image"],
+                    "url": wp["url"]
+                })
+
+        final_banners = final_banners[:4]
+
+        # 5-2. 리딤코드 병합
         prev_code_map = {
             c["code"]: c
             for c in existing.get("redeem_codes", [])
@@ -679,6 +940,7 @@ def main():
         if not merged_codes and existing.get("redeem_codes"):
             merged_codes = existing["redeem_codes"]
 
+        # 5-3. 브리핑 저장
         briefings = existing.get("briefings", [])
         if not isinstance(briefings, list):
             briefings = []
@@ -694,7 +956,6 @@ def main():
                     rid = clean_text(it.get("ref_id")).upper()
                     meta = ref_map.get(rid)
                     title = clean_text(it.get("title")) or (meta["title"] if meta else "제목 없음")
-                    kw = clean_text(it.get("cafe_keyword")) or make_short_keyword(title)
                     clean_items.append({
                         "category": clean_text(it.get("category")) or "이슈",
                         "title": title,
@@ -702,8 +963,7 @@ def main():
                         "importance": clean_text(it.get("importance")) or "보통",
                         "url": meta["url"] if meta else "",
                         "source_name": meta["source_name"] if meta else "",
-                        "image": meta["image"] if meta else "",
-                        "cafe_keyword": kw
+                        "image": meta["image"] if meta else ""
                     })
 
             new_briefing = {
@@ -716,6 +976,7 @@ def main():
             briefings.insert(0, new_briefing)
             briefings = briefings[:60]
 
+        # 5-4. 일정 저장
         raw_schedules = parsed.get("schedules")
         if isinstance(raw_schedules, list) and raw_schedules:
             schedules = []
@@ -725,33 +986,30 @@ def main():
                 rid = clean_text(s.get("ref_id")).upper()
                 meta = ref_map.get(rid)
                 title = clean_text(s.get("title")) or (meta["title"] if meta else "일정")
-                kw = clean_text(s.get("cafe_keyword")) or make_short_keyword(title)
                 schedules.append({
                     "title": title,
                     "date_kst": clean_text(s.get("date_kst")) or "일시 미정",
                     "category": clean_text(s.get("category")) or "이벤트",
                     "summary": clean_text(s.get("summary")),
                     "url": meta["url"] if meta else "",
-                    "source_name": meta["source_name"] if meta else "",
-                    "cafe_keyword": kw
+                    "source_name": meta["source_name"] if meta else ""
                 })
         else:
             schedules = existing.get("schedules", [])
 
         existing["last_updated_kst"] = now_label
         existing["active_model"] = used_model
-        if cafe_club_id:
-            existing["cafe_club_id"] = cafe_club_id
+        if final_banners:
+            existing["pickup_banners"] = final_banners
         existing["redeem_codes"] = merged_codes
         existing["schedules"] = schedules
         existing["briefings"] = briefings
 
-        linked_sched = sum(1 for s in schedules if s.get("url"))
         record_step(
             steps,
             "5. 데이터 저장",
             "OK",
-            f"모델: {used_model} / 리딤코드 {len(merged_codes)}개, 원문연결 일정 {linked_sched}/{len(schedules)}건 저장"
+            f"모델: {used_model} / 픽업 배너 {len(final_banners)}개, 리딤코드 {len(merged_codes)}개, 일정 {len(schedules)}건 저장"
         )
     else:
         record_step(steps, "5. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지")
