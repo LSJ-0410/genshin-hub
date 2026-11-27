@@ -10,6 +10,12 @@ KST = timezone(timedelta(hours=9))
 DATA_FILE = "data.json"
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
+EXCLUDED_MODEL_KEYWORDS = (
+    "image", "tts", "audio", "live", "embedding", "aqa",
+    "robotics", "computer-use", "deep-research", "veo",
+    "imagen", "nano", "learnlm", "vision"
+)
+
 
 def fetch_json(url, timeout=15):
     req = urllib.request.Request(
@@ -30,7 +36,7 @@ def clean_text(value):
 
 def record_step(steps, name, status, detail):
     """단계별 실행 결과를 기록하고 로그에 출력"""
-    short_detail = detail[:300]
+    short_detail = detail[:350]
     steps.append({
         "name": name,
         "status": status,   # OK | WARN | ERROR
@@ -49,7 +55,7 @@ def diagnose_error(err_text):
     if "HTTP 403" in upper or "PERMISSION_DENIED" in upper:
         return "API 키 권한이 거부되었습니다. Google AI Studio에서 키가 정상 활성 상태인지 확인해 주세요."
     if "HTTP 404" in upper or "NOT_FOUND" in upper:
-        return "AI 모델 이름(gemini-3.0-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
+        return "호출 가능한 AI 모델을 찾지 못했습니다. 위 단계의 'AI 모델 자동 탐색' 목록을 확인해 주세요."
     if "HTTP 429" in upper or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
         return "무료 Gemini API 호출 한도를 잠시 초과했습니다. 보통 다음 자동 실행 시간에 정상 복구됩니다."
     if "TIMED OUT" in upper or "TIMEOUT" in upper or "URLERROR" in upper:
@@ -80,11 +86,11 @@ def collect_public_codes(steps):
                 }
                 count += 1
         if count > 0:
-            record_step(steps, "리딤코드 소스1 (HoyoCodes)", "OK", f"{count}개 수집 완료")
+            record_step(steps, "2-1. 리딤코드 소스1 (HoyoCodes)", "OK", f"{count}개 수집 완료")
         else:
-            record_step(steps, "리딤코드 소스1 (HoyoCodes)", "WARN", "접속은 성공했으나 수집된 코드가 0개입니다.")
+            record_step(steps, "2-1. 리딤코드 소스1 (HoyoCodes)", "WARN", "접속은 성공했으나 수집된 코드가 0개입니다.")
     except Exception as e:
-        record_step(steps, "리딤코드 소스1 (HoyoCodes)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
+        record_step(steps, "2-1. 리딤코드 소스1 (HoyoCodes)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
 
     # 소스 2: api.ennead.cc
     try:
@@ -102,17 +108,66 @@ def collect_public_codes(steps):
                     "source": "Ennead API"
                 }
                 added += 1
-        record_step(steps, "리딤코드 소스2 (Ennead)", "OK", f"신규 {added}개 추가 병합 (누적 {len(found)}개)")
+        record_step(steps, "2-2. 리딤코드 소스2 (Ennead)", "OK", f"신규 {added}개 추가 병합 (누적 {len(found)}개)")
     except Exception as e:
-        record_step(steps, "리딤코드 소스2 (Ennead)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
+        record_step(steps, "2-2. 리딤코드 소스2 (Ennead)", "WARN", f"접속 실패 ({type(e).__name__}: {e})")
 
     return list(found.values())
 
 
-def call_gemini(prompt, use_search=True):
+def rank_model(model_name):
+    """무료 Flash 계열 최신 모델을 우선 선택하기 위한 정렬 점수"""
+    short = model_name.replace("models/", "").lower()
+    is_flash = 1 if "flash" in short else 0
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)", short)
+    ver = float(m.group(1)) if m else 0.0
+    is_latest_alias = 1 if short == "gemini-flash-latest" else 0
+    not_lite = 1 if "lite" not in short else 0
+    not_exp = 1 if ("exp" not in short and "thinking" not in short) else 0
+    not_preview = 1 if "preview" not in short else 0
+    not_dated = 1 if not re.search(r"-\d{2}-\d{2}|-\d{3}$", short) else 0
+    return (is_flash, ver, is_latest_alias, not_lite, not_exp, not_preview, not_dated)
+
+
+def discover_gemini_models(steps):
+    """Google ListModels API로 현재 키에서 사용 가능한 Gemini 모델 자동 탐색"""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}&pageSize=100"
+    try:
+        res = fetch_json(url, timeout=20)
+        models = res.get("models", []) if isinstance(res, dict) else []
+        candidates = []
+        for m in models:
+            if not isinstance(m, dict):
+                continue
+            name = clean_text(m.get("name"))
+            methods = m.get("supportedGenerationMethods") or []
+            short = name.replace("models/", "").lower()
+            if "generateContent" not in methods:
+                continue
+            if "gemini" not in short:
+                continue
+            if any(bad in short for bad in EXCLUDED_MODEL_KEYWORDS):
+                continue
+            candidates.append(name)
+
+        candidates.sort(key=rank_model, reverse=True)
+        if candidates:
+            preview = ", ".join(c.replace("models/", "") for c in candidates[:6])
+            record_step(steps, "3. AI 모델 자동 탐색", "OK", f"후보 {len(candidates)}개 발견 (우선순위: {preview})")
+            return candidates
+
+        record_step(steps, "3. AI 모델 자동 탐색", "WARN", "조건에 맞는 모델이 없어 기본 후보로 시도합니다.")
+    except Exception as e:
+        record_step(steps, "3. AI 모델 자동 탐색", "WARN", f"목록 조회 실패 ({type(e).__name__}: {e}) -> 기본 후보로 시도")
+
+    return ["models/gemini-flash-latest", "models/gemini-2.5-flash-lite"]
+
+
+def call_gemini(model_name, prompt, use_search=True):
+    model_path = model_name if model_name.startswith("models/") else f"models/{model_name}"
     url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-3.0-flash:generateContent?key={GEMINI_API_KEY}"
+        "https://generativelanguage.googleapis.com/v1beta/"
+        f"{model_path}:generateContent?key={GEMINI_API_KEY}"
     )
     gen_config = {"temperature": 0.2}
     if not use_search:
@@ -179,6 +234,7 @@ def load_existing_data():
             pass
     return {
         "last_updated_kst": "",
+        "active_model": "",
         "redeem_codes": [],
         "schedules": [],
         "briefings": [],
@@ -235,7 +291,10 @@ def main():
     if any(s["status"] == "WARN" for s in steps):
         overall = "WARNING"
 
-    # 3단계: Gemini AI 웹 검색 + 요약
+    # 3단계: 사용 가능 모델 자동 탐색
+    candidate_models = discover_gemini_models(steps)
+
+    # 4단계: Gemini AI 웹 검색 + 요약 (사용 가능한 모델이 성공할 때까지 자동 순회)
     prompt = f"""
 현재 한국 시각은 {now_label} 입니다.
 당신은 원신(Genshin Impact) 한국 서버(Asia) 유저를 위한 자동 브리핑 비서입니다.
@@ -283,29 +342,53 @@ def main():
 """
 
     parsed = None
-    try:
-        raw = call_gemini(prompt, use_search=True)
-        parsed = extract_json(raw)
-        if not isinstance(parsed, dict):
-            raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
-        record_step(steps, "3. Gemini AI 분석 (웹 검색)", "OK", "최신 검색 및 한국어 요약 성공")
-    except Exception as e1:
-        record_step(steps, "3. Gemini AI 분석 (웹 검색)", "WARN", f"실패하여 기본 모드로 재시도 ({type(e1).__name__}: {e1})")
-        overall = "WARNING"
-        try:
-            raw = call_gemini(prompt, use_search=False)
-            parsed = extract_json(raw)
-            if not isinstance(parsed, dict):
-                raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
-            record_step(steps, "3-1. Gemini AI 분석 (기본 모드)", "OK", "기본 모드로 요약 복구 성공")
-            error_guide = "실시간 웹 검색 연동이 일시 실패하여 기본 모드로 대체 실행되었습니다. 수집된 공개 API 코드는 정상 반영됩니다."
-        except Exception as e2:
-            record_step(steps, "3-1. Gemini AI 분석 (기본 모드)", "ERROR", f"최종 실패 ({type(e2).__name__}: {e2})")
-            overall = "ERROR"
-            fatal_error = str(e2)
-            error_guide = diagnose_error(f"{e1} / {e2}")
+    used_model = ""
+    attempt_errors = []
 
-    # 4단계: 데이터 병합 및 저장 (AI 실패 시에도 기존 데이터는 유지하고 오류 상태만 기록)
+    for model_name in candidate_models[:6]:
+        short_name = model_name.replace("models/", "")
+        # 먼저 웹 검색 연동 시도
+        try:
+            raw = call_gemini(model_name, prompt, use_search=True)
+            data_obj = extract_json(raw)
+            if not isinstance(data_obj, dict):
+                raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
+            parsed = data_obj
+            used_model = short_name
+            record_step(steps, f"4. Gemini AI 분석 ({short_name})", "OK", "최신 웹 검색 및 한국어 요약 성공")
+            break
+        except Exception as e1:
+            err1_str = str(e1)
+            attempt_errors.append(f"{short_name}(검색): {err1_str[:160]}")
+            # 모델 자체가 404거나 사용 불가면 다음 후보 모델로 즉시 이동
+            if "HTTP 404" in err1_str or "NOT_FOUND" in err1_str.upper() or "NO LONGER AVAILABLE" in err1_str.upper():
+                record_step(steps, f"4. 모델 스킵 ({short_name})", "WARN", "사용 불가 모델이라 다음 후보로 자동 전환")
+                continue
+
+            # 웹 검색 도구 문제일 수 있으므로 기본 모드로 1회 재시도
+            try:
+                raw = call_gemini(model_name, prompt, use_search=False)
+                data_obj = extract_json(raw)
+                if not isinstance(data_obj, dict):
+                    raise ValueError("JSON 최상위 구조가 객체가 아닙니다.")
+                parsed = data_obj
+                used_model = short_name
+                overall = "WARNING"
+                record_step(steps, f"4. Gemini AI 분석 ({short_name} 기본모드)", "OK", "기본 모드로 요약 성공")
+                error_guide = "실시간 웹 검색 연동이 일시 실패하여 기본 모드로 대체 실행되었습니다. 수집된 공개 API 코드는 정상 반영됩니다."
+                break
+            except Exception as e2:
+                attempt_errors.append(f"{short_name}(기본): {str(e2)[:160]}")
+                record_step(steps, f"4. 모델 스킵 ({short_name})", "WARN", f"호출 실패 ({type(e2).__name__}) -> 다음 후보로 전환")
+
+    if parsed is None:
+        all_err = " | ".join(attempt_errors)
+        record_step(steps, "4. Gemini AI 분석", "ERROR", f"후보 모델 모두 실패: {all_err[:280]}")
+        overall = "ERROR"
+        fatal_error = all_err
+        error_guide = diagnose_error(all_err)
+
+    # 5단계: 데이터 병합 및 저장
     if parsed is not None:
         prev_code_map = {
             c["code"]: c
@@ -391,17 +474,18 @@ def main():
             schedules = existing.get("schedules", [])
 
         existing["last_updated_kst"] = now_label
+        existing["active_model"] = used_model
         existing["redeem_codes"] = merged_codes
         existing["schedules"] = schedules
         existing["briefings"] = briefings
         record_step(
             steps,
-            "4. 데이터 저장",
+            "5. 데이터 저장",
             "OK",
-            f"리딤코드 {len(merged_codes)}개, 일정 {len(schedules)}개, 브리핑 {len(briefings)}일치 저장"
+            f"사용 모델: {used_model} / 리딤코드 {len(merged_codes)}개, 일정 {len(schedules)}개, 브리핑 {len(briefings)}일치 저장"
         )
     else:
-        record_step(steps, "4. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지 (오류 진단 정보만 기록)")
+        record_step(steps, "5. 데이터 저장", "WARN", "AI 분석 실패로 기존 데이터 유지 (오류 진단 정보만 기록)")
 
     existing["system_status"] = {
         "overall": overall,
