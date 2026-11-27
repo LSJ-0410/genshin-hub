@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="원신 허브" />
+  <meta name="theme-color" content="#191919" />
+  <title>원신 데일리 허브</title>
+  <style>
+    :root {
+      --bg: #191919;
+      --surface: #202020;
+      --surface-hover: #2a2a2a;
+      --border: #2f2f2f;
+      --text: #ebebeb;
+      --text-muted: #9b9b9b;
+      --accent: #4c9aff;
+      --accent-soft: rgba(76, 154, 255, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.15);
+      --yellow: #d29922;
+      --yellow-soft: rgba(210, 153, 34, 0.16);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.16);
+      --radius: 10px;
+    }
+
+    body.light {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --surface-hover: #efefec;
+      --border: #e6e6e2;
+      --text: #2f3437;
+      --text-muted: #787774;
+      --accent: #2383e2;
+      --accent-soft: rgba(35, 131, 226, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .title-wrap h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-time {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    /* 상태 배지 */
+    .status-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-OK { background: var(--green-soft); color: var(--green); border-color: rgba(63, 185, 80, 0.3); }
+    .status-WARNING { background: var(--yellow-soft); color: var(--yellow); border-color: rgba(210, 153, 34, 0.35); }
+    .status-ERROR { background: var(--red-soft); color: var(--red); border-color: rgba(248, 81, 73, 0.35); }
+    .status-WAIT { background: var(--surface); color: var(--text-muted); border-color: var(--border); }
+
+    /* 탭 네비게이션 */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: var(--surface); color: var(--text); }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* 공통 카드 및 섹션 */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    /* 요약 배너 */
+    .headline-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(76, 154, 255, 0.25);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* 리딤코드 카드 */
+    .code-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+    }
+    .code-row.used {
+      opacity: 0.55;
+    }
+    .code-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .code-check {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      cursor: pointer;
+      accent-color: var(--green);
+    }
+    .code-str {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .code-row.used .code-str { text-decoration: line-through; }
+    .code-rewards {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .code-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* 태그 배지 */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .badge-new { background: var(--red-soft); color: var(--red); }
+    .badge-high { background: var(--yellow-soft); color: var(--yellow); }
+    .badge-cat { background: var(--accent-soft); color: var(--accent); }
+
+    /* 검색 및 필터 바 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .input, .select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .input-grow { flex: 1; min-width: 180px; }
+
+    /* 브리핑 카드 */
+    .briefing-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .briefing-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .briefing-item:first-child { padding-top: 0; }
+    .briefing-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin: 4px 0;
+    }
+    .briefing-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+
+    /* 일정 리스트 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .schedule-date {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 6px 0 4px;
+    }
+
+    /* AI 채팅창 */
+    .chat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      height: 430px;
+      overflow-y: auto;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .diag-step {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .guide-box {
+      background: var(--yellow-soft);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      border: 1px solid #333;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-wrap">
+        <h1>원신 데일리 허브</h1>
+        <div class="meta-time" id="lastUpdated">데이터 불러오는 중...</div>
+      </div>
+      <div class="header-actions">
+        <button class="status-pill status-WAIT" id="statusBadge" onclick="openModal('diagModal')">상태 확인 중</button>
+        <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">라이트</button>
+        <button class="btn btn-sm" onclick="openModal('settingsModal')">설정</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="home">리딤코드 & 오늘</button>
+      <button class="tab-btn" data-tab="schedule">주요 일정</button>
+      <button class="tab-btn" data-tab="archive">과거 브리핑 검색</button>
+      <button class="tab-btn" data-tab="ai">AI 즉석 질문</button>
+    </nav>
+
+    <!-- 탭 1: 리딤코드 & 오늘 브리핑 -->
+    <section id="tab-home" class="panel active">
+      <div id="headlineBox" class="headline-box" style="display:none;"></div>
+
+      <div class="section-title">
+        <span>활성 리딤코드 <span id="unusedCount" style="color:var(--accent); font-size:0.88rem;"></span></span>
+        <span style="font-size:0.78rem; color:var(--text-muted); font-weight:400;">[바로 교환] 클릭 시 자동 체크</span>
+      </div>
+
+      <div class="code-filters">
+        <button class="chip active" data-code-filter="unused" onclick="setCodeFilter('unused')">미사용만 보기</button>
+        <button class="chip" data-code-filter="all" onclick="setCodeFilter('all')">전체 보기</button>
+        <button class="chip" data-code-filter="used" onclick="setCodeFilter('used')">사용 완료</button>
+      </div>
+
+      <div id="codeList"></div>
+
+      <div class="section-title" style="margin-top:26px;">
+        <span>오늘의 핵심 이슈 브리핑</span>
+        <span id="todayBriefingDate" style="font-size:0.8rem; color:var(--text-muted); font-weight:400;"></span>
+      </div>
+      <div id="todayBriefing" class="card"></div>
+    </section>
+
+    <!-- 탭 2: 주요 일정 -->
+    <section id="tab-schedule" class="panel">
+      <div class="section-title">다가오는 원신 일정 (한국 시각 기준)</div>
+      <div id="scheduleList" class="schedule-grid"></div>
+    </section>
+
+    <!-- 탭 3: 과거 브리핑 검색 -->
+    <section id="tab-archive" class="panel">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" class="input input-grow" placeholder="키워드 검색 (예: 리딤코드, 방송, 이벤트, 점검...)" oninput="renderArchive()" />
+        <select id="catFilter" class="select" onchange="renderArchive()">
+          <option value="ALL">전체 카테고리</option>
+          <option value="리딤코드">리딤코드</option>
+          <option value="방송">방송</option>
+          <option value="이벤트">이벤트</option>
+          <option value="공식공지">공식공지</option>
+          <option value="이슈">이슈</option>
+        </select>
+        <select id="dateFilter" class="select" onchange="renderArchive()">
+          <option value="ALL">전체 날짜</option>
+        </select>
+      </div>
+      <div id="archiveList"></div>
+    </section>
+
+    <!-- 탭 4: AI 즉석 질문 -->
+    <section id="tab-ai" class="panel">
+      <div id="aiKeyNotice" class="guide-box" style="display:none;">
+        즉석 질문 기능을 쓰려면 우측 상단 <b>[설정]</b>에서 무료 Gemini API 키를 한 번만 입력해 주세요. 키는 내 기기 브라우저에만 안전하게 저장됩니다.
+      </div>
+
+      <div class="quick-prompts">
+        <button class="chip" onclick="askQuick('지금 안 쓴 리딤코드랑 보상 요약해줘')">안 쓴 리딤코드 요약</button>
+        <button class="chip" onclick="askQuick('이번 주에 놓치면 안 되는 원신 일정 알려줘')">놓치면 안 되는 일정</button>
+        <button class="chip" onclick="askQuick('오늘 원신 주요 이슈 핵심만 3줄로 정리해줘')">오늘 이슈 3줄 정리</button>
+      </div>
+
+      <div id="chatBox" class="chat-box">
+        <div class="msg msg-ai">안녕하세요! 현재 저장된 원신 리딤코드·일정·최신 브리핑을 바탕으로 궁금한 점을 바로 물어보실 수 있습니다.</div>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" class="input input-grow" placeholder="원신 관련 궁금한 내용을 입력하세요..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-primary" id="sendBtn" onclick="sendChat()">전송</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 시스템 진단 모달 -->
+  <div class="modal-backdrop" id="diagModal" onclick="if(event.target===this) closeModal('diagModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>자동화 시스템 진단 리포트</strong>
+        <button class="btn btn-sm" onclick="closeModal('diagModal')">닫기</button>
+      </div>
+      <div id="diagContent"></div>
+    </div>
+  </div>
+
+  <!-- 설정 모달 -->
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>내 기기 설정</strong>
+        <button class="btn btn-sm" onclick="closeModal('settingsModal')">닫기</button>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <label style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:6px;">
+          Gemini API 키 (즉석 AI 질문용 · 내 기기에만 저장)
+        </label>
+        <input type="password" id="apiKeyInput" class="input" style="width:100%; margin-bottom:8px;" placeholder="AIza... 로 시작하는 무료 키 입력" />
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="saveApiKey()">키 저장</button>
+          <button class="btn btn-sm" onclick="clearApiKey()">키 삭제</button>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+          ※ 이 키는 외부 서버로 올라가지 않으며 현재 브라우저에만 보관됩니다.
+        </p>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <label style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:6px;">
+          사용 완료 리딤코드 기록 백업 / 복원 (PC ↔ 모바일 이동용)
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="exportUsedCodes()">체크 기록 복사</button>
+          <button class="btn btn-sm" onclick="importUsedCodes()">체크 기록 불러오기</button>
+          <button class="btn btn-sm" onclick="resetUsedCodes()">체크 초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_USED = "genshin_hub_used_codes_v1";
+    const STORAGE_KEY = "genshin_hub_gemini_key_v1";
+    const STORAGE_THEME = "genshin_hub_theme_v1";
+
+    let hubData = null;
+    let codeFilter = "unused";
+    let chatHistory = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getUsedSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_USED) || "[]");
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveUsedSet(set) {
+      localStorage.setItem(STORAGE_USED, JSON.stringify(Array.from(set)));
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light");
+      localStorage.setItem(STORAGE_THEME, isLight ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isLight ? "다크" : "라이트";
+    }
+
+    function initTheme() {
+      if (localStorage.getItem(STORAGE_THEME) === "light") {
+        document.body.classList.add("light");
+        document.getElementById("themeBtn").textContent = "다크";
+      }
+    }
+
+    function openModal(id) {
+      if (id === "settingsModal") {
+        document.getElementById("apiKeyInput").value = localStorage.getItem(STORAGE_KEY) || "";
+      }
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // 탭 전환
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "ai") updateAiNotice();
+      });
+    });
+
+    function setCodeFilter(filter) {
+      codeFilter = filter;
+      document.querySelectorAll("[data-code-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.codeFilter === filter);
+      });
+      renderCodes();
+    }
+
+    function markCodeUsed(code, isUsed) {
+      const used = getUsedSet();
+      if (isUsed) used.add(code);
+      else used.delete(code);
+      saveUsedSet(used);
+      renderCodes();
+    }
+
+    function redeemAndCheck(code) {
+      markCodeUsed(code, true);
+      showToast(code + " 교환 페이지 열기 & 사용 완료 체크됨!");
+      const url = "https://genshin.hoyoverse.com/ko/gift?code=" + encodeURIComponent(code);
+      window.open(url, "_blank", "noopener");
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        showToast("코드 복사됨: " + code);
+      }).catch(() => {
+        prompt("아래 코드를 복사하세요:", code);
+      });
+    }
+
+    function renderCodes() {
+      const container = document.getElementById("codeList");
+      const codes = (hubData && hubData.redeem_codes) || [];
+      const usedSet = getUsedSet();
+      const unusedCnt = codes.filter(c => !usedSet.has(c.code)).length;
+      document.getElementById("unusedCount").textContent = `(미사용 ${unusedCnt} / 전체 ${codes.length})`;
+
+      const filtered = codes.filter(c => {
+        const isUsed = usedSet.has(c.code);
+        if (codeFilter === "unused") return !isUsed;
+        if (codeFilter === "used") return isUsed;
+        return true;
+      });
+
+      if (!filtered.length) {
+        const msg = codes.length === 0
+          ? "아직 수집된 리딤코드가 없습니다. 깃허브 Actions를 한 번 실행해 주세요."
+          : (codeFilter === "unused" ? "모든 리딤코드를 사용 완료했습니다!" : "표시할 리딤코드가 없습니다.");
+        container.innerHTML = `<div class="card empty-state">${escapeHtml(msg)}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const code = escapeHtml(item.code);
+        const isUsed = usedSet.has(item.code);
+        return `
+          <div class="code-row ${isUsed ? "used" : ""}">
+            <div class="code-left">
+              <input type="checkbox" class="code-check" ${isUsed ? "checked" : ""}
+                onchange="markCodeUsed('${code}', this.checked)" title="사용 완료 체크" />
+              <div>
+                <div>
+                  <span class="code-str">${code}</span>
+                  ${item.is_new ? '<span class="badge badge-new">NEW</span>' : ""}
+                  ${item.note ? `<span class="badge">${escapeHtml(item.note)}</span>` : ""}
+                </div>
+                <div class="code-rewards">${escapeHtml(item.rewards || "보상 정보 확인")}</div>
+              </div>
+            </div>
+            <div class="code-actions">
+              <button class="btn btn-sm" onclick="copyCode('${code}')">복사</button>
+              <button class="btn btn-primary btn-sm" onclick="redeemAndCheck('${code}')">바로 교환</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTodayBriefing() {
+      const box = document.getElementById("todayBriefing");
+      const headlineEl = document.getElementById("headlineBox");
+      const briefings = (hubData && hubData.briefings) || [];
+
+      if (!briefings.length) {
+        headlineEl.style.display = "none";
+        box.innerHTML = '<div class="empty-state">아직 수집된 브리핑이 없습니다. 깃허브 Actions에서 첫 실행을 완료하면 여기에 표시됩니다.</div>';
+        return;
+      }
+
+      const latest = briefings[0];
+      headlineEl.textContent = "오늘의 한 줄: " + (latest.headline || "");
+      headlineEl.style.display = latest.headline ? "block" : "none";
+      document.getElementById("todayBriefingDate").textContent = latest.updated_at || latest.date || "";
+
+      const items = latest.items || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="empty-state">등록된 세부 이슈가 없습니다.</div>';
+        return;
+      }
+
+      box.innerHTML = items.map(it => `
+        <div class="briefing-item">
+          <div>
+            <span class="badge badge-cat">${escapeHtml(it.category || "이슈")}</span>
+            ${it.importance === "높음" ? '<span class="badge badge-high">중요</span>' : ""}
+          </div>
+          <div class="briefing-title">${escapeHtml(it.title)}</div>
+          <div class="briefing-summary">${escapeHtml(it.summary)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderSchedules() {
+      const container = document.getElementById("scheduleList");
+      const schedules = (hubData && hubData.schedules) || [];
+      if (!schedules.length) {
+        container.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">등록된 주요 일정이 없습니다.</div>';
+        return;
+      }
+      container.innerHTML = schedules.map(s => `
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-cat">${escapeHtml(s.category || "일정")}</span>
+          <div class="schedule-date">${escapeHtml(s.date_kst || "일시 미정")}</div>
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">${escapeHtml(s.title)}</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(s.summary)}</div>
+        </div>
+      `).join("");
+    }
+
+    function populateDateFilter() {
+      const sel = document.getElementById("dateFilter");
+      const briefings = (hubData && hubData.briefings) || [];
+      sel.innerHTML = '<option value="ALL">전체 날짜</option>' +
+        briefings.map(b => `<option value="${escapeHtml(b.date)}">${escapeHtml(b.date)}</option>`).join("");
+    }
+
+    function renderArchive() {
+      const container = document.getElementById("archiveList");
+      const briefings = (hubData && hubData.briefings) || [];
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const date = document.getElementById("dateFilter").value;
+
+      const results = [];
+      briefings.forEach(b => {
+        if (date !== "ALL" && b.date !== date) return;
+        const matchedItems = (b.items || []).filter(it => {
+          if (cat !== "ALL" && it.category !== cat) return false;
+          if (!q) return true;
+          const hay = `${it.title} ${it.summary} ${it.category} ${b.headline}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (matchedItems.length) {
+          results.push({ date: b.date, headline: b.headline, items: matchedItems });
+        }
+      });
+
+      if (!results.length) {
+        container.innerHTML = '<div class="card empty-state">검색 조건에 맞는 과거 브리핑이 없습니다.</div>';
+        return;
+      }
+
+      container.innerHTML = results.map(group => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+            <strong>${escapeHtml(group.date)}</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(group.headline)}</span>
+          </div>
+          ${group.items.map(it => `
+            <div class="briefing-item">
+              <span class="badge badge-cat">${escapeHtml(it.category)}</span>
+              ${it.importance === "높음" ? '<span class="badge badge-high">중요</span>' : ""}
+              <div class="briefing-title">${escapeHtml(it.title)}</div>
+              <div class="briefing-summary">${escapeHtml(it.summary)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderDiagnostics(fetchError) {
+      const badge = document.getElementById("statusBadge");
+      const content = document.getElementById("diagContent");
+
+      if (fetchError) {
+        badge.className = "status-pill status-WAIT";
+        badge.textContent = "첫 실행 대기";
+        content.innerHTML = `
+          <div class="guide-box">
+            아직 <b>data.json</b> 데이터 파일이 생성되지 않았습니다.<br/>
+            깃허브 저장소의 <b>Actions → Genshin Daily Briefing → Run workflow</b>를 눌러 첫 수집을 실행해 주세요.
+          </div>
+          <div class="diag-step">상세 메시지: ${escapeHtml(fetchError)}</div>
+        `;
+        return;
+      }
+
+      const st = (hubData && hubData.system_status) || {};
+      const overall = st.overall || "OK";
+      const labelMap = { OK: "정상 작동", WARNING: "일부 경고", ERROR: "오류 발생" };
+      badge.className = "status-pill status-" + overall;
+      badge.textContent = labelMap[overall] || overall;
+
+      const stepsHtml = (st.steps || []).map(s => {
+        const color = s.status === "OK" ? "var(--green)" : (s.status === "WARN" ? "var(--yellow)" : "var(--red)");
+        return `
+          <div class="diag-step">
+            <div style="font-weight:700; color:${color};">[${escapeHtml(s.status)}] ${escapeHtml(s.name)}</div>
+            <div style="color:var(--text-muted); margin-top:3px;">${escapeHtml(s.detail)}</div>
+          </div>
+        `;
+      }).join("");
+
+      content.innerHTML = `
+        <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+          마지막 점검 시각: ${escapeHtml(st.checked_at_kst || hubData.last_updated_kst || "-")}
+        </div>
+        ${st.error_guide ? `<div class="guide-box"><strong>원인 및 해결 안내:</strong><br/>${escapeHtml(st.error_guide)}</div>` : ""}
+        ${stepsHtml || '<div class="diag-step">기록된 진단 단계가 없습니다.</div>'}
+      `;
+    }
+
+    // 설정 기능
+    function saveApiKey() {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      if (!val) {
+        showToast("API 키를 입력해 주세요.");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      updateAiNotice();
+      closeModal("settingsModal");
+      showToast("내 기기에 API 키가 저장되었습니다.");
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("apiKeyInput").value = "";
+      updateAiNotice();
+      showToast("저장된 API 키를 삭제했습니다.");
+    }
+
+    function exportUsedCodes() {
+      const raw = JSON.stringify(Array.from(getUsedSet()));
+      navigator.clipboard.writeText(raw).then(() => {
+        showToast("체크 기록이 복사되었습니다! 다른 기기에서 불러오기 하세요.");
+      }).catch(() => prompt("아래 텍스트를 복사하세요:", raw));
+    }
+
+    function importUsedCodes() {
+      const raw = prompt("다른 기기에서 복사한 체크 기록을 붙여넣으세요:");
+      if (!raw) return;
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error();
+        const merged = new Set([...getUsedSet(), ...arr]);
+        saveUsedSet(merged);
+        renderCodes();
+        showToast("체크 기록을 불러왔습니다!");
+      } catch {
+        showToast("형식이 올바르지 않습니다.");
+      }
+    }
+
+    function resetUsedCodes() {
+      if (!confirm("사용 완료 체크 기록을 모두 초기화할까요?")) return;
+      localStorage.removeItem(STORAGE_USED);
+      renderCodes();
+      showToast("체크 기록을 초기화했습니다.");
+    }
+
+    // AI 채팅 기능
+    function updateAiNotice() {
+      const hasKey = !!(localStorage.getItem(STORAGE_KEY) || "").trim();
+      document.getElementById("aiKeyNotice").style.display = hasKey ? "none" : "block";
+    }
+
+    function appendMsg(role, text) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "msg-user" : "msg-ai");
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function askQuick(text) {
+      document.getElementById("chatInput").value = text;
+      sendChat();
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
+      const question = input.value.trim();
+      if (!question) return;
+
+      const apiKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      if (!apiKey) {
+        updateAiNotice();
+        openModal("settingsModal");
+        showToast("먼저 무료 Gemini API 키를 입력해 주세요.");
+        return;
+      }
+
+      input.value = "";
+      appendMsg("user", question);
+      const loadingEl = appendMsg("ai", "답변을 정리하는 중...");
+      document.getElementById("sendBtn").disabled = true;
+
+      const usedArr = Array.from(getUsedSet());
+      const contextData = hubData ? {
+        last_updated_kst: hubData.last_updated_kst,
+        redeem_codes: (hubData.redeem_codes || []).map(c => ({
+          ...c,
+          used_by_me: usedArr.includes(c.code)
+        })),
+        schedules: hubData.schedules || [],
+        latest_briefing: (hubData.briefings || [])[0] || null
+      } : {};
+
+      const sysPrompt =
+        "당신은 원신(Genshin Impact) 한국 유저를 돕는 개인 비서입니다. " +
+        "아래 최신 수집 데이터를 우선 참고하여 한국어로 간결하고 정확하게 답변하세요.\n" +
+        JSON.stringify(contextData);
+
+      chatHistory.push({ role: "user", parts: [{ text: question }] });
+
+      try {
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents: chatHistory.slice(-10)
+            })
+          }
+        );
+
+        const json = await res.json();
+        if (!res.ok) {
+          const errMsg = json?.error?.message || ("HTTP " + res.status);
+          throw new Error(errMsg);
+        }
+
+        const reply = (json.candidates?.[0]?.content?.parts || [])
+          .map(p => p.text || "")
+          .join("\n")
+          .trim() || "응답을 생성하지 못했습니다.";
+
+        loadingEl.textContent = reply;
+        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+      } catch (err) {
+        chatHistory.pop();
+        let guide = "오류가 발생했습니다: " + err.message;
+        if (/API_KEY_INVALID|API key not valid/i.test(err.message)) {
+          guide = "API 키가 올바르지 않습니다. [설정]에서 Gemini API 키를 다시 확인해 주세요.";
+        } else if (/429|RESOURCE_EXHAUSTED|quota/i.test(err.message)) {
+          guide = "무료 API 요청 한도를 잠시 초과했습니다. 1분 정도 뒤에 다시 질문해 주세요.";
+        }
+        loadingEl.textContent = guide;
+      } finally {
+        document.getElementById("sendBtn").disabled = false;
+      }
+    }
+
+    async function loadData() {
+      initTheme();
+      updateAiNotice();
+      try {
+        const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        hubData = await res.json();
+        document.getElementById("lastUpdated").textContent =
+          "최근 자동 업데이트: " + (hubData.last_updated_kst || "기록 없음");
+        renderCodes();
+        renderTodayBriefing();
+        renderSchedules();
+        populateDateFilter();
+        renderArchive();
+        renderDiagnostics(null);
+      } catch (err) {
+        document.getElementById("lastUpdated").textContent = "초기 데이터 대기 중";
+        renderCodes();
+        renderTodayBriefing();
+        renderSchedules();
+        renderArchive();
+        renderDiagnostics(err.message);
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
