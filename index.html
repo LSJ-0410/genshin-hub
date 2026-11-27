@@ -812,7 +812,7 @@
     </header>
 
     <!-- 현재 진행 중인 캐릭터 픽업 기원 쇼케이스 (무기 기원 제외) -->
-    <section id="pickupShowcase" class="pickup-showcase" style="display:none;"></section>
+    <section id="pickupShowcase" class="pickup-showcase" style="display:none;" onmouseenter="stopAutoSlide()" onmouseleave="startAutoSlide()"></section>
 
     <div class="stats-row">
       <div class="stat-card" onclick="switchTab('home')">
@@ -965,6 +965,24 @@
     let chatHistory = [];
     let currentBannerIdx = 0;
     let countdownTimerId = null;
+    let autoSlideTimerId = null;
+
+    function stopAutoSlide() {
+      if (autoSlideTimerId) {
+        clearInterval(autoSlideTimerId);
+        autoSlideTimerId = null;
+      }
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      const banners = (hubData && hubData.pickup_banners) || [];
+      if (banners.length > 1) {
+        autoSlideTimerId = setInterval(() => {
+          selectBanner(currentBannerIdx + 1);
+        }, 5000);
+      }
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1164,6 +1182,7 @@
           if (el) el.textContent = formatRemaining(b.end_iso, b.period_text);
         }, 1000);
       }
+      startAutoSlide();
     }
 
     /* --- 리딤코드 --- */
