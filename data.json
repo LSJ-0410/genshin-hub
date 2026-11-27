@@ -1,0 +1,43 @@
+{
+  "last_updated_kst": "",
+  "redeem_codes": [],
+  "schedules": [],
+  "briefings": [],
+  "system_status": {
+    "overall": "ERROR",
+    "checked_at_kst": "2026-11-28 04:30 KST",
+    "steps": [
+      {
+        "name": "1. API 키 확인",
+        "status": "OK",
+        "detail": "정상 인식됨 (길이 53자)"
+      },
+      {
+        "name": "리딤코드 소스1 (HoyoCodes)",
+        "status": "OK",
+        "detail": "6개 수집 완료"
+      },
+      {
+        "name": "리딤코드 소스2 (Ennead)",
+        "status": "OK",
+        "detail": "신규 3개 추가 병합 (누적 9개)"
+      },
+      {
+        "name": "3. Gemini AI 분석 (웹 검색)",
+        "status": "WARN",
+        "detail": "실패하여 기본 모드로 재시도 (RuntimeError: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Inter)"
+      },
+      {
+        "name": "3-1. Gemini AI 분석 (기본 모드)",
+        "status": "ERROR",
+        "detail": "최종 실패 (RuntimeError: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Inter)"
+      },
+      {
+        "name": "4. 데이터 저장",
+        "status": "WARN",
+        "detail": "AI 분석 실패로 기존 데이터 유지 (오류 진단 정보만 기록)"
+      }
+    ],
+    "error_guide": "AI 모델 이름(gemini-2.5-flash) 또는 요청 주소를 찾지 못했습니다. 모델명 업데이트가 필요합니다."
+  }
+}
