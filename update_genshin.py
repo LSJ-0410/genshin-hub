@@ -22,8 +22,13 @@ WEAPON_BANNER_KEYWORDS = (
     "신의 주조", "무기 이벤트", "무기 기원", "epitome", "weapon"
 )
 
-IMAGE_EXT_RE = re.compile(
-    r"https?://[^\s\"'<>\\)]+?\.(?:png|jpe?g|webp|gif)(?:\?[^\s\"'<>\\)]*)?",
+HOYOLAB_IMG_RE = re.compile(
+    r"https?://(?:upload-os-bbs|bbs-static|act-upload|webstatic)\.[a-zA-Z0-9.-]+/[^\s\"'<>\\)}\]]+\.(?:png|jpe?g|webp|gif)",
+    re.IGNORECASE
+)
+
+ANY_IMG_RE = re.compile(
+    r"https?://[^\s\"'<>\\)}\]]+\.(?:png|jpe?g|webp|gif)",
     re.IGNORECASE
 )
 
@@ -52,7 +57,7 @@ def clean_text(value):
 
 
 def sanitize_url(url, fallback=""):
-    u = clean_text(url)
+    u = clean_text(url).replace("\\/", "/")
     if u.startswith("https://") or u.startswith("http://"):
         return u
     return fallback
@@ -98,68 +103,53 @@ def parse_to_kst_dt(val):
     return None
 
 
-def collect_images_recursive(obj, out_list):
-    """중첩된 JSON/문자열에서 등장 순서대로 이미지 URL을 모두 수집"""
-    if obj is None:
-        return
-    if isinstance(obj, str):
-        s = obj.strip()
-        if s.startswith("{") or s.startswith("["):
-            try:
-                parsed = json.loads(s)
-                collect_images_recursive(parsed, out_list)
-                return
-            except Exception:
-                pass
-        for m in IMAGE_EXT_RE.findall(s):
-            u = sanitize_url(m)
-            if u and u not in out_list:
-                out_list.append(u)
-        for m in re.findall(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', s, re.IGNORECASE):
-            u = sanitize_url(m)
-            if u and u not in out_list:
-                out_list.append(u)
-    elif isinstance(obj, list):
-        for elem in obj:
-            collect_images_recursive(elem, out_list)
-    elif isinstance(obj, dict):
-        for k in ("image", "url", "cover", "icon", "img"):
-            if k in obj and isinstance(obj[k], str):
-                u = sanitize_url(obj[k])
-                if u and IMAGE_EXT_RE.search(u) and u not in out_list:
-                    out_list.append(u)
-        for v in obj.values():
-            if isinstance(v, (dict, list, str)):
-                collect_images_recursive(v, out_list)
+def extract_images_from_blob(blob):
+    """JSON 객체/문자열을 통째로 스캔해 등장 순서대로 고유 이미지 URL 추출"""
+    if blob is None:
+        return []
+    try:
+        dumped = blob if isinstance(blob, str) else json.dumps(blob, ensure_ascii=False)
+    except Exception:
+        dumped = str(blob)
+
+    unescaped = dumped.replace("\\/", "/").replace("\\u002F", "/")
+    found = []
+
+    # 1순위: HoYoLAB 공식 업로드 도메인 이미지
+    for m in HOYOLAB_IMG_RE.findall(unescaped):
+        u = sanitize_url(m)
+        if u and u not in found:
+            found.append(u)
+
+    # 2순위: 그 외 일반 이미지 URL (아바타/아이콘 제외)
+    for m in ANY_IMG_RE.findall(unescaped):
+        u = sanitize_url(m)
+        low = u.lower()
+        if any(skip in low for skip in ("avatar", "emoji", "sticker", "badge", "icon")):
+            continue
+        if u and u not in found:
+            found.append(u)
+
+    return found
 
 
-def extract_hoyolab_content(raw_content):
-    """HoYoLAB 게시글 본문에서 텍스트와 모든 이미지 URL을 순서대로 추출"""
+def extract_text_from_content(raw_content):
     if not raw_content:
-        return "", []
-    text_parts = []
-    images = []
+        return ""
     raw_str = str(raw_content).strip()
-
     try:
         parsed = json.loads(raw_str)
         if isinstance(parsed, list):
+            parts = []
             for op in parsed:
-                if not isinstance(op, dict):
-                    continue
-                ins = op.get("insert")
-                if isinstance(ins, str):
-                    text_parts.append(ins)
-            collect_images_recursive(parsed, images)
-            cleaned = re.sub(r"\s+", " ", "".join(text_parts)).strip()
-            return cleaned[:1000], images
+                if isinstance(op, dict) and isinstance(op.get("insert"), str):
+                    parts.append(op["insert"])
+            if parts:
+                return re.sub(r"\s+", " ", "".join(parts)).strip()[:1000]
     except Exception:
         pass
-
-    collect_images_recursive(raw_str, images)
     cleaned = re.sub(r"<[^>]+>", " ", raw_str)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return cleaned[:1000], images
+    return re.sub(r"\s+", " ", cleaned).strip()[:1000]
 
 
 def record_step(steps, name, status, detail):
@@ -322,7 +312,7 @@ def collect_pickup_calendar(steps, now_kst):
 
 
 def collect_hoyolab_official(steps):
-    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 본문 내 모든 이미지 추출"""
+    """HoYoLAB 원신 한국어 공식 공지/이벤트/기원 글 수집 + 본문 내 기원1·기원2 이미지 모두 추출"""
     collected = []
     seen_ids = set()
     headers = {
@@ -371,7 +361,7 @@ def collect_hoyolab_official(steps):
                     all_imgs.append(cover_url)
 
                 desc = clean_text(post.get("desc")) or clean_text(post.get("content"))
-                desc_text, _ = extract_hoyolab_content(desc)
+                desc_text = extract_text_from_content(desc)
 
                 collected.append({
                     "post_id": post_id,
@@ -432,19 +422,24 @@ def collect_hoyolab_official(steps):
                 or full_post.get("multi_language_content")
                 or full_data
             )
-            full_text, extra_imgs = extract_hoyolab_content(raw_body)
+            full_text = extract_text_from_content(raw_body)
             if full_text:
                 wp["detail_text"] = full_text[:950]
                 wp["desc"] = full_text[:450]
                 enriched_cnt += 1
 
+            # 응답 전체(full_res)에서 등장 순서대로 모든 이미지 URL 추출
+            extra_imgs = extract_images_from_blob(full_res)
             if extra_imgs:
-                merged = list(wp["images"])
+                merged = []
                 for u in extra_imgs:
                     if u not in merged:
                         merged.append(u)
+                for u in wp["images"]:
+                    if u not in merged:
+                        merged.append(u)
                 wp["images"] = merged
-                if not wp["image"]:
+                if merged:
                     wp["image"] = merged[0]
             total_wish_imgs += len(wp["images"])
         except Exception as e:
