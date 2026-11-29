@@ -1,52 +1,38 @@
 {
-  "last_updated_kst": "2026-11-29 20:49 KST",
+  "last_updated_kst": "2026-11-30 07:08 KST",
   "redeem_codes": [
     {
       "code": "PJ2KEBRAYSRM",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 리딤코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10000, 모험가의 경험 x10, 정제용 마반 광석 x5, 생선 국수 x5, 절운고추 닭고기볶음 x5",
-      "note": "육성 재화 및 요리 리딤코드",
+      "note": "방송/이벤트 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJWFB784MFL",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "이벤트 방송 및 특별 리딤코드",
+      "note": "버전 이벤트 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "POYMANSXF877",
-      "rewards": "원석 x20, 복제 결정 x160",
-      "note": "이벤트 리딤코드",
+      "rewards": "원석 x20, 복제 결정석 x160",
+      "note": "특수 보상 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "CDOF4X83H7X2",
+      "rewards": "모라 x10000, 모험가의 경험 x10, 정제용 마법 광석 x5, 볶은 생선 국수 x5, 절운고추 닭고기 x5",
+      "note": "육성 재료 및 음식 패키지",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJWQVRI39BE",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "특별 리딤코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "QYJW21ZVV5Z8",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "특별 리딤코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "QYJW92K1DS3X",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "특별 리딤코드",
+      "note": "최신 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
@@ -56,59 +42,126 @@
       "note": "자동 수집",
       "added_date": "2026-11-28",
       "is_new": false
+    },
+    {
+      "code": "QYJW21ZVV5Z8",
+      "rewards": "Primogem ×60, Adventurer's Experience ×5",
+      "note": "자동 수집",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "QYJW92K1DS3X",
+      "rewards": "Primogem ×60, Adventurer's Experience ×5",
+      "note": "자동 수집",
+      "added_date": "2026-11-28",
+      "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "「별바다 여행·즉흥」 이벤트 오픈 예정",
+      "title": "「별바다 여행·즉흥」 이벤트",
       "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "별바다 여행 스테이지 완료 시 '여행 견문' 및 영롱한 결정 보상 획득 가능",
+      "summary": "별바다 여행 스테이지를 완료하고 알록달록 선물함 재화인 「영롱한 결정」 획득 가능",
       "url": "https://www.hoyolab.com/article/47597059",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「투지 포착」 촬영 도전 이벤트",
-      "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
-      "category": "이벤트",
-      "summary": "지정된 조건을 만족하며 전투 현장을 촬영하는 재미있는 촬영 도전 이벤트",
-      "url": "https://www.hoyolab.com/article/47558481",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
       "title": "「별세계 메모리얼」 웹이벤트",
-      "date_kst": "2026-11-27 18:00 ~ 2026-12-08 04:59 KST",
+      "date_kst": "2026-11-27 ~ 2026-12-08 04:59 KST",
       "category": "이벤트",
-      "summary": "웹이벤트 임무 수행 시 구현의 수정 및 별바다 세계 아이템 등 다양한 보상 지급",
+      "summary": "웹이벤트 임무 수행 후 구현의 수정 및 별바다 세계 아이템 등 보상 수령",
       "url": "https://www.hoyolab.com/article/47579095",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "일곱 성인의 소환 격투 모드: 빠른 기책",
+      "title": "「투지 포착」 재미있는 촬영 도전 이벤트",
+      "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
+      "category": "이벤트",
+      "summary": "지정된 조건에 맞춰 필드에서 재미있는 촬영 미션을 수행하고 보상 획득",
+      "url": "https://www.hoyolab.com/article/47558481",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「일곱 성인의 소환」 격투 모드: 빠른 기책",
       "date_kst": "2026-11-21 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
-      "summary": "만능 원소 및 행동 카드 코스트 감소 특수 규칙이 적용되는 카드 게임 격투 모드",
+      "summary": "만능 원소 및 카드 코스트 감면 특수 규칙이 적용된 일곱 성인의 소환 격투 모드",
       "url": "https://www.hoyolab.com/article/47493297",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「쾅쾅 블록 격파」 이벤트 종료 임박",
-      "date_kst": "2026-11-20 11:00 ~ 2026-11-30 04:59 KST",
-      "category": "이벤트",
-      "summary": "채굴 로봇을 조작해 필드 블록을 발굴하고 점수에 따른 보상을 수령하는 이벤트",
-      "url": "https://www.hoyolab.com/article/47482557",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「지맥 제압전」 이벤트",
+      "title": "「지맥 제압전」 혼돈의 지맥 도전 이벤트",
       "date_kst": "2026-11-11 11:00 ~ 2026-12-15 04:59 KST",
       "category": "이벤트",
-      "summary": "혼돈의 지맥을 정화하고 도전 과제를 달성하여 다양한 성장의 재료 획득",
+      "summary": "혼돈의 지맥에 맞서 전투 도전을 완료하고 각종 원석 및 육성 재화 수령",
       "url": "https://www.hoyolab.com/article/47375132",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-11-30",
+      "updated_at": "2026-11-30 07:08 KST",
+      "headline": "신규 픽업 자백·린네아 등장 및 오늘 오전 11시 「별바다 여행·즉흥」 이벤트 시작!",
+      "items": [
+        {
+          "category": "이벤트",
+          "title": "「별바다 여행·즉흥」 개방 안내",
+          "summary": "오늘(11월 30일) 오전 11시부터 「별바다 여행·즉흥」 이벤트가 개방됩니다. 여행 견문을 모아 선물함 재화인 「영롱한 결정」을 획득하세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47597059",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/25/fb9ab124ef94fb726402d777f3b14c59_5914661086509093164.jpg"
+        },
+        {
+          "category": "픽업",
+          "title": "7.2 버전 2기 캐릭터 이벤트 기원 오픈",
+          "summary": "신규 ★5 캐릭터 자백과 린네아의 픽업 기원이 12월 15일 15:59까지 진행됩니다. ★4 캐릭터 일루가, 아이노, 응광도 함께 등장합니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47494924",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「별세계 메모리얼」 한정 웹이벤트 진행 중",
+          "summary": "12월 8일까지 진행되는 기간 한정 웹이벤트입니다. 간단한 미션을 완수하고 구현의 수정 등 성장에 필요한 보상을 수령하세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47579095",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/26/0/0ee3d0023308c6f5a943f832649be10a_2187563357163375824.png"
+        },
+        {
+          "category": "이벤트",
+          "title": "「투지 포착」 촬영 이벤트 오픈 중",
+          "summary": "모험 등급 Lv.20 이상 유저 대상 촬영 도전 이벤트가 진행 중입니다. 카메라 기능으로 전투 특수 장면을 촬영해 보상을 얻을 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47558481",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/24/a58365b36552d2a7687406804907c755_3008554181742531176.png"
+        },
+        {
+          "category": "이벤트",
+          "title": "자백 & 린네아 토픽 토론 원석 이벤트",
+          "summary": "HoYoLAB 공식 토픽 토론에 참여하면 한정 프로필창을 확정 지급하며 추첨을 통해 추가 원석 보상을 받을 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47546919",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/23/bc905c0ef391559efa330b8f772ee9f7_1642641155146411700.png"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.2 버전 오류 수정 및 최적화 안내",
+          "summary": "신규 캐릭터 전투 스킬 및 모션과 관련된 문제들이 최적화되었으며 지속적인 가이드 업데이트가 진행되고 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47312224",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/04/0/e8788ec67e843eeaaa3e4dd42194db43_6209179015704109194.webp"
+        }
+      ]
+    },
     {
       "date": "2026-11-29",
       "updated_at": "2026-11-29 20:49 KST",
@@ -225,7 +278,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-11-29 20:49 KST",
+    "checked_at_kst": "2026-11-30 07:08 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -289,7 +342,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "신규 5성 바위 원소 캐릭터 「샘물에 숨은 세월·자백」 기원 획득 확률 대폭 증가",
+      "summary": "신규 ★5 바위 원소 캐릭터 「샘물에 숨은 세월·자백」 획득 확률 대폭 증가",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg",
       "url": "https://www.hoyolab.com/article/47494924"
     },
@@ -304,7 +357,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "신규 5성 바위 원소 캐릭터 「신비한 박물학자·린네아」 기원 획득 확률 대폭 증가",
+      "summary": "한정 ★5 바위 원소 캐릭터 「신비한 박물학자·린네아」 획득 확률 대폭 증가",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/1cdaabb807c57a8796a3dc097e7b5690_2877512331280306.jpeg",
       "url": "https://www.hoyolab.com/article/47494924"
     }
