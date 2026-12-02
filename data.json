@@ -1,5 +1,5 @@
 {
-  "last_updated_kst": "2026-12-01 14:45 KST",
+  "last_updated_kst": "2026-12-02 15:50 KST",
   "redeem_codes": [
     {
       "code": "PJ2KEBRAYSRM",
@@ -10,7 +10,7 @@
     },
     {
       "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선구이 국수 x5, 절운고추 치킨 x5",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선 국수 볶음 x5, 절운고추 치킨 x5",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -60,10 +60,18 @@
   ],
   "schedules": [
     {
+      "title": "원신 7.3 버전 특별 방송",
+      "date_kst": "2026-12-04 21:00 KST",
+      "category": "방송",
+      "summary": "공식 YouTube 채널을 통해 7.3 버전의 신규 콘텐츠와 리딤 코드 정보가 공개될 예정입니다.",
+      "url": "https://www.hoyolab.com/article/47629506",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
       "title": "「별바다 여행·즉흥」 이벤트",
       "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "별바다 여행 스테이지를 플레이하고 알록달록 선물함 재화 '영롱한 결정'과 여행 견문을 획득하세요.",
+      "summary": "별바다 여행 스테이지를 플레이하고 알록달록 선물함 재화 '영롱한 결정'을 획득하세요.",
       "url": "https://www.hoyolab.com/article/47597059",
       "source_name": "HoYoLAB 공식"
     },
@@ -79,7 +87,7 @@
       "title": "「투지 포착」 이벤트",
       "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
-      "summary": "모험 등급 20 이상 달성 시 참여 가능한 재미있는 촬영 도전 이벤트가 진행 중입니다.",
+      "summary": "모험 등급 20 이상 참여 가능한 재미있는 촬영 도전 이벤트가 진행 중입니다.",
       "url": "https://www.hoyolab.com/article/47558481",
       "source_name": "HoYoLAB 공식"
     },
@@ -87,20 +95,55 @@
       "title": "「일곱 성인의 소환」 격투 모드: 빠른 기책",
       "date_kst": "2026-11-21 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
-      "summary": "만능 원소 및 빠른 행동 규칙이 적용되는 일곱 성인의 소환 특별 격투 모드가 진행 중입니다.",
+      "summary": "특수 규칙이 적용되는 일곱 성인의 소환 빠른 기책 모드가 오픈되어 진행 중입니다.",
       "url": "https://www.hoyolab.com/article/47493297",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「지맥 제압전」 이벤트",
-      "date_kst": "2026-11-11 11:00 ~ 2026-12-15 04:59 KST",
-      "category": "이벤트",
-      "summary": "혼돈의 지맥을 향한 도전 콘텐츠가 7.2 버전 기간 동안 길게 이어집니다.",
-      "url": "https://www.hoyolab.com/article/47375132",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-02",
+      "updated_at": "2026-12-02 15:50 KST",
+      "headline": "7.3 버전 특별 방송 예고 및 자백·린네아 픽업 진행 중",
+      "items": [
+        {
+          "category": "방송",
+          "title": "7.3 버전 특별 방송 12월 4일 저녁 9시 방영",
+          "summary": "모레 저녁 9시에 공식 유튜브 채널에서 7.3 버전 업데이트 내용과 리딤 코드가 공개됩니다. 본방 사수를 통해 빠른 보상 획득을 준비하세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47629506",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/02/0/8f9cf298cc60da25b2789210e384725c_6897486606025402048.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「별바다 여행·즉흥」 및 웹이벤트 참여 권장",
+          "summary": "영롱한 결정과 구현의 수정 등 풍성한 보상을 주는 웹 이벤트들이 현재 진행 중입니다. 기간 내에 임무를 완료하고 보상을 챙기세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47597059",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/25/fb9ab124ef94fb726402d777f3b14c59_5914661086509093164.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "HoYoverse 충전센터 공유 이벤트 제2회",
+          "summary": "충전센터 공유 및 결제를 통해 원석 보너스 및 추가 원석을 획득할 수 있는 찬스가 제공되고 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47546927",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/23/c4fed2b5d525ff982f8dab299f69ef0e_4549009715091371065.jpg"
+        },
+        {
+          "category": "이슈",
+          "title": "호요버스, 원신 사설 서버 운영진 상대로 승소",
+          "summary": "불법 사설 서버를 판매한 운영자에게 4억 6000만 원 상당의 배상 판결이 내려지며 지식재산권 보호 강화 소식이 전해졌습니다.",
+          "importance": "보통",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zSGIweHNGRjRjREhTSE1WMG1QMHpoWFdNYWNlNmV4RnFYTnRaM1pGQ0F4MjVFUG52c2kyQzZsSU14MS1pT3ZpMm52TXZLM3pHdHVFUHBIMmhCNEV2LWJyT2ZtajVEZ2NRbHRUTw?oc=5",
+          "source_name": "플레이포럼",
+          "image": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-01",
       "updated_at": "2026-12-01 14:45 KST",
@@ -330,7 +373,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-01 14:45 KST",
+    "checked_at_kst": "2026-12-02 15:50 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -375,7 +418,7 @@
       {
         "name": "5. 데이터 저장",
         "status": "OK",
-        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 2개(고유 이미지 2장), 리딤코드 8개 저장"
+        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 3개(고유 이미지 3장), 리딤코드 8개 저장"
       }
     ],
     "error_guide": ""
@@ -394,7 +437,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 5성 바위 원소 캐릭터 '샘물에 숨은 세월·자백' 획득 확률 대폭 증가",
+      "summary": "한정 5성 바위 원소 캐릭터 '샘물에 숨은 세월·자백'의 획득 확률이 대폭 증가합니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg",
       "url": ""
     },
@@ -409,8 +452,19 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 5성 바위 원소 캐릭터 '신비한 박물학자·린네아' 획득 확률 대폭 증가",
+      "summary": "한정 5성 바위 원소 캐릭터 '신비한 박물학자·린네아'의 획득 확률이 대폭 증가합니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/1cdaabb807c57a8796a3dc097e7b5690_2877512331280306.jpeg",
+      "url": ""
+    },
+    {
+      "phase_label": "묶음 기원",
+      "banner_title": "Chronicled Wish / Lightrace Wish",
+      "featured_5star": "바레사, 차스카, 실로닌, 물라니, 키니치",
+      "featured_4star": [],
+      "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
+      "end_iso": "2026-12-15T15:59:59+09:00",
+      "summary": "다양한 지역의 인기 캐릭터들이 대거 등장하는 묶음 기원이 진행 중입니다.",
+      "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/7f6c1e71584959131cbb03bbce3943cf_8034712433038901297.jpeg",
       "url": ""
     }
   ]
