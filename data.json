@@ -1,5 +1,5 @@
 {
-  "last_updated_kst": "2026-12-02 15:50 KST",
+  "last_updated_kst": "2026-12-03 20:26 KST",
   "redeem_codes": [
     {
       "code": "PJ2KEBRAYSRM",
@@ -10,7 +10,7 @@
     },
     {
       "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선 국수 볶음 x5, 절운고추 치킨 x5",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 야채볶음 국수 x5, 절운고추 치킨 x5",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -24,7 +24,7 @@
     },
     {
       "code": "POYMANSXF877",
-      "rewards": "원석 x20, 복제의 지오드 x160",
+      "rewards": "원석 x20, Geode of Replication x160",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -60,10 +60,10 @@
   ],
   "schedules": [
     {
-      "title": "원신 7.3 버전 특별 방송",
+      "title": "7.2 버전 특별 방송 예고",
       "date_kst": "2026-12-04 21:00 KST",
       "category": "방송",
-      "summary": "공식 YouTube 채널을 통해 7.3 버전의 신규 콘텐츠와 리딤 코드 정보가 공개될 예정입니다.",
+      "summary": "공식 YouTube 채널을 통해 7.3 버전 콘텐츠와 리딤 코드가 공개될 예정입니다.",
       "url": "https://www.hoyolab.com/article/47629506",
       "source_name": "HoYoLAB 공식"
     },
@@ -71,7 +71,7 @@
       "title": "「별바다 여행·즉흥」 이벤트",
       "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "별바다 여행 스테이지를 플레이하고 알록달록 선물함 재화 '영롱한 결정'을 획득하세요.",
+      "summary": "이벤트 스테이지를 플레이하고 영롱한 결정 및 보상을 획득하세요.",
       "url": "https://www.hoyolab.com/article/47597059",
       "source_name": "HoYoLAB 공식"
     },
@@ -79,12 +79,12 @@
       "title": "「별세계 메모리얼」 웹이벤트",
       "date_kst": "2026-11-27 ~ 2026-12-08 03:59 KST",
       "category": "이벤트",
-      "summary": "웹이벤트 임무를 완료하면 구현의 수정 및 '별바다 세계' 아이템 등 다양한 보상을 수령할 수 있습니다.",
+      "summary": "웹이벤트 임무를 완료하면 구현의 수정 등 다양한 보상을 수령할 수 있습니다.",
       "url": "https://www.hoyolab.com/article/47579095",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「투지 포착」 이벤트",
+      "title": "「투지 포착」 촬영 이벤트",
       "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
       "summary": "모험 등급 20 이상 참여 가능한 재미있는 촬영 도전 이벤트가 진행 중입니다.",
@@ -95,12 +95,72 @@
       "title": "「일곱 성인의 소환」 격투 모드: 빠른 기책",
       "date_kst": "2026-11-21 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
-      "summary": "특수 규칙이 적용되는 일곱 성인의 소환 빠른 기책 모드가 오픈되어 진행 중입니다.",
+      "summary": "특수 규칙이 적용되는 일곱 성인의 소환 격투 모드를 즐겨보세요.",
       "url": "https://www.hoyolab.com/article/47493297",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「지맥 제압전」 이벤트",
+      "date_kst": "2026-11-11 11:00 ~ 2026-12-15 04:59 KST",
+      "category": "이벤트",
+      "summary": "혼돈의 지맥을 향한 도전 이벤트 콘텐츠가 계속 진행 중입니다.",
+      "url": "https://www.hoyolab.com/article/47375132",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-03",
+      "updated_at": "2026-12-03 20:26 KST",
+      "headline": "내일 저녁 7.3 버전 특별 방송 진행 예정, 현재 자백·린네아 픽업 및 다양한 웹이벤트 참여 가능",
+      "items": [
+        {
+          "category": "방송",
+          "title": "원신 | 7.3 버전 특별 방송 예고",
+          "summary": "오는 2026년 12월 4일 21:00(한국 시간)에 공식 YouTube 채널에서 7.3 버전 특별 방송이 진행됩니다.\n신규 버전 정보와 함께 리딤 코드 보상도 공개되니 방송을 놓치지 마세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47629506",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/02/0/8f9cf298cc60da25b2789210e384725c_6897486606025402048.jpeg"
+        },
+        {
+          "category": "픽업",
+          "title": "자백 및 린네아 이벤트 기원 진행 중",
+          "summary": "현재 바위 원소 한정 5성 캐릭터 자백과 린네아, 그리고 4성 캐릭터 일루가, 아이노, 응광의 픽업 기원이 진행되고 있습니다.\n12월 15일 오후까지 진행되니 원하는 캐릭터를 노려보세요.",
+          "importance": "높음",
+          "url": "",
+          "source_name": "실시간 기원 캘린더",
+          "image": ""
+        },
+        {
+          "category": "이벤트",
+          "title": "「별바다 여행·즉흥」 및 웹이벤트 진행",
+          "summary": "「별바다 여행·즉흥」과 「별세계 메모리얼」 등 다양한 이벤트가 기간 한정으로 열려 있습니다.\n임무를 완료하고 원석과 재화를 챙기세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47597059",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/25/fb9ab124ef94fb726402d777f3b14c59_5914661086509093164.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "7.2 버전 천재 칼럼 공모전 개최",
+          "summary": "스테이지 후기를 공유하면 원석과 찬란한 쐐기석을 획득할 수 있는 천재 칼럼 공모전이 12월 15일까지 진행됩니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47313870",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/04/f353e17ef6de39216c47d4498fb6e7ab_1200054191681289427.png"
+        },
+        {
+          "category": "이슈",
+          "title": "원신 사설 서버 운영 관련 호요버스 승소 소식",
+          "summary": "원신 사설 서버를 판매한 운영자에게 거액의 배상 판결이 내려진 사설 서버 관련 소송에서 호요버스가 승소했습니다.",
+          "importance": "보통",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zSGIweHNGRjRjREhTSE1WMG1QMHpoWFdNYWNlNmV4RnFYTnRaM1pGQ0F4MjVFUG52c2kyQzZsSU14MS1pT3ZpMm52TXZLM3pHdHVFUHBIMmhCNEV2LWJyT2ZtajVEZ2NRbHRUTw?oc=5",
+          "source_name": "플레이포럼",
+          "image": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-02",
       "updated_at": "2026-12-02 15:50 KST",
@@ -373,7 +433,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-02 15:50 KST",
+    "checked_at_kst": "2026-12-03 20:26 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -429,7 +489,7 @@
     {
       "phase_label": "캐릭터 이벤트 기원",
       "banner_title": "사직 의례",
-      "featured_5star": "자백 (바위)",
+      "featured_5star": "자백(바위)",
       "featured_4star": [
         "일루가",
         "아이노",
@@ -437,14 +497,14 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 5성 바위 원소 캐릭터 '샘물에 숨은 세월·자백'의 획득 확률이 대폭 증가합니다.",
+      "summary": "샘물에 숨은 세월·자백(바위) 및 4성 캐릭터 획득 확률 대폭 증가",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg",
-      "url": ""
+      "url": "https://www.hoyolab.com/article/47494924"
     },
     {
       "phase_label": "캐릭터 이벤트 기원-2",
       "banner_title": "야호 박물지",
-      "featured_5star": "린네아 (바위)",
+      "featured_5star": "린네아(바위)",
       "featured_4star": [
         "일루가",
         "아이노",
@@ -452,18 +512,18 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 5성 바위 원소 캐릭터 '신비한 박물학자·린네아'의 획득 확률이 대폭 증가합니다.",
+      "summary": "신비한 박물학자·린네아(바위) 및 4성 캐릭터 획득 확률 대폭 증가",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/1cdaabb807c57a8796a3dc097e7b5690_2877512331280306.jpeg",
-      "url": ""
+      "url": "https://www.hoyolab.com/article/47494924"
     },
     {
       "phase_label": "묶음 기원",
       "banner_title": "Chronicled Wish / Lightrace Wish",
-      "featured_5star": "바레사, 차스카, 실로닌, 물라니, 키니치",
+      "featured_5star": "Varesa, Chasca, Xilonen, Mualani, Kinich",
       "featured_4star": [],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "다양한 지역의 인기 캐릭터들이 대거 등장하는 묶음 기원이 진행 중입니다.",
+      "summary": "다양한 5성 캐릭터가 등장하는 특별 묶음 기원 진행 중",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/7f6c1e71584959131cbb03bbce3943cf_8034712433038901297.jpeg",
       "url": ""
     }
