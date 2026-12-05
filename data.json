@@ -1,52 +1,59 @@
 {
-  "last_updated_kst": "2026-12-05 20:48 KST",
+  "last_updated_kst": "2026-12-06 07:16 KST",
   "redeem_codes": [
     {
       "code": "CRYOARCHONAFS",
       "rewards": "원석 x100, 영웅의 경험 x5",
-      "note": "7.3 특별방송 방송 리딤코드",
+      "note": "특별 방송 공개 코드",
       "added_date": "2026-12-05",
-      "is_new": true
-    },
-    {
-      "code": "THEHEADMAID",
-      "rewards": "원석 x100, 모라 x50000",
-      "note": "7.3 특별방송 방송 리딤코드",
-      "added_date": "2026-12-05",
-      "is_new": true
+      "is_new": false
     },
     {
       "code": "THEWORLDSHELOVES",
-      "rewards": "원석 x100, 마법 광석 x10",
-      "note": "7.3 특별방송 방송 리딤코드",
+      "rewards": "원석 x100, 정제용 마법 광석 x10",
+      "note": "7.3 버전 기념 코드",
       "added_date": "2026-12-05",
-      "is_new": true
+      "is_new": false
+    },
+    {
+      "code": "THEHEADMAID",
+      "rewards": "원석 x100, 모라 x50,000",
+      "note": "특별 방송 공개 코드",
+      "added_date": "2026-12-05",
+      "is_new": false
     },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 신규 리딤코드",
+      "note": "상시/이벤트 리딤코드",
       "added_date": "2026-12-05",
-      "is_new": true
+      "is_new": false
     },
     {
-      "code": "ANASTASYA",
-      "rewards": "모라 x20000, 영웅의 경험 x2, 마법 광석 x2",
-      "note": "캐릭터 일화 기념 리딤코드",
-      "added_date": "2026-12-05",
-      "is_new": true
-    },
-    {
-      "code": "PJ2KEBRAYSRM",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "이벤트 리딤코드",
+      "code": "POYMANSXF877",
+      "rewards": "원석 x20, 모조 지열체 x160",
+      "note": "신규 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
+      "code": "ANASTASYA",
+      "rewards": "모라 x20,000, 영웅의 경험 x2, 정제용 마법 광석 x2",
+      "note": "스토리 공개 기념 코드",
+      "added_date": "2026-12-05",
+      "is_new": false
+    },
+    {
       "code": "AZHGG7H2ZQZS",
-      "rewards": "모라 x10000, 모험가의 경험 x10, 정밀 마법 광석 x5, 생선 국수 x5, 절운고추 치킨 x5",
-      "note": "육성 재질 및 음식 리딤코드",
+      "rewards": "Mora*10000;Adventurer's Experience*10;Fine Enhancement Ore*5;Stir-Fried Fish Noodles*5;Jueyun Chili Chicken*5",
+      "note": "자동 수집",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "PJ2KEBRAYSRM",
+      "rewards": "Primogem*60;Adventurer's Experience*5",
+      "note": "자동 수집",
       "added_date": "2026-11-28",
       "is_new": false
     },
@@ -60,13 +67,6 @@
     {
       "code": "QYJWFB784MFL",
       "rewards": "Primogem*60;Adventurer's Experience*5",
-      "note": "자동 수집",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "POYMANSXF877",
-      "rewards": "Primogem*20;Geode of Replication*160",
       "note": "자동 수집",
       "added_date": "2026-11-28",
       "is_new": false
@@ -97,30 +97,22 @@
       "rewards": "Primogem ×60, Adventurer's Experience ×5",
       "note": "자동 수집",
       "added_date": "2026-12-05",
-      "is_new": true
+      "is_new": false
     },
     {
       "code": "YSUQJBOHAYII",
       "rewards": "Primogem ×60, Adventurer's Experience ×5",
       "note": "자동 수집",
       "added_date": "2026-12-05",
-      "is_new": true
+      "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "원신 7.3 버전 「그녀가 사랑한 세상」 업데이트",
-      "date_kst": "2026-12-16",
-      "category": "점검",
-      "summary": "7.3 신규 버전 출시 및 메인 스토리 클라이맥스 개방",
-      "url": "https://www.hoyolab.com/article/47663960",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
       "title": "「기나긴 밤」 웹이벤트",
       "date_kst": "2026-12-04 ~ 2026-12-15 23:59 KST",
       "category": "이벤트",
-      "summary": "웹 미션 완료 후 실루엣 해금 시 원석 보상 수령 가능",
+      "summary": "웹이벤트 임무 수행 후 실루엣을 해금하여 원석 보상 수령",
       "url": "https://www.hoyolab.com/article/47654973",
       "source_name": "HoYoLAB 공식"
     },
@@ -128,28 +120,88 @@
       "title": "「지맥의 격류」 2배 드랍 이벤트",
       "date_kst": "2026-12-07 05:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "장금의 꽃 및 계시의 꽃 도전 시 퓨어 레진으로 하루 3회 2배 보상 획득",
+      "summary": "퓨어 레진 소모 시 장금의 꽃 및 계시의 꽃 보상 2배 획득 (매일 3회)",
       "url": "https://www.hoyolab.com/article/47654970",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「별바다 여행·즉흥」 콘텐츠",
-      "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
+      "title": "「별세계 메모리얼」 웹이벤트",
+      "date_kst": "2026-11-27 ~ 2026-12-08 04:59 KST",
       "category": "이벤트",
-      "summary": "별바다 여행 스테이지 플레이 후 영롱한 결정 재화 획득",
-      "url": "https://www.hoyolab.com/article/47597059",
+      "summary": "임무 달성 시 구현의 수정 및 별바다 세계 아이템 수령",
+      "url": "https://www.hoyolab.com/article/47579095",
       "source_name": "HoYoLAB 공식"
     },
     {
       "title": "「투지 포착」 촬영 도전 이벤트",
       "date_kst": "2026-11-27 11:00 ~ 2026-12-07 04:59 KST",
       "category": "이벤트",
-      "summary": "지정된 조건에 맞춰 촬영 미션을 수행하고 보상 획득",
+      "summary": "지정된 조건에 맞추어 전투 및 촬영 미션 완료 시 원석 보상 제공",
       "url": "https://www.hoyolab.com/article/47558481",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "7.3 버전 「그녀가 사랑한 세상」 업데이트",
+      "date_kst": "2026-12-16 KST",
+      "category": "점검",
+      "summary": "신규 메인 스토리 및 신규 버전 콘텐츠 정식 적용",
+      "url": "https://www.hoyolab.com/article/47663960",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-06",
+      "updated_at": "2026-12-06 07:16 KST",
+      "headline": "7.3 버전 「그녀가 사랑한 세상」 12월 16일 개막 확정 및 웹이벤트 진행 중",
+      "items": [
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 「그녀가 사랑한 세상」 12월 16일 업데이트 예고",
+          "summary": "7.3 신규 버전이 오는 12월 16일 정식 출시됩니다. 메인 스토리 클라이맥스와 신규 캐릭터 및 시스템이 탑재될 예정입니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47663960",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/3055d14bc11b4043d033ba6ef15b4fe4_5008114071737420950.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "원석 보상 제공 「기나긴 밤」 웹이벤트 한정 오픈",
+          "summary": "12월 15일까지 진행되는 웹이벤트로, 임무를 완수하고 기나긴 밤의 실루엣을 해금해 원석 보상을 수령할 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47654973",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/03/0/78e006c29347ef0e7be5b79962a852de_20165242225883720.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「지맥의 격류」 2배 드랍 이벤트 12월 7일 시작",
+          "summary": "다음 주 월요일(12월 7일) 새벽 5시부터 지맥의 꽃 도전 시 하루 3회까지 레진 대비 2배의 모라와 경험치 책을 수급할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47654970",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/03/18c40e8a86fb127f29d6f9cb41a103a4_2010605989294770000.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "티바트 메모리얼 스테이션 오픈",
+          "summary": "개발팀의 여정을 담은 기념 책자 「껍데기 속의 티바트」가 공개되었습니다. 갤러리 챕터를 통해 여행자와 페이몬의 추억을 무료로 감상할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47663312",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/03/0/1a37a1b56230d49457dc1ba102565f93_303670937415758672.jpeg"
+        },
+        {
+          "category": "공식공지",
+          "title": "아나스타샤의 일화 스토리 데이터 공개",
+          "summary": "스네즈나야 여왕 아나스타샤에 관한 배경 설정과 서사가 공식 채널을 통해 공개되어 티바트편 후반부 서사에 대한 기대감을 높이고 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47682678",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/18a710954a7d80ccd077a487878d62ef_5006120202201358234.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "updated_at": "2026-12-05 20:48 KST",
@@ -578,7 +630,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-05 20:48 KST",
+    "checked_at_kst": "2026-12-06 07:16 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -642,7 +694,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 ★5 바위 원소 캐릭터 「샘물에 숨은 세월·자백」의 기원 획득 확률 대폭 증가!",
+      "summary": "한정 ★5 바위 원소 캐릭터 「샘물에 숨은 세월·자백」의 기원 획득 확률이 대폭 증가합니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg",
       "url": "https://www.hoyolab.com/article/47494924"
     },
@@ -657,7 +709,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "한정 ★5 바위 원소 캐릭터 「신비한 박물학자·린네아」의 기원 획득 확률 대폭 증가!",
+      "summary": "한정 ★5 바위 원소 캐릭터 「신비한 박물학자·린네아」의 기원 획득 확률이 대폭 증가합니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/1cdaabb807c57a8796a3dc097e7b5690_2877512331280306.jpeg",
       "url": "https://www.hoyolab.com/article/47494924"
     }
