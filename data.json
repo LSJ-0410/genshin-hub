@@ -690,8 +690,8 @@
     }
   ],
   "system_status": {
-    "overall": "OK",
-    "checked_at_kst": "2026-12-07 07:21 KST",
+    "overall": "ERROR",
+    "checked_at_kst": "2026-12-07 22:08 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -726,12 +726,12 @@
       {
         "name": "3. AI 모델 자동 탐색",
         "status": "OK",
-        "detail": "후보 24개 (우선: gemini-3.6-flash, gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3.5-flash-lite)"
+        "detail": "후보 24개 (우선: gemini-3.5-flash-lite, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash)"
       },
       {
-        "name": "4. 모델 스킵 (gemini-3.6-flash)",
+        "name": "4. 모델 스킵 (gemini-3.5-flash-lite)",
         "status": "WARN",
-        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
       },
       {
         "name": "4. 모델 스킵 (gemini-3.8-flash)",
@@ -741,7 +741,12 @@
       {
         "name": "4. 모델 스킵 (gemini-3.7-flash)",
         "status": "WARN",
-        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
+      },
+      {
+        "name": "4. 모델 스킵 (gemini-3.6-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
       },
       {
         "name": "4. 모델 스킵 (gemini-3.5-flash)",
@@ -749,17 +754,22 @@
         "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
       },
       {
-        "name": "4. Gemini AI 분석 (gemini-3.5-flash-lite)",
-        "status": "OK",
-        "detail": "실시간피드 요약 모드 성공"
+        "name": "4. 모델 스킵 (gemini-3.1-flash-lite)",
+        "status": "WARN",
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
+      },
+      {
+        "name": "4. Gemini AI 분석",
+        "status": "ERROR",
+        "detail": "후보 모델 모두 실패: gemini-3.5-flash-lite(실시간피드 요약): HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually tem | gemini-3.8-flash(실시간피드 요약): HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is curr"
       },
       {
         "name": "5. 데이터 저장",
-        "status": "OK",
-        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 2개(고유 이미지 2장), 리딤코드 15개 저장"
+        "status": "WARN",
+        "detail": "AI 분석 실패로 기존 데이터 유지"
       }
     ],
-    "error_guide": ""
+    "error_guide": "예상치 못한 오류가 발생했습니다. 아래 단계별 상세 메시지를 복사해서 알려주시면 바로 해결해 드립니다."
   },
   "active_model": "gemini-3.5-flash-lite",
   "cafe_club_id": "29893655",
