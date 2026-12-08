@@ -1,5 +1,5 @@
 {
-  "last_updated_kst": "2026-12-08 13:18 KST",
+  "last_updated_kst": "2026-12-09 06:19 KST",
   "redeem_codes": [
     {
       "code": "BDDXLL2RKD9S",
@@ -10,7 +10,7 @@
     },
     {
       "code": "AZHGG7H2ZQZS",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 철판 야채 볶음 x5, 유정 칠리 치킨 x5",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 철갑 메기 볶음 x5, 절운고추 치킨 x5",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -31,7 +31,7 @@
     },
     {
       "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 철판 야채 볶음 x5, 유정 칠리 치킨 x5",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 철갑 메기 볶음 x5, 절운고추 치킨 x5",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -45,7 +45,7 @@
     },
     {
       "code": "POYMANSXF877",
-      "rewards": "원석 x20, Geode of Replication x160",
+      "rewards": "원석 x20, 복제의 지오드 x160",
       "note": "활성 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
@@ -89,38 +89,90 @@
   "schedules": [
     {
       "title": "지맥의 격류 이벤트",
-      "date_kst": "2026/12/07 05:00 ~ 2026/12/14 04:59 KST",
+      "date_kst": "2026-12-07 05:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "장금의 꽃, 계시의 꽃 도전 성공 시 보상 2배 지급 (매일 최대 3회)",
+      "summary": "장금의 꽃, 계시의 꽃 도전 성공 시 보상 2배 획득 (일일 최대 3회)",
       "url": "https://www.hoyolab.com/article/47654970",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「기나긴 밤」 웹이벤트",
-      "date_kst": "2026-12-04 ~ 2026-12-15 23:59 (UTC+8)",
+      "title": "별바다 여행·즉흥 이벤트",
+      "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
       "category": "이벤트",
-      "summary": "웹이벤트 임무를 완료하고 원석 등 보상을 획득하세요.",
-      "url": "https://www.hoyolab.com/article/47654973",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「별바다 여행·즉흥」 이벤트",
-      "date_kst": "2026/11/30 11:00 ~ 2026/12/14 04:59 KST",
-      "category": "이벤트",
-      "summary": "스테이지를 플레이하고 영롱한 결정 및 여행 견문을 획득할 수 있습니다.",
+      "summary": "별바다 여행 스테이지를 플레이하고 영롱한 결정 재화 획득",
       "url": "https://www.hoyolab.com/article/47597059",
       "source_name": "HoYoLAB 공식"
     },
     {
+      "title": "기나긴 밤 웹이벤트",
+      "date_kst": "2026-12-04 ~ 2026-12-15 23:59 (UTC+8)",
+      "category": "이벤트",
+      "summary": "웹이벤트 임무 완료 및 실루엣 해금을 통해 원석 보상 획득",
+      "url": "https://www.hoyolab.com/article/47654973",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
       "title": "7.3 버전 「그녀가 사랑한 세상」 업데이트",
-      "date_kst": "2026-12-16 KST",
+      "date_kst": "2026-12-16 00:00 KST 예정",
       "category": "점검",
-      "summary": "티바트 최종 결전과 신규 캐릭터 아나스타샤, 다니카가 합류하는 7.3 버전이 업데이트됩니다.",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Ja0N6VEtEcEpFdFdicUFIeUVZYU1taDZPTFVFM0N6Z3haQXppVGJRSF9WUlBzZzR4c21PVUxNdHp0SXJCLWJfSVo3RG95NUVCckhZTTNR?oc=5",
-      "source_name": "지디넷코리아"
+      "summary": "신규 5성 캐릭터 아나스타샤, 다니카 및 다양한 신규 콘텐츠 업데이트",
+      "url": "https://www.hoyolab.com/article/47663960",
+      "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-09",
+      "updated_at": "2026-12-09 06:19 KST",
+      "headline": "7.3 버전 16일 업데이트 확정, 아나스타샤와 다니카 합류 및 지맥의 격류 진행 중",
+      "items": [
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 「그녀가 사랑한 세상」 12월 16일 업데이트",
+          "summary": "원신 7.3 버전이 오는 12월 16일에 정식 업데이트됩니다. 스네즈나야의 얼음 여왕과 관련된 최종 결전 스토리 및 다양한 이벤트가 여행자들을 맞이할 예정입니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47663960",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/3055d14bc11b4043d033ba6ef15b4fe4_5008114071737420950.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 신규 캐릭터 다니카 스킬 쇼케이스 공개",
+          "summary": "궁정 하녀장인 5성 번개 원소 캐릭터 「여왕의 그림자·다니카」의 정보가 공개되었습니다. 7.3 버전 업데이트 후 이벤트 기원을 통해 만나볼 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47710161",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/07/0/94d55706a9086e65177f6164abaf27ff_8597142297929585010.jpeg"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 신규 캐릭터 아나스타샤 스킬 쇼케이스 공개",
+          "summary": "혹한을 견뎌낸 스네즈나야의 여왕 5성 얼음 원소 캐릭터 「부활한 얼음 왕관·아나스타샤」가 7.3 버전에서 합류합니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47695382",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/05/0/a33fc760685b031b105512f5b4b2255e_4287820767632658948.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "장금의 꽃 & 계시의 꽃 「지맥의 격류」 진행 중",
+          "summary": "레진을 소모하여 지맥 보상을 2배로 획득할 수 있는 지맥의 격류 이벤트가 진행 중입니다. 캐릭터 육성 재화가 부족하다면 놓치지 말고 참여하세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47654970",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/03/18c40e8a86fb127f29d6f9cb41a103a4_2010605989294770000.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 신규 무기 및 성유물 정보 안내",
+          "summary": "신규 무기 「활·은빛 백야」, 「양손검·봄의 파도」 및 신규 성유물 세트 정보가 공개되었습니다. 7.3 버전 업데이트와 함께 신규 장비 파밍이 시작됩니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47722989",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/07/2bd92f5bd22272579e4b3127bb27d55c_2428607012161765318.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "updated_at": "2026-12-08 13:18 KST",
@@ -714,7 +766,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-08 13:18 KST",
+    "checked_at_kst": "2026-12-09 06:19 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -759,7 +811,7 @@
       {
         "name": "5. 데이터 저장",
         "status": "OK",
-        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 3개(고유 이미지 3장), 리딤코드 12개 저장"
+        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 2개(고유 이미지 2장), 리딤코드 12개 저장"
       }
     ],
     "error_guide": ""
@@ -770,43 +822,32 @@
     {
       "phase_label": "캐릭터 이벤트 기원",
       "banner_title": "사직 의례",
-      "featured_5star": "자백 (바위)",
+      "featured_5star": "샘물에 숨은 세월·자백 (바위)",
       "featured_4star": [
-        "일루가",
-        "아이노",
-        "응광"
+        "악몽을 불태우는 심지·일루가",
+        "쾅쾅 발명가·아이노",
+        "엄월천권·응광"
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "샘물에 숨은 세월, 한정 5성 바위 원소 캐릭터 자백 픽업 진행 중입니다.",
+      "summary": "한정 5성 바위 원소 캐릭터 자백과 4성 일루가, 아이노, 응광 확률 UP",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/a06592a47306122bfc36ea1e7b0c285c_4464159053584953054.jpeg",
-      "url": ""
+      "url": "https://www.hoyolab.com/article/47494924"
     },
     {
       "phase_label": "캐릭터 이벤트 기원-2",
       "banner_title": "야호 박물지",
-      "featured_5star": "린네아 (바위)",
+      "featured_5star": "신비한 박물학자·린네아 (바위)",
       "featured_4star": [
-        "일루가",
-        "아이노",
-        "응광"
+        "악몽을 불태우는 심지·일루가",
+        "쾅쾅 발명가·아이노",
+        "엄월천권·응광"
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "신비한 박물학자, 한정 5성 바위 원소 캐릭터 린네아 픽업 진행 중입니다.",
+      "summary": "한정 5성 바위 원소 캐릭터 린네아와 4성 일루가, 아이노, 응광 확률 UP",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/1cdaabb807c57a8796a3dc097e7b5690_2877512331280306.jpeg",
-      "url": ""
-    },
-    {
-      "phase_label": "묶음 기원",
-      "banner_title": "Chronicled Wish / Lightrace Wish",
-      "featured_5star": "바레사, 차스카, 실로닌, 말라니, 키니치",
-      "featured_4star": [],
-      "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
-      "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "다양한 캐릭터를 만나볼 수 있는 묶음 기원이 진행 중입니다.",
-      "image": "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/7f6c1e71584959131cbb03bbce3943cf_8034712433038901297.jpeg",
-      "url": ""
+      "url": "https://www.hoyolab.com/article/47494924"
     }
   ]
 }
