@@ -1,155 +1,224 @@
 {
-  "last_updated_kst": "2026-12-13 18:04 KST",
+  "last_updated_kst": "2026-12-14 09:48 KST",
   "redeem_codes": [
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-12-05",
+      "is_new": false
+    },
+    {
+      "code": "AZHGG7H2ZQZS",
+      "rewards": "모라 x10000, 모험가의 경험 x10, 정제용 하급 광석 x5, 생선 국수 볶음 x5, 절운고추치킨 x5",
+      "note": "성장 재료 및 요리 지원",
+      "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "PJ2KEBRAYSRM",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "ANASTASYA",
+      "rewards": "모라 x20000, 영웅의 경험 x2, 정제용 마법 광석 x2",
+      "note": "신규 캐릭터 기념 코드",
+      "added_date": "2026-12-05",
+      "is_new": false
+    },
+    {
+      "code": "CDOF4X83H7X2",
+      "rewards": "모라 x10000, 모험가의 경험 x10, 정제용 하급 광석 x5, 생선 국수 볶음 x5, 절운고추치킨 x5",
+      "note": "성장 재료 및 요리 지원",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJWFB784MFL",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "POYMANSXF877",
-      "rewards": "원석 x20, 영롱한 결정 x160",
-      "note": "원석 및 재화 코드",
+      "rewards": "원석 x20, 복제의 정동 x160",
+      "note": "원석 및 육성 재료",
       "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
+      "code": "GS73XIABBB",
+      "rewards": "모라 x30000, 영웅의 경험 x3, 정제용 마법 광석 x5",
+      "note": "육성 재화 지원 코드",
+      "added_date": "2026-12-11",
       "is_new": false
     },
     {
       "code": "QYJWQVRI39BE",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJW21ZVV5Z8",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJW92K1DS3X",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "KHTQ9H12ZRJO",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "YSUQJBOHAYII",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 교환 코드",
+      "note": "원석 리딤코드",
       "added_date": "2026-12-05",
-      "is_new": false
-    },
-    {
-      "code": "ANASTASYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x2, 마법 광물 x2",
-      "note": "육성 재료 교환 코드",
-      "added_date": "2026-12-05",
-      "is_new": false
-    },
-    {
-      "code": "GS73XIABBB",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 마법 광물 x5",
-      "note": "7.3 버전 기념 육성 재화 코드",
-      "added_date": "2026-12-11",
       "is_new": false
     },
     {
       "code": "GS73XOQOTQ",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 마법 광물 x5",
-      "note": "7.3 버전 기념 육성 재화 코드",
+      "rewards": "모라 x30000, 영웅의 경험 x3, 정제용 마법 광석 x5",
+      "note": "육성 재화 지원 코드",
       "added_date": "2026-12-10",
       "is_new": false
     },
     {
       "code": "GS73XANLRT",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 마법 광물 x5",
-      "note": "7.3 버전 기념 육성 재화 코드",
+      "rewards": "모라 x30000, 영웅의 경험 x3, 정제용 마법 광석 x5",
+      "note": "육성 재화 지원 코드",
       "added_date": "2026-12-12",
-      "is_new": false
-    },
-    {
-      "code": "AZHGG7H2ZQZS",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 양질의 마법 광물 x5, 생선 볶음면 x5, 절운고추치킨 x5",
-      "note": "요리 및 육성 재료 교환 코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "CDOF4X83H7X2",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 양질의 마법 광물 x5, 생선 볶음면 x5, 절운고추치킨 x5",
-      "note": "요리 및 육성 재료 교환 코드",
-      "added_date": "2026-11-28",
       "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "「지맥의 격류」 이벤트: 2배 드랍",
-      "date_kst": "2026-12-07 05:00 ~ 2026-12-14 04:59 KST",
-      "category": "이벤트",
-      "summary": "장금의 꽃 및 계시의 꽃 도전 보상을 매일 최대 3회 2배로 획득할 수 있습니다.",
-      "url": "https://www.hoyolab.com/article/47654970",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「별바다 여행·즉흥」 콘텐츠",
-      "date_kst": "2026-11-30 11:00 ~ 2026-12-14 04:59 KST",
-      "category": "이벤트",
-      "summary": "별바다 여행 스테이지 완료 및 영롱한 결정 등 한정 재화 수령 마감 임박.",
-      "url": "https://www.hoyolab.com/article/47597059",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「기나긴 밤」 웹이벤트",
-      "date_kst": "2026-12-04 ~ 2026-12-15 23:59 (UTC+8)",
-      "category": "이벤트",
-      "summary": "웹이벤트 임무를 완료해 실루엣을 해금하고 원석 보상을 획득할 수 있습니다.",
-      "url": "https://www.hoyolab.com/article/47654973",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "7.2 버전 후반부 캐릭터 픽업 기원 종료",
+      "title": "7.2 버전 후반부 캐릭터 기원 종료",
       "date_kst": "2026-12-15 15:59 KST",
       "category": "픽업",
-      "summary": "자백, 린네아 캐릭터 이벤트 기원 및 묶음 기원이 마감됩니다.",
+      "summary": "자백, 린네아 기원 및 묶음 기원이 마감됩니다.",
       "url": "",
       "source_name": "실시간 기원 캘린더"
     },
     {
-      "title": "원신 7.3 버전 「그녀가 사랑한 세상」 업데이트 점검",
+      "title": "「기나긴 밤」 웹이벤트 종료",
+      "date_kst": "2026-12-16 00:59 KST",
+      "category": "이벤트",
+      "summary": "실루엣을 해금하고 원석 보상을 획득할 수 있는 웹이벤트가 마감됩니다.",
+      "url": "https://www.hoyolab.com/article/47654973",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "7.3 버전 「그녀가 사랑한 세상」 정식 업데이트",
       "date_kst": "2026-12-16 KST",
       "category": "점검",
-      "summary": "7.3 신규 버전 업데이트와 함께 5성 아나스타샤, 다니카 신규 기원이 오픈됩니다.",
+      "summary": "신규 7.3 버전 업데이트 및 점검이 진행될 예정입니다.",
       "url": "https://www.hoyolab.com/article/47663960",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「극야의 첫 여명」 아나스타샤 기원 오픈",
+      "date_kst": "2026-12-16 KST",
+      "category": "픽업",
+      "summary": "신규 5성 얼음 원소 캐릭터 아나스타샤의 픽업 기원이 개방됩니다.",
+      "url": "https://www.hoyolab.com/article/47695382",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「별을 섬기는 자」 다니카 기원 오픈",
+      "date_kst": "2026-12-16 KST",
+      "category": "픽업",
+      "summary": "신규 번개 원소 캐릭터 다니카의 이벤트 기원이 개방됩니다.",
+      "url": "https://www.hoyolab.com/article/47710161",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "신규 무기 기원 및 이벤트 무기 배포",
+      "date_kst": "2026-12-16 ~ 2026-12-31 KST",
+      "category": "이벤트",
+      "summary": "은빛 백야, 봄의 파도 기원 오픈 및 라이언의 열정 배포 이벤트가 시작됩니다.",
+      "url": "https://www.hoyolab.com/article/47722989",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-14",
+      "updated_at": "2026-12-14 09:48 KST",
+      "headline": "7.2 버전 기원 마감 임박 및 12월 16일 7.3 버전 '그녀가 사랑한 세상' 업데이트 준비",
+      "items": [
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 「그녀가 사랑한 세상」 12월 16일 업데이트 안내",
+          "summary": "〈원신〉 7.3 버전이 12월 16일에 정식 적용됩니다. 신규 지역 및 메인 스토리 등 방대한 콘텐츠가 오픈될 예정입니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47663960",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/3055d14bc11b4043d033ba6ef15b4fe4_5008114071737420950.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "신규 5성 캐릭터 「아나스타샤」 스킬 쇼케이스 및 기원 예고",
+          "summary": "부활한 얼음 왕관 아나스타샤(얼음)의 스킬 정보가 공개되었습니다. 12월 16일 업데이트 직후 '극야의 첫 여명' 기원에서 만나볼 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47695382",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/05/0/a33fc760685b031b105512f5b4b2255e_4287820767632658948.jpeg"
+        },
+        {
+          "category": "공식공지",
+          "title": "신규 캐릭터 「다니카」 스킬 쇼케이스 공개",
+          "summary": "궁정 하녀장 다니카(번개)의 인게임 스킬이 공식 공개되었습니다. 7.3 버전 시작과 함께 '별을 섬기는 자' 기원에서 픽업 확률이 증가합니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47710161",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/07/0/94d55706a9086e65177f6164abaf27ff_8597142297929585010.jpeg"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 신규 무기 및 이벤트 무료 무기 안내",
+          "summary": "신규 무기 '은빛 백야'와 '봄의 파도'가 신의 주조 기원에 추가됩니다. 아울러 12월 31일 오픈되는 이벤트를 통해 배포 무기 '라이언의 열정'을 획득할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47722989",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/07/2bd92f5bd22272579e4b3127bb27d55c_2428607012161765318.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 신규 성유물 세트 정보 공개",
+          "summary": "신규 버전에서 새롭게 등장하는 성유물 세트 2종의 상세 효과가 공개되었습니다. 신규 캐릭터들의 육성 세팅에 핵심 장비가 될 전망입니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47725768",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/adb3b3e32e931308424b29537dffa186_4744495126039306236.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「기나긴 밤」 웹이벤트 종료 임박",
+          "summary": "모험 등급 Lv.1 이상 참여 가능한 웹이벤트가 곧 종료됩니다. 실루엣 해금을 완료하고 원석 보상을 놓치지 마세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47654973",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/03/0/78e006c29347ef0e7be5b79962a852de_20165242225883720.jpeg"
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "updated_at": "2026-12-13 18:04 KST",
@@ -1003,7 +1072,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-13 18:04 KST",
+    "checked_at_kst": "2026-12-14 09:48 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1038,12 +1107,7 @@
       {
         "name": "3. AI 모델 자동 탐색",
         "status": "OK",
-        "detail": "후보 25개 (우선: gemini-3.5-flash-lite, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash)"
-      },
-      {
-        "name": "4. 모델 스킵 (gemini-3.5-flash-lite)",
-        "status": "WARN",
-        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
+        "detail": "후보 25개 (우선: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite)"
       },
       {
         "name": "4. Gemini AI 분석 (gemini-3.8-flash)",
@@ -1072,7 +1136,7 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "신규 5성 캐릭터 자백 픽업 기원 진행 중",
+      "summary": "5성 캐릭터 자백 및 4성 일루가, 아이노, 응광의 획득 확률 대폭 증가 기원입니다.",
       "image": "",
       "url": ""
     },
@@ -1087,18 +1151,23 @@
       ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "5성 캐릭터 린네아 픽업 기원 진행 중",
+      "summary": "5성 캐릭터 린네아 및 4성 일루가, 아이노, 응광의 획득 확률 대폭 증가 기원입니다.",
       "image": "",
       "url": ""
     },
     {
       "phase_label": "묶음 기원",
       "banner_title": "묶음 기원",
-      "featured_5star": "바레사 / 차스카 / 실로닌 / 말라니 / 키니치",
-      "featured_4star": [],
+      "featured_5star": "바레사",
+      "featured_4star": [
+        "차스카",
+        "실로닌",
+        "말라니",
+        "키니치"
+      ],
       "period_text": "2026-11-24 19:00 ~ 2026-12-15 15:59 KST",
       "end_iso": "2026-12-15T15:59:59+09:00",
-      "summary": "나타 주요 5성 캐릭터들을 선택해 기원할 수 있는 묶음 기원",
+      "summary": "다양한 5성 캐릭터들을 선택하여 기원할 수 있는 특별 묶음 기원입니다.",
       "image": "",
       "url": ""
     }
