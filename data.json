@@ -1,9 +1,9 @@
 {
-  "last_updated_kst": "2026-12-17 18:40 KST",
+  "last_updated_kst": "2026-12-18 04:42 KST",
   "redeem_codes": [
     {
       "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20000, 영웅의 경험 x3, 얼음 서리 아이스크림, 민트 젤리",
+      "rewards": "모라 x20000, 영웅의 경험 x3, 리메커런트 아이스크림, 민트 젤리",
       "note": "이벤트",
       "added_date": "2026-12-16",
       "is_new": false
@@ -55,7 +55,7 @@
       "rewards": "보상 정보 확인",
       "note": "자동 수집",
       "added_date": "2026-12-17",
-      "is_new": true
+      "is_new": false
     },
     {
       "code": "QYJWQVRI39BE",
@@ -118,44 +118,87 @@
       "rewards": "Mora ×30000, Hero's Wit ×3, Mystic Enhancement Ore ×5",
       "note": "자동 수집",
       "added_date": "2026-12-17",
-      "is_new": true
+      "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "이미지 비교 식별 연구",
+      "title": "이미지 비교 식별 연구 이벤트",
       "date_kst": "2026-12-18 11:00 ~ 2026-12-28 04:59",
       "category": "이벤트",
-      "summary": "특제 사진기로 두 장면의 차이점을 찾아내는 틀린 그림 찾기 이벤트",
+      "summary": "특제 사진기를 활용해 두 장면의 차이점을 찾는 틀린 그림 찾기 이벤트가 시작됩니다.",
       "url": "https://www.hoyolab.com/article/47811355",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "웹이벤트 「겨울이 끝나간다」",
+      "title": "웹이벤트 겨울이 끝나간다",
       "date_kst": "2026-12-16 ~ 2026-12-29 23:59",
       "category": "이벤트",
-      "summary": "임무 완료 및 보급 티켓 추첨을 통해 원석을 획득할 수 있는 웹이벤트",
+      "summary": "임무를 완료하고 보급 티켓을 모아 원석 등 다양한 보상을 획득할 수 있는 웹이벤트입니다.",
       "url": "https://www.hoyolab.com/article/47811352",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "체스 시즌",
+      "title": "체스 시즌 개방",
       "date_kst": "2026-12-17 11:00 ~ 2027-01-26 04:59",
       "category": "이벤트",
-      "summary": "별바다 세계에서 경쟁 점수와 랭킹을 겨루는 체스 시즌 플레이 기간",
+      "summary": "별바다 세계에서 티어와 랭킹을 겨루는 체스 시즌 플레이가 시작되었습니다.",
       "url": "https://www.hoyolab.com/article/47800870",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "코스튬 선물·용맹",
-      "date_kst": "2026-12-16 ~ 2027-01-27 06:59",
+      "title": "7.3 버전 Discord Quest",
+      "date_kst": "2026-12-16 12:00 ~ 12-30 23:59",
       "category": "이벤트",
-      "summary": "별하늘 임무를 완료하여 선택형 코스튬 세트 「혹한의 질주」 획득 가능",
-      "url": "https://www.hoyolab.com/article/47800507",
+      "summary": "디스코드 퀘스트 임무를 수행하고 원석 등 기간 한정 보상을 획득할 수 있습니다.",
+      "url": "https://www.hoyolab.com/article/47832778",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-18",
+      "updated_at": "2026-12-18 04:42 KST",
+      "headline": "7.3 버전 '그녀가 사랑한 세상' 업데이트 및 신규 이벤트 안내",
+      "items": [
+        {
+          "category": "공식공지",
+          "title": "7.3 버전 업데이트 완료",
+          "summary": "7.3 버전 '그녀가 사랑한 세상'이 업데이트되었습니다. 점검 보상으로 원석 600개가 지급되었으니 우편함을 확인하세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47807626",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/0/52f31f79933970260177f5635fc45248_3955557572208259106.jpeg"
+        },
+        {
+          "category": "정보",
+          "title": "신규 마신 임무 개방",
+          "summary": "마신 임무 제7장 '무구한 여명을 향해' 및 '그녀가 사랑한 세상'이 개방되어 새로운 스토리를 즐길 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47811503",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/0/17a9372328e0cea45645862b497f2fa0_738838413788216515.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "마신 임무 완료 보상",
+          "summary": "지정된 기간 내에 신규 마신 임무를 완료하면 원석, 돌파 소재 등 추가 보상을 획득할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47788142",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/180b1c797a5fd42aa9ad7185ba1fc4bd_3931877120877743033.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "코스튬 선물 이벤트",
+          "summary": "별하늘 임무를 통해 선택형 코스튬 세트 '혹한의 질주'를 획득할 수 있는 이벤트가 진행 중입니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47800507",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/4c416d77d484ad485e799006cc82f923_776940009175900260.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "updated_at": "2026-12-17 18:40 KST",
@@ -1199,7 +1242,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-17 18:40 KST",
+    "checked_at_kst": "2026-12-18 04:42 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
