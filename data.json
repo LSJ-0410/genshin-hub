@@ -1,16 +1,16 @@
 {
-  "last_updated_kst": "2026-12-19 18:04 KST",
+  "last_updated_kst": "2026-12-19 23:57 KST",
   "redeem_codes": [
     {
       "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x3, 눈서리 아이스크림, 민트 젤리",
+      "rewards": "모라 x20000, 영웅의 경험 x3, 리메커런트 아이스크림, 민트 젤리",
       "note": "이벤트",
       "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "TSARITSASCALLTOARMS",
-      "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
+      "rewards": "원석 x40, 모라 x20000, 영웅의 경험 x3",
       "note": "이벤트",
       "added_date": "2026-12-16",
       "is_new": false
@@ -38,7 +38,7 @@
     },
     {
       "code": "GS73XIABBB",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 정제용 마법 광물 x5",
+      "rewards": "모라 x30000, 영웅의 경험 x3, 정제용 마법 광물 x5",
       "note": "이벤트",
       "added_date": "2026-12-11",
       "is_new": false
@@ -126,7 +126,7 @@
       "title": "7.3 버전 천재 칼럼 공모전",
       "date_kst": "2026-12-18 ~ 2027-01-26",
       "category": "이벤트",
-      "summary": "스테이지 후기를 작성해 원석과 찬란한 쐐기석 보상을 노려보세요.",
+      "summary": "스테이지 후기를 작성하고 원석과 찬란한 쐐기석 보상을 노려보세요.",
       "url": "https://www.hoyolab.com/article/47857299",
       "source_name": "HoYoLAB 공식"
     },
@@ -134,7 +134,7 @@
       "title": "이미지 비교 식별 연구",
       "date_kst": "2026-12-18 ~ 2026-12-28",
       "category": "이벤트",
-      "summary": "특제 사진기로 두 장면의 차이점을 찾아내는 틀린 그림 찾기 이벤트입니다.",
+      "summary": "특제 사진기를 사용해 두 장면의 차이점을 찾는 틀린 그림 찾기 이벤트입니다.",
       "url": "https://www.hoyolab.com/article/47811355",
       "source_name": "HoYoLAB 공식"
     },
@@ -142,7 +142,7 @@
       "title": "웹이벤트 겨울이 끝나간다",
       "date_kst": "2026-12-16 ~ 2026-12-29",
       "category": "이벤트",
-      "summary": "임무를 완료하고 보급 티켓을 모아 원석 등 다양한 보상을 획득하세요.",
+      "summary": "임무를 완료하고 보급 티켓을 모아 원석 등 다양한 보상을 추첨하세요.",
       "url": "https://www.hoyolab.com/article/47811352",
       "source_name": "HoYoLAB 공식"
     },
@@ -150,47 +150,39 @@
       "title": "체스 시즌 개방",
       "date_kst": "2026-12-17 ~ 2027-01-26",
       "category": "이벤트",
-      "summary": "별바다 세계에서 랭킹 점수를 획득하고 경쟁하는 체스 시즌이 진행됩니다.",
+      "summary": "별바다 세계에서 티어와 랭킹을 겨루는 경쟁 시즌이 시작되었습니다.",
       "url": "https://www.hoyolab.com/article/47800870",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "코스튬 선물·용맹",
-      "date_kst": "2026-12-16 ~ 2027-01-27",
-      "category": "이벤트",
-      "summary": "별하늘 임무를 완료하여 선택형 코스튬 세트 혹한의 질주를 획득하세요.",
-      "url": "https://www.hoyolab.com/article/47800507",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
     {
       "date": "2026-12-19",
-      "updated_at": "2026-12-19 18:04 KST",
-      "headline": "7.3 버전 '그녀가 사랑한 세상' 업데이트 및 신규 캐릭터 픽업 시작",
+      "updated_at": "2026-12-19 23:57 KST",
+      "headline": "7.3 버전 '그녀가 사랑한 세상' 업데이트 및 이벤트 안내",
       "items": [
         {
           "category": "공식공지",
           "title": "7.3 버전 업데이트 완료",
-          "summary": "7.3 버전 '그녀가 사랑한 세상'이 업데이트되었습니다. 점검 보상으로 원석 600개가 지급되니 우편함을 확인하세요.",
+          "summary": "7.3 버전 '그녀가 사랑한 세상'이 업데이트되었습니다. 점검 보상으로 원석을 수령할 수 있으니 우편함을 확인하세요.",
           "importance": "높음",
           "url": "https://www.hoyolab.com/article/47807626",
           "source_name": "HoYoLAB 공식",
           "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/0/52f31f79933970260177f5635fc45248_3955557572208259106.jpeg"
         },
         {
-          "category": "픽업",
-          "title": "신규 캐릭터 아나스타샤 & 다니카 픽업",
-          "summary": "한정 5성 캐릭터 아나스타샤와 다니카의 이벤트 기원이 시작되었습니다. 2027년 1월 5일까지 진행됩니다.",
-          "importance": "높음",
-          "url": "https://www.hoyolab.com/article/47788145",
+          "category": "이벤트",
+          "title": "코스튬 선물·용맹 이벤트",
+          "summary": "별하늘 임무를 완료하고 누적 점수를 달성하면 선택형 코스튬 세트 '혹한의 질주'를 획득할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47800507",
           "source_name": "HoYoLAB 공식",
-          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/4c416d77d484ad485e799006cc82f923_776940009175900260.jpg"
         },
         {
           "category": "이벤트",
-          "title": "Discord Quest 이벤트 진행",
-          "summary": "7.3 버전 오픈 기념 Discord Quest가 진행 중입니다. 임무를 수행하고 원석 보상을 챙기세요.",
+          "title": "Discord Quest 이벤트",
+          "summary": "7.3 버전 오픈 기념 디스코드 퀘스트가 진행 중입니다. 임무 수행 시 원석 보상을 획득할 기회가 주어집니다.",
           "importance": "보통",
           "url": "https://www.hoyolab.com/article/47832778",
           "source_name": "HoYoLAB 공식",
@@ -198,21 +190,12 @@
         },
         {
           "category": "정보",
-          "title": "월드 임무 궁정 하녀의 수양",
-          "summary": "다니카의 머리 장식을 변경할 수 있는 아이템과 레시피를 얻을 수 있는 월드 임무가 개방되었습니다.",
+          "title": "월드 임무 '궁정 하녀의 수양'",
+          "summary": "완료 시 다니카의 머리 장식 변경 아이템과 레시피를 얻을 수 있습니다. 총 6일이 소요되니 미리 시작하세요.",
           "importance": "보통",
           "url": "https://www.hoyolab.com/article/47788141",
           "source_name": "HoYoLAB 공식",
           "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/d633bfd3a940b376d53e635f30146d8a_2096807431360903432.jpg"
-        },
-        {
-          "category": "정보",
-          "title": "마신 임무 완료 보상",
-          "summary": "지정된 기간 내에 신규 마신 임무를 완료하면 원석과 캐릭터 육성 소재를 추가로 획득할 수 있습니다.",
-          "importance": "높음",
-          "url": "https://www.hoyolab.com/article/47788142",
-          "source_name": "HoYoLAB 공식",
-          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/180b1c797a5fd42aa9ad7185ba1fc4bd_3931877120877743033.jpg"
         }
       ]
     },
@@ -1302,7 +1285,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-19 18:04 KST",
+    "checked_at_kst": "2026-12-19 23:57 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
