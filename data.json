@@ -1,53 +1,46 @@
 {
-  "last_updated_kst": "2026-12-21 04:16 KST",
+  "last_updated_kst": "2026-12-21 09:22 KST",
   "redeem_codes": [
+    {
+      "code": "AMONGSNEZHNAYA",
+      "rewards": "모라 x20,000, 영웅의 경험 x3, 서리건포도 아이스크림, 민트 젤리",
+      "note": "이벤트 코드",
+      "added_date": "2026-12-16",
+      "is_new": false
+    },
+    {
+      "code": "TSARITSASCALLTOARMS",
+      "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
+      "note": "이벤트 코드",
+      "added_date": "2026-12-16",
+      "is_new": false
+    },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "실시간 활성 코드",
+      "note": "이벤트 코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "PJ2KEBRAYSRM",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "실시간 활성 코드",
+      "note": "이벤트 코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "QYJWFB784MFL",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "실시간 활성 코드",
+      "note": "이벤트 코드",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
-      "code": "QIZSPTZEZGVG",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "실시간 활성 코드",
-      "added_date": "2026-12-20",
-      "is_new": false
-    },
-    {
-      "code": "IVYY6F3FI6ZM",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "실시간 활성 코드",
-      "added_date": "2026-12-20",
-      "is_new": false
-    },
-    {
-      "code": "AMONGSNEZHNAYA",
-      "rewards": "Mora*20000;Hero's Wit*3;Rimecurrant Ice Cream;Mint Jelly",
-      "note": "자동 수집",
-      "added_date": "2026-12-16",
-      "is_new": false
-    },
-    {
-      "code": "TSARITSASCALLTOARMS",
-      "rewards": "Primogem*40;Mora*20000;Hero's Wit*3",
-      "note": "자동 수집",
-      "added_date": "2026-12-16",
+      "code": "GS73XIABBB",
+      "rewards": "모라 x30,000, 영웅의 경험 x3, 정제용 마법 광물 x5",
+      "note": "이벤트 코드",
+      "added_date": "2026-12-11",
       "is_new": false
     },
     {
@@ -62,13 +55,6 @@
       "rewards": "Mora*20000;Hero's Wit*2;Mystic Enhancement Ore*2",
       "note": "자동 수집",
       "added_date": "2026-12-05",
-      "is_new": false
-    },
-    {
-      "code": "GS73XIABBB",
-      "rewards": "Mora*30000;Hero's Wit*3;Mystic Enhancement Ore*5",
-      "note": "자동 수집",
-      "added_date": "2026-12-11",
       "is_new": false
     },
     {
@@ -133,6 +119,20 @@
       "note": "자동 수집",
       "added_date": "2026-12-17",
       "is_new": false
+    },
+    {
+      "code": "QIZSPTZEZGVG",
+      "rewards": "Primogem ×60, Adventurer's Experience ×5",
+      "note": "자동 수집",
+      "added_date": "2026-12-20",
+      "is_new": false
+    },
+    {
+      "code": "IVYY6F3FI6ZM",
+      "rewards": "Primogem ×60, Adventurer's Experience ×5",
+      "note": "자동 수집",
+      "added_date": "2026-12-20",
+      "is_new": false
     }
   ],
   "schedules": [
@@ -140,7 +140,7 @@
       "title": "7.3 버전 천재 칼럼 공모전",
       "date_kst": "2026-12-18 ~ 2027-01-26",
       "category": "이벤트",
-      "summary": "스테이지 후기를 공유하고 원석과 찬란한 쐐기석 보상을 획득하세요.",
+      "summary": "스테이지 후기를 공유하고 원석과 찬란한 쐐기석 보상 획득 기회",
       "url": "https://www.hoyolab.com/article/47857299",
       "source_name": "HoYoLAB 공식"
     },
@@ -148,15 +148,15 @@
       "title": "이미지 비교 식별 연구",
       "date_kst": "2026-12-18 ~ 2026-12-28",
       "category": "이벤트",
-      "summary": "특제 사진기로 두 장면의 차이점을 찾아내는 틀린 그림 찾기 이벤트입니다.",
+      "summary": "특제 사진기로 두 장면의 차이점을 찾아내는 틀린 그림 찾기 이벤트",
       "url": "https://www.hoyolab.com/article/47811355",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "웹이벤트 겨울이 끝나간다",
+      "title": "웹이벤트 「겨울이 끝나간다」",
       "date_kst": "2026-12-16 ~ 2026-12-29",
       "category": "이벤트",
-      "summary": "임무를 완료하고 보급 티켓을 모아 원석 추첨에 참여하세요.",
+      "summary": "임무 완료를 통해 보급 티켓을 모아 원석 등 다양한 보상 획득",
       "url": "https://www.hoyolab.com/article/47811352",
       "source_name": "HoYoLAB 공식"
     },
@@ -164,52 +164,69 @@
       "title": "체스 시즌 플레이",
       "date_kst": "2026-12-17 ~ 2027-01-26",
       "category": "이벤트",
-      "summary": "별바다 세계에서 티어와 랭킹을 겨루는 시즌제 경쟁 콘텐츠입니다.",
+      "summary": "별바다 세계에서 티어와 랭킹을 겨루는 시즌제 경쟁 콘텐츠",
       "url": "https://www.hoyolab.com/article/47800870",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "코스튬 선물·용맹",
+      "date_kst": "2026-12-16 ~ 2027-01-27",
+      "category": "이벤트",
+      "summary": "별하늘 임무를 완료하여 선택형 코스튬 세트 「혹한의 질주」 획득",
+      "url": "https://www.hoyolab.com/article/47800507",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
     {
       "date": "2026-12-21",
-      "updated_at": "2026-12-21 04:16 KST",
-      "headline": "7.3 버전 '그녀가 사랑한 세상' 업데이트 및 이벤트 진행 중",
+      "updated_at": "2026-12-21 09:22 KST",
+      "headline": "7.3 버전 「그녀가 사랑한 세상」 업데이트 및 이벤트 소식",
       "items": [
         {
           "category": "공식공지",
-          "title": "마신 임무 제7장 개방",
-          "summary": "마신 임무 제7장 '무구한 여명을 향해' 및 '그녀가 사랑한 세상'이 개방되었습니다. 기간 내 완료 시 원석과 육성 소재를 추가로 획득할 수 있습니다.",
+          "title": "7.3 버전 업데이트 완료",
+          "summary": "신규 마신 임무 제7장 및 신규 지역 콘텐츠가 포함된 7.3 버전이 업데이트되었습니다. 점검 보상으로 원석을 수령할 수 있습니다.",
           "importance": "높음",
-          "url": "https://www.hoyolab.com/article/47811503",
+          "url": "https://www.hoyolab.com/article/47807626",
           "source_name": "HoYoLAB 공식",
-          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/0/17a9372328e0cea45645862b497f2fa0_738838413788216515.jpeg"
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/0/52f31f79933970260177f5635fc45248_3955557572208259106.jpeg"
+        },
+        {
+          "category": "픽업",
+          "title": "신규 캐릭터 아나스타샤 & 다니카 픽업",
+          "summary": "7.3 버전 한정 5성 캐릭터 아나스타샤와 다니카의 이벤트 기원이 진행 중입니다. 2027년 1월 5일까지 획득 가능합니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47788145",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
         },
         {
           "category": "이벤트",
-          "title": "웹이벤트 월페이퍼 배포",
-          "summary": "웹이벤트 '겨울이 끝나간다' 관련 전용 월페이퍼가 배포되었습니다. 참여 시 원석 보상도 함께 챙기세요.",
+          "title": "Discord Quest 이벤트",
+          "summary": "7.3 버전 오픈 기념 디스코드 퀘스트가 진행 중입니다. 임무 수행을 통해 원석 등 기간 한정 보상을 획득하세요.",
           "importance": "보통",
-          "url": "https://www.hoyolab.com/article/47882741",
+          "url": "https://www.hoyolab.com/article/47832778",
           "source_name": "HoYoLAB 공식",
-          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/3ed6a626596793b32fb36570ceb5b95c_7432273084603142686.jpg"
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/16/0/9c6bbf4c07677a670e1e031995812aa3_619428655348111613.jpeg"
         },
         {
           "category": "이벤트",
-          "title": "코스튬 선물 이벤트",
-          "summary": "별하늘 임무를 완료하고 누적 점수를 쌓아 선택형 코스튬 세트 '혹한의 질주'를 획득할 수 있습니다.",
-          "importance": "높음",
-          "url": "https://www.hoyolab.com/article/47800507",
-          "source_name": "HoYoLAB 공식",
-          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/4c416d77d484ad485e799006cc82f923_776940009175900260.jpg"
-        },
-        {
-          "category": "정보",
-          "title": "월드 임무 궁정 하녀의 수양",
+          "title": "월드 임무 「궁정 하녀의 수양」",
           "summary": "완료 시 다니카의 머리 장식 변경 아이템과 레시피를 획득할 수 있습니다. 총 6일이 소요되니 미리 시작하세요.",
           "importance": "보통",
           "url": "https://www.hoyolab.com/article/47788141",
           "source_name": "HoYoLAB 공식",
           "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/10/d633bfd3a940b376d53e635f30146d8a_2096807431360903432.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "웹이벤트 전용 월페이퍼 배포",
+          "summary": "「겨울이 끝나간다」 웹이벤트 참여 시 전용 월페이퍼와 원석 보상을 획득할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47882741",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/3ed6a626596793b32fb36570ceb5b95c_7432273084603142686.jpg"
         }
       ]
     },
@@ -1385,7 +1402,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-21 04:16 KST",
+    "checked_at_kst": "2026-12-21 09:22 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1441,30 +1458,30 @@
     {
       "phase_label": "캐릭터 이벤트 기원",
       "banner_title": "극야의 첫 여명",
-      "featured_5star": "아나스타샤",
+      "featured_5star": "부활한 얼음 왕관·아나스타샤(얼음)",
       "featured_4star": [
-        "알료샤",
-        "레일라",
-        "설탕"
+        "섬광의 추적자·알료샤(번개)",
+        "저녁별의 아름다운 사색·레일라(얼음)",
+        "무해한 달콤함·설탕(바람)"
       ],
       "period_text": "2026-12-16 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "부활한 얼음 왕관, 얼음 원소의 한정 5성 캐릭터",
+      "summary": "얼음 원소의 한정 5성 캐릭터 아나스타샤 픽업",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg",
       "url": "https://www.hoyolab.com/article/47788145"
     },
     {
       "phase_label": "캐릭터 이벤트 기원-2",
       "banner_title": "별을 섬기는 자",
-      "featured_5star": "다니카",
+      "featured_5star": "여왕의 그림자·다니카(번개)",
       "featured_4star": [
-        "알료샤",
-        "레일라",
-        "설탕"
+        "섬광의 추적자·알료샤(번개)",
+        "저녁별의 아름다운 사색·레일라(얼음)",
+        "무해한 달콤함·설탕(바람)"
       ],
       "period_text": "2026-12-16 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "여왕의 그림자, 번개 원소의 한정 5성 캐릭터",
+      "summary": "번개 원소의 한정 5성 캐릭터 다니카 픽업",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/b1506297e4cde1235516a592222adfb3_7157041612086462611.jpg",
       "url": "https://www.hoyolab.com/article/47788145"
     }
