@@ -1,20 +1,6 @@
 {
-  "last_updated_kst": "2026-12-22 19:03 KST",
+  "last_updated_kst": "2026-12-23 05:49 KST",
   "redeem_codes": [
-    {
-      "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x3, 서리건포도 아이스크림, 민트 젤리",
-      "note": "이벤트",
-      "added_date": "2026-12-16",
-      "is_new": false
-    },
-    {
-      "code": "TSARITSASCALLTOARMS",
-      "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
-      "note": "이벤트",
-      "added_date": "2026-12-16",
-      "is_new": false
-    },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
@@ -37,6 +23,13 @@
       "is_new": false
     },
     {
+      "code": "QYJWQVRI39BE",
+      "rewards": "원석 x60, 모험가의 경험 x5",
+      "note": "이벤트",
+      "added_date": "2026-11-28",
+      "is_new": false
+    },
+    {
       "code": "QIZSPTZEZGVG",
       "rewards": "원석 x60, 모험가의 경험 x5",
       "note": "이벤트",
@@ -44,10 +37,17 @@
       "is_new": false
     },
     {
-      "code": "IVYY6F3FI6ZM",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "이벤트",
-      "added_date": "2026-12-20",
+      "code": "AMONGSNEZHNAYA",
+      "rewards": "Mora*20000;Hero's Wit*3;Rimecurrant Ice Cream;Mint Jelly",
+      "note": "자동 수집",
+      "added_date": "2026-12-16",
+      "is_new": false
+    },
+    {
+      "code": "TSARITSASCALLTOARMS",
+      "rewards": "Primogem*40;Mora*20000;Hero's Wit*3",
+      "note": "자동 수집",
+      "added_date": "2026-12-16",
       "is_new": false
     },
     {
@@ -69,13 +69,6 @@
       "rewards": "Mora*30000;Hero's Wit*3;Mystic Enhancement Ore*5",
       "note": "자동 수집",
       "added_date": "2026-12-11",
-      "is_new": false
-    },
-    {
-      "code": "QYJWQVRI39BE",
-      "rewards": "Primogem ×60, Adventurer's Experience ×5",
-      "note": "자동 수집",
-      "added_date": "2026-11-28",
       "is_new": false
     },
     {
@@ -133,43 +126,102 @@
       "note": "자동 수집",
       "added_date": "2026-12-17",
       "is_new": false
+    },
+    {
+      "code": "IVYY6F3FI6ZM",
+      "rewards": "Primogem ×60, Adventurer's Experience ×5",
+      "note": "자동 수집",
+      "added_date": "2026-12-20",
+      "is_new": false
     }
   ],
   "schedules": [
     {
       "title": "지맥 제압전 이벤트",
-      "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59",
+      "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59 KST",
       "category": "이벤트",
-      "summary": "혼돈의 지맥을 향한 도전 콘텐츠가 내일부터 시작됩니다.",
+      "summary": "혼돈의 지맥을 제압하고 보상을 획득하는 신규 콘텐츠가 오늘부터 시작됩니다.",
       "url": "https://www.hoyolab.com/article/47893012",
       "source_name": "HoYoLAB 공식"
     },
     {
       "title": "이미지 비교 식별 연구",
-      "date_kst": "2026-12-18 11:00 ~ 2026-12-28 04:59",
+      "date_kst": "2026-12-18 11:00 ~ 2026-12-28 04:59 KST",
       "category": "이벤트",
-      "summary": "특제 사진기를 활용해 두 장면의 차이점을 찾는 틀린 그림 찾기 이벤트입니다.",
+      "summary": "특제 사진기를 사용하여 두 장면의 차이점을 찾아내는 틀린 그림 찾기 이벤트입니다.",
       "url": "https://www.hoyolab.com/article/47811355",
       "source_name": "HoYoLAB 공식"
     },
     {
       "title": "웹이벤트 겨울이 끝나간다",
-      "date_kst": "2026-12-16 ~ 2026-12-29 23:59",
+      "date_kst": "2026-12-16 ~ 2026-12-29 23:59 KST",
       "category": "이벤트",
-      "summary": "임무 완료를 통해 보급 티켓을 획득하고 원석 보상을 노릴 수 있습니다.",
+      "summary": "임무를 완료하고 보급 티켓을 모아 원석 등 다양한 보상을 추첨할 수 있습니다.",
       "url": "https://www.hoyolab.com/article/47811352",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "코스튬 선물·용맹",
-      "date_kst": "2026-12-16 ~ 2027-01-27 06:59",
+      "title": "7.3 버전 Discord Quest",
+      "date_kst": "2026-12-16 12:00 ~ 12-30 23:59 KST",
       "category": "이벤트",
-      "summary": "별하늘 임무를 완료하여 선택형 코스튬 세트 혹한의 질주를 획득하세요.",
-      "url": "https://www.hoyolab.com/article/47800507",
+      "summary": "디스코드에서 임무를 수행하고 원석 등 기간 한정 보상을 획득하세요.",
+      "url": "https://www.hoyolab.com/article/47832778",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-23",
+      "updated_at": "2026-12-23 05:49 KST",
+      "headline": "7.3 버전 신규 콘텐츠 및 이벤트 진행 안내",
+      "items": [
+        {
+          "category": "이벤트",
+          "title": "지맥 제압전 오늘 개방",
+          "summary": "오늘 오전 11시부터 '지맥 제압전' 이벤트가 시작됩니다. 모험 등급 20 이상 참여 가능하며 혼돈의 지맥을 도전하세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47893012",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/b5efc6356d48552f1aef2b2e861118ef_7747627242918850637.jpg"
+        },
+        {
+          "category": "픽업",
+          "title": "아나스타샤 & 다니카 픽업 진행 중",
+          "summary": "7.3 버전 한정 캐릭터 아나스타샤와 다니카의 기원이 진행 중입니다. 2027년 1월 5일까지 획득 가능합니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47788145",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "틀린 그림 찾기 이벤트 진행 중",
+          "summary": "이미지 비교 식별 연구 이벤트가 12월 28일까지 진행됩니다. 스테이지를 관찰하고 차이점을 찾아 보상을 챙기세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47811355",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/14/1e591014b5d7142edfc31a6fa30806b9_7086929727797623577.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "웹이벤트 보상 수령 기한 확인",
+          "summary": "웹이벤트 '겨울이 끝나간다'가 12월 29일까지 진행됩니다. 종료 후에는 보상 수령이 불가하니 미리 확인하세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47811352",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/0/7ea35d5de5554343cf83b8bcc2245dba_5363625073391714946.jpeg"
+        },
+        {
+          "category": "이슈",
+          "title": "7.3 버전 1부 피날레 호평",
+          "summary": "7.3 버전 마신 임무가 6년의 여정을 완벽하게 마무리했다는 평가를 받으며 유저들에게 큰 감동을 주고 있습니다.",
+          "importance": "보통",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1oV0RVUVVVbGRoZF84QllXSHFMZXQ1MEtQcTg2Zm1Db19rdHJvV0JBdEx4Z2FJS1dXUmNZbkxsR3NVdUV2NVlleG52eEEwYk9Zb2xqOERSSDg5dS1BdGxoSUQ1WUhqcEIzUDREVw?oc=5",
+          "source_name": "게임플",
+          "image": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "updated_at": "2026-12-22 19:03 KST",
@@ -1428,7 +1480,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-22 19:03 KST",
+    "checked_at_kst": "2026-12-23 05:49 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1492,7 +1544,7 @@
       ],
       "period_text": "2026-12-16 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "얼음 원소의 한정 5성 캐릭터 아나스타샤 확률 UP",
+      "summary": "얼음 원소의 한정 5성 캐릭터로, 강력한 얼음 왕관의 힘을 사용합니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/905f5d548a17917aa6210de6439bfbd4_1730300950547090732.jpg",
       "url": "https://www.hoyolab.com/article/47788145"
     },
@@ -1507,7 +1559,7 @@
       ],
       "period_text": "2026-12-16 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "번개 원소의 한정 5성 캐릭터 다니카 확률 UP",
+      "summary": "번개 원소의 한정 5성 캐릭터로, 여왕의 그림자로서 강력한 공격을 선보입니다.",
       "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/b1506297e4cde1235516a592222adfb3_7157041612086462611.jpg",
       "url": "https://www.hoyolab.com/article/47788145"
     }
