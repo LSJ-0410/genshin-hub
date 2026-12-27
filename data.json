@@ -1,120 +1,172 @@
 {
-  "last_updated_kst": "2026-12-27 19:08 KST",
+  "last_updated_kst": "2026-12-28 04:40 KST",
   "redeem_codes": [
     {
       "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x3, 라임커런트 아이스크림 x1, 민트 젤리 x1",
-      "note": "활성 리딤코드",
+      "rewards": "모라 x20,000, 영웅의 경험 x3, 서리건조 아이스크림 x1, 민트 젤리 x1",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "TSARITSASCALLTOARMS",
       "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "ULBBS93Q1I7R",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 볶은 생선 국수 x5, 절운고추 치킨 x5",
-      "note": "활성 리딤코드",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 볶음 쌀국수 x5, 절운고추 치킨 x5",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-17",
       "is_new": false
     },
     {
       "code": "IVYY41SS212I",
       "rewards": "보상 없음",
-      "note": "활성 리딤코드",
+      "note": "빈 보상 코드",
       "added_date": "2026-12-25",
       "is_new": false
     },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "PJ2KEBRAYSRM",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "ANASTASYA",
       "rewards": "모라 x20,000, 영웅의 경험 x2, 정제용 마법 광물 x2",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "QYJWFB784MFL",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-11-28",
       "is_new": false
     },
     {
       "code": "GS73XIABBB",
       "rewards": "모라 x30,000, 영웅의 경험 x3, 정제용 마법 광물 x5",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-11",
       "is_new": false
     },
     {
       "code": "GS73XOQOTQ",
       "rewards": "모라 x30,000, 영웅의 경험 x3, 정제용 마법 광물 x5",
-      "note": "활성 리딤코드",
+      "note": "리딤코드 보상",
       "added_date": "2026-12-10",
       "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "「따뜻한 겨울의 놀이공원」 임무 개방",
-      "date_kst": "2026-12-28 13:00 ~ 2027-01-15 04:59 KST",
+      "title": "「따뜻한 겨울의 놀이공원」 이벤트 개방",
+      "date_kst": "2026-12-28 13:00 ~ 2027-01-15 04:59",
       "category": "이벤트",
-      "summary": "임무를 완료하고 여행 소감을 모아 구현의 수정, 영롱한 결정, 동작, 표정 등의 보상을 획득하세요.",
+      "summary": "임무를 완료하고 여행 소감을 모아 구현의 수정 및 다양한 보상을 획득하세요.",
       "url": "https://www.hoyolab.com/article/47959592",
       "source_name": "HoYoLAB 공식"
     },
     {
       "title": "「지맥 제압전」 이벤트",
-      "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59 KST",
+      "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59",
       "category": "이벤트",
-      "summary": "혼돈의 지맥을 향한 도전 콘텐츠가 진행 중입니다. 혼란 폭주 기간은 2027년 1월 2일까지 이어집니다.",
+      "summary": "혼돈의 지맥을 향한 도전 콘텐츠로 다양한 보상을 획득할 수 있습니다.",
       "url": "https://www.hoyolab.com/article/47893012",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「체스 시즌」 플레이 기간 개방",
-      "date_kst": "2026-12-17 11:00 ~ 2027-01-26 04:59 KST",
+      "title": "웹이벤트 「겨울이 끝나간다」",
+      "date_kst": "~ 2026-12-29 23:59:59 KST",
       "category": "이벤트",
-      "summary": "별바다 세계 내 티어와 랭킹이 존재하는 별세계를 플레이하여 경쟁 점수와 랭킹 점수를 획득할 수 있습니다.",
-      "url": "https://www.hoyolab.com/article/47800870",
+      "summary": "전투 준비 및 임무를 완료해 보급 티켓을 모으고 원석과 추첨 보상을 획득하세요.",
+      "url": "https://www.hoyolab.com/article/47811352",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「코스튬 선물·용맹」 이벤트",
-      "date_kst": "7.3 버전 업데이트 후 ~ 2027-01-27 06:59 KST",
+      "title": "원신 7.3 버전 Discord Quest",
+      "date_kst": "~ 2026-12-30 23:59 KST",
       "category": "이벤트",
-      "summary": "별하늘 임무를 완료해 견문을 모으면 선택형 코스튬 세트 「혹한의 질주」와 구현의 수정을 획득할 수 있습니다.",
-      "url": "https://www.hoyolab.com/article/47800507",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "〈원신〉 7.3 버전 Discord Quest",
-      "date_kst": "2026-12-16 12:00 ~ 2026-12-30 23:59 (UTC+8)",
-      "category": "이벤트",
-      "summary": "디스코드 퀘스트 이벤트에 참여하여 임무를 수행하면 원석 등 기간 한정 보상을 획득할 수 있습니다.",
+      "summary": "디스코드 퀘스트 이벤트에 참여해 원석 등 기간 한정 보상을 획득하세요.",
       "url": "https://www.hoyolab.com/article/47832778",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「체스 시즌」 플레이 기간 개방",
+      "date_kst": "2026-12-17 11:00 ~ 2027-01-26 04:59",
+      "category": "이벤트",
+      "summary": "별세계 스테이지를 플레이하고 경쟁 점수와 랭킹 점수를 획득하는 체스 시즌이 진행 중입니다.",
+      "url": "https://www.hoyolab.com/article/47800870",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-28",
+      "updated_at": "2026-12-28 04:40 KST",
+      "headline": "7.3 버전 「그녀가 사랑한 세상」 신규 이벤트와 아나스타샤·다니카 픽업 진행 중",
+      "items": [
+        {
+          "category": "이벤트",
+          "title": "「따뜻한 겨울의 놀이공원」 이벤트 오늘(28일) 오후 1시 개방",
+          "summary": "오늘 오후 1시부터 새로운 겨울 테마 이벤트가 시작됩니다. 임무를 통해 여행 소감을 모으면 구현의 수정 등 풍성한 보상을 받을 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47959592",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/25/3733458de61d7adebc40d72f94ce0c59_8997335232985941239.jpg"
+        },
+        {
+          "category": "픽업",
+          "title": "7.3 버전 아나스타샤 및 다니카 캐릭터 이벤트 기원 진행 중",
+          "summary": "현재 5성 캐릭터 아나스타샤와 다니카가 각각 1, 2기원으로 동시 픽업 진행 중입니다. 4성 알료샤, 레이라, 설탕이 함께 등장합니다.",
+          "importance": "높음",
+          "url": "",
+          "source_name": "실시간 기원 캘린더",
+          "image": ""
+        },
+        {
+          "category": "이벤트",
+          "title": "웹이벤트 「겨울이 끝나간다」 종료 임박",
+          "summary": "내일(29일)까지 진행되는 웹이벤트입니다. 전투 준비 및 임무를 완수하고 보급 티켓을 통해 남은 원석 보상을 꼭 수령하세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47811352",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/0/7ea35d5de5554343cf83b8bcc2245dba_5363625073391714946.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "Discord Quest 이벤트 마감 임박",
+          "summary": "12월 30일까지 진행되는 디스코드 퀘스트를 통해 원석 보상을 챙길 수 있는 기한이 얼마 남지 않았습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47832778",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/16/0/9c6bbf4c07677a670e1e031995812aa3_619428655348111613.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「지맥 제압전」 혼란 폭주 기간 진행 중",
+          "summary": "모험 등급 20 이상 참여 가능한 지맥 제압전 이벤트가 진행 중이며, 내년 1월 2일까지 혼란 폭주 기간이 적용됩니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47893012",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/b5efc6356d48552f1aef2b2e861118ef_7747627242918850637.jpg"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "updated_at": "2026-12-27 19:08 KST",
@@ -1651,7 +1703,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-27 19:08 KST",
+    "checked_at_kst": "2026-12-28 04:40 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1715,7 +1767,7 @@
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "7.3 버전 신규 5성 캐릭터 아나스타샤 픽업 기원",
+      "summary": "7.3 버전 신규 5성 얼음 원소 캐릭터 아나스타샤 픽업",
       "image": "",
       "url": ""
     },
@@ -1730,7 +1782,7 @@
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "7.3 버전 신규 5성 캐릭터 다니카 픽업 기원",
+      "summary": "7.3 버전 신규 5성 궁정 하녀장 다니카 픽업",
       "image": "",
       "url": ""
     }
