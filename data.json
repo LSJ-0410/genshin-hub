@@ -1,80 +1,59 @@
 {
-  "last_updated_kst": "2026-12-29 19:48 KST",
+  "last_updated_kst": "2026-12-30 06:48 KST",
   "redeem_codes": [
     {
       "code": "HAPPYNEWYEAR",
-      "rewards": "모라 x20,000, 영구동토의 은혜 x1, 영웅의 경험 x3, 아침의 질서 x1, 서리 수프 x1, 무지개 아리아 x1, 기력 회복 식사 x1",
-      "note": "신년 기념 리딤코드",
+      "rewards": "모라 x20000, 영원의 겨울 은혜 x1, 영웅의 경험 x3, 아침의 질서 x1, 서리 수프 x1, 무지갯빛 아리아 x1, 기력 회복 요리 x1",
+      "note": "새해 기념 특별 리딤코드",
       "added_date": "2026-12-28",
       "is_new": false
     },
     {
-      "code": "TSARITSA",
-      "rewards": "원석 x30, 모라 x20,000, 영웅의 경험 x2",
-      "note": "얼음 여왕 테마 리딤코드",
-      "added_date": "2026-12-29",
+      "code": "TSARITSASCALLTOARMS",
+      "rewards": "원석 x40, 모라 x20000, 영웅의 경험 x3",
+      "note": "여왕의 소환 리딤코드",
+      "added_date": "2026-12-16",
       "is_new": false
     },
     {
-      "code": "TSARITSASCALLTOARMS",
-      "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
-      "note": "여왕의 소집 테마 리딤코드",
-      "added_date": "2026-12-16",
+      "code": "TSARITSA",
+      "rewards": "원석 x30, 모라 x20000, 영웅의 경험 x2",
+      "note": "7.3 버전 기념 리딤코드",
+      "added_date": "2026-12-29",
       "is_new": false
     },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 이벤트 원석 코드",
+      "note": "원석 지급 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
-      "code": "PJ2KEBRAYSRM",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 이벤트 원석 코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
-      "code": "QYJWFB784MFL",
-      "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "버전 이벤트 원석 코드",
-      "added_date": "2026-11-28",
-      "is_new": false
-    },
-    {
       "code": "ANASTASYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x2, 마법 광물 x2",
-      "note": "아나스타샤 캐릭터 기념 코드",
+      "rewards": "모라 x20000, 영웅의 경험 x2, 정제용 마법 광석 x2",
+      "note": "아나스타샤 특별 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x3, 서리건포도 아이스크림, 민트 젤리",
-      "note": "스네즈나야 테마 코드",
+      "rewards": "모라 x20000, 영웅의 경험 x3, 서리열매 아이스크림 x1, 민트 젤리 x1",
+      "note": "스네즈나야 기념 리딤코드",
       "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "GS73XIABBB",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 마법 광물 x5",
-      "note": "7.3 버전 기념 육성 재료 코드",
+      "rewards": "모라 x30000, 영웅의 경험 x3, 정제용 마법 광석 x5",
+      "note": "7.3 방송/업데이트 리딤코드",
       "added_date": "2026-12-11",
       "is_new": false
     },
     {
-      "code": "GS73XOQOTQ",
-      "rewards": "모라 x30,000, 영웅의 경험 x3, 마법 광물 x5",
-      "note": "7.3 버전 기념 육성 재료 코드",
-      "added_date": "2026-12-10",
-      "is_new": false
-    },
-    {
       "code": "ULBBS93Q1I7R",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 일류 정제용 광물 x5, 볶음 생선 국수 x5, 절운고추닭 x5",
-      "note": "성장 및 음식 재료 지원 코드",
+      "rewards": "모라 x10000, 모험가의 경험 x10, 마반용 광석 x5, 어향국수 x5, 절운고추 치킨 x5",
+      "note": "육성 재료 및 음식 지급 리딤코드",
       "added_date": "2026-12-17",
       "is_new": false
     },
@@ -84,30 +63,29 @@
       "note": "자동 수집",
       "added_date": "2026-12-25",
       "is_new": false
+    },
+    {
+      "code": "GS73XOQOTQ",
+      "rewards": "Mora ×30000, Hero's Wit ×3, Mystic Enhancement Ore ×5",
+      "note": "자동 수집",
+      "added_date": "2026-12-10",
+      "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "웹이벤트 「겨울이 끝나간다」 종료 임박",
-      "date_kst": "2026-12-16 ~ 2026-12-29 23:59 KST",
+      "title": "「바람의 노래와 꽃의 이름」 이벤트",
+      "date_kst": "7.3 버전 기간 중",
       "category": "이벤트",
-      "summary": "오늘 자정 종료되므로 미수령한 원석 및 보급 티켓 보상을 반드시 확인하세요.",
-      "url": "https://www.hoyolab.com/article/47811352",
+      "summary": "참여 시 이벤트 전용 4성 무기 「양손검·라이언의 열정」 및 원석 획득 가능",
+      "url": "https://www.hoyolab.com/article/47979385",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "7.3 버전 Discord Quest 종료 예정",
-      "date_kst": "2026-12-16 13:00 ~ 2026-12-31 00:59 KST",
-      "category": "이벤트",
-      "summary": "디스코드 퀘스트를 달성하여 기간 한정 원석 보상을 획득할 수 있습니다.",
-      "url": "https://www.hoyolab.com/article/47832778",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「따뜻한 겨울의 놀이공원」 임무 및 이벤트",
+      "title": "「따뜻한 겨울의 놀이공원」 한정 이벤트",
       "date_kst": "2026-12-28 13:00 ~ 2027-01-15 04:59 KST",
       "category": "이벤트",
-      "summary": "별바다 세계 관련 임무를 완료하고 구현의 수정, 한정 동작 및 표정을 획득하세요.",
+      "summary": "임무 완료 시 구현의 수정, 영롱한 결정, 캐릭터 동작 및 표정 보상 획득",
       "url": "https://www.hoyolab.com/article/47959592",
       "source_name": "HoYoLAB 공식"
     },
@@ -115,20 +93,89 @@
       "title": "「지맥 제압전」 이벤트",
       "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59 KST",
       "category": "이벤트",
-      "summary": "혼돈의 지맥 도전을 통해 원석과 각종 육성 재료 보상을 획득할 수 있습니다.",
+      "summary": "혼돈의 지맥에 도전하여 원석 및 전투 육성 재료 획득",
       "url": "https://www.hoyolab.com/article/47893012",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "7.3 전반 픽업 기원 종료 예정",
-      "date_kst": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
-      "category": "픽업",
-      "summary": "신규 5성 캐릭터 아나스타샤 및 다니카의 전반 픽업이 진행 중입니다.",
-      "url": "",
-      "source_name": "실시간 기원 캘린더"
+      "title": "「체스 시즌」 플레이 기간",
+      "date_kst": "2026-12-17 11:00 ~ 2027-01-26 04:59 KST",
+      "category": "이벤트",
+      "summary": "별세계 플레이를 통해 경쟁 및 랭킹 점수를 획득하는 시즌제 콘텐츠",
+      "url": "https://www.hoyolab.com/article/47800870",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
+      "title": "「코스튬 선물·용맹」 이벤트",
+      "date_kst": "7.3 버전 업데이트 후 ~ 2027-01-27 06:59 KST",
+      "category": "이벤트",
+      "summary": "별하늘 견문 누적 시 선택형 코스튬 세트 「혹한의 질주」 증정",
+      "url": "https://www.hoyolab.com/article/47800507",
+      "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2026-12-30",
+      "updated_at": "2026-12-30 06:48 KST",
+      "headline": "원신 7.3 버전 「그녀가 사랑한 세상」 개방! 5성 아나스타샤·다니카 등장 및 겨울 이벤트 풍성",
+      "items": [
+        {
+          "category": "공식공지",
+          "title": "원신 7.3 버전 업데이트… 5성 아나스타샤·다니카 합류",
+          "summary": "신규 5성 얼음 캐릭터 아나스타샤와 궁정 하녀장 다니카가 픽업 기원에 등장했습니다. 마신 임무 제7장 및 스네즈나야 관련 신규 스토리도 함께 개방되었습니다.",
+          "importance": "높음",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hNW5wWHUwUjJ2cUZXVVZTZlFvVU1wZlM0X0J2WU5WcEVtOGFVek5YdUJKSEI1MHNxbkliTVhfenZxM0xqdWZkaUxMdk5Ga1RNWFlaYXBNNE8tX2tDNzFTeWRDQ0tKcktvaXcxag?oc=5",
+          "source_name": "뉴스탭",
+          "image": ""
+        },
+        {
+          "category": "이슈",
+          "title": "애니메이션 컷신 「모조된 일각수」 공개",
+          "summary": "일각수 퇴치 후 전장의 수계 균열이 닫히는 서사를 담은 스폐셜 컷신이 공개되었습니다. 천리의 징벌과 황금의 선물에 얽힌 스토리를 확인해 보세요.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47982213",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/248e3c97a5eab46c32c4d365524e3c5e_1873994118039631989.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「바람의 노래와 꽃의 이름」 이벤트 시작",
+          "summary": "극·하늘 열차, 진·마녀 사냥꾼 등 3종 미니게임에 도전할 수 있습니다. 참여 시 이벤트 한정 양손검 무기 「라이언의 열정」을 획득할 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47979385",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/25/fda124650cf8d17742cb776598ec3b16_8005040335494294246.jpg"
+        },
+        {
+          "category": "이슈",
+          "title": "아나스타샤 애니메이션 MV 《And the Snow Falls》 발매",
+          "summary": "HOYO-MiX가 제작하고 가수 polnalyubvi가 가창에 참여한 아나스타샤의 스페셜 EP 애니메이션 뮤직비디오가 공식 공개되었습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47979384",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/fb4c2fc8a5540792d8b9060614dc308b_5966150967607977203.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「따뜻한 겨울의 놀이공원」 한정 선물 개방",
+          "summary": "별바다 세계 임무를 수행하여 '여행 소감'을 수집하면 구현의 수정, 결정, 한정 동작 및 표정을 보상으로 획득할 수 있습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47959592",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/25/3733458de61d7adebc40d72f94ce0c59_8997335232985941239.jpg"
+        },
+        {
+          "category": "이벤트",
+          "title": "7.3 버전 천재 칼럼 스테이지 후기 공모전 개최",
+          "summary": "별세계 스테이지 플레이 경험과 후기를 게시하면 추첨을 통해 원석과 찬란한 쐐기석을 증정하는 공모전 이벤트가 진행 중입니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/47857299",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/f353e17ef6de39216c47d4498fb6e7ab_3837756130958156829.png"
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "updated_at": "2026-12-29 19:48 KST",
@@ -1769,7 +1816,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-29 19:48 KST",
+    "checked_at_kst": "2026-12-30 06:48 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1779,12 +1826,12 @@
       {
         "name": "2-1. 리딤코드 소스1 (HoyoCodes)",
         "status": "OK",
-        "detail": "11개 수집 완료"
+        "detail": "9개 수집 완료"
       },
       {
         "name": "2-2. 리딤코드 소스2 (Ennead)",
         "status": "OK",
-        "detail": "신규 1개 추가 병합 (누적 12개)"
+        "detail": "신규 1개 추가 병합 (누적 10개)"
       },
       {
         "name": "2-3. 픽업 기원 캘린더 (Ennead)",
@@ -1804,56 +1851,66 @@
       {
         "name": "3. AI 모델 자동 탐색",
         "status": "OK",
-        "detail": "후보 27개 (우선: gemini-3.5-flash-lite, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash)"
+        "detail": "후보 27개 (우선: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite)"
       },
       {
-        "name": "4. 모델 스킵 (gemini-3.5-flash-lite)",
+        "name": "4. 모델 스킵 (gemini-3.8-flash)",
         "status": "WARN",
-        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
+        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
       },
       {
-        "name": "4. Gemini AI 분석 (gemini-3.8-flash)",
+        "name": "4. 모델 스킵 (gemini-3.7-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
+      },
+      {
+        "name": "4. 모델 스킵 (gemini-3.6-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
+      },
+      {
+        "name": "4. Gemini AI 분석 (gemini-3.5-flash)",
         "status": "OK",
         "detail": "실시간피드 요약 모드 성공"
       },
       {
         "name": "5. 데이터 저장",
         "status": "OK",
-        "detail": "모델: gemini-3.8-flash / 픽업 배너 2개(고유 이미지 0장), 리딤코드 12개 저장"
+        "detail": "모델: gemini-3.5-flash / 픽업 배너 2개(고유 이미지 0장), 리딤코드 10개 저장"
       }
     ],
     "error_guide": ""
   },
-  "active_model": "gemini-3.8-flash",
+  "active_model": "gemini-3.5-flash",
   "cafe_club_id": "29893655",
   "pickup_banners": [
     {
       "phase_label": "캐릭터 이벤트 기원",
-      "banner_title": "Character Event Wish",
+      "banner_title": "얼음 궁전의 기적",
       "featured_5star": "아나스타샤",
       "featured_4star": [
         "알료샤",
-        "레일라",
+        "레이라",
         "설탕"
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "7.3 버전 전반 신규 5성 얼음 원소 캐릭터 아나스타샤 픽업 기원",
+      "summary": "신규 5성 얼음 원소 캐릭터 아나스타샤 픽업 기원입니다.",
       "image": "",
       "url": ""
     },
     {
       "phase_label": "캐릭터 이벤트 기원-2",
-      "banner_title": "Character Event Wish 2",
+      "banner_title": "궁전 하녀장의 정돈",
       "featured_5star": "다니카",
       "featured_4star": [
         "알료샤",
-        "레일라",
+        "레이라",
         "설탕"
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "7.3 버전 전반 신규 5성 캐릭터 다니카 픽업 기원",
+      "summary": "신규 5성 캐릭터 다니카 픽업 기원입니다.",
       "image": "",
       "url": ""
     }
