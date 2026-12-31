@@ -1,77 +1,70 @@
 {
-  "last_updated_kst": "2026-12-31 19:40 KST",
+  "last_updated_kst": "2027-01-01 06:21 KST",
   "redeem_codes": [
     {
       "code": "HAPPYNEWYEAR",
-      "rewards": "모라 x20,000, 영원한 겨울의 은혜 x1, 영웅의 경험 x3, 여명의 훈장 x1, 서리 수프 x1, 무지개빛 아리아 x1, 에너지 보충식 x1",
-      "note": "새해 기념 특별 리딤코드",
+      "rewards": "모라 x20,000, 영원의 서약의 은혜 x1, 영웅의 경험 x3, 아침의 의식 x1, 서리 수프 x1, 무지개빛 아리아 x1, 에너지 충전 식사 x1",
+      "note": "신년 기념 특별 리딤코드",
       "added_date": "2026-12-28",
       "is_new": false
     },
     {
       "code": "TSARITSA",
       "rewards": "원석 x30, 모라 x20,000, 영웅의 경험 x2",
-      "note": "7.3 버전 기념 리딤코드",
+      "note": "신규 활성 리딤코드",
       "added_date": "2026-12-29",
-      "is_new": false
-    },
-    {
-      "code": "AMONGSNEZHNAYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x3, 서리까치밥나무 열매 아이스크림 x1, 민트 젤리 x1",
-      "note": "스네즈나야 오픈 기념 코드",
-      "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "TSARITSASCALLTOARMS",
       "rewards": "원석 x40, 모라 x20,000, 영웅의 경험 x3",
-      "note": "원석 포함 리딤코드",
+      "note": "신규 활성 리딤코드",
       "added_date": "2026-12-16",
       "is_new": false
     },
     {
       "code": "ULBBS93Q1I7R",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 국수 볶음 x5, 절운고추 닭고기 볶음 x5",
-      "note": "육성 재화 및 요리 지급 코드",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 생선 국수 볶음 x5, 주유야채 닭고기 x5",
+      "note": "활성 리딤코드",
       "added_date": "2026-12-17",
+      "is_new": false
+    },
+    {
+      "code": "IVYY41SS212I",
+      "rewards": "보상 없음",
+      "note": "빈 보상 코드",
+      "added_date": "2026-12-25",
       "is_new": false
     },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "원석 60개 지급 코드",
+      "note": "원석 포함 활성 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "ANASTASYA",
       "rewards": "모라 x20,000, 영웅의 경험 x2, 정제용 마법 광석 x2",
-      "note": "캐릭터 출시 기념 코드",
+      "note": "아나스타샤 출시 기념 코드",
       "added_date": "2026-12-05",
-      "is_new": false
-    },
-    {
-      "code": "IVYY41SS212I",
-      "rewards": "보상 정보 확인",
-      "note": "자동 수집",
-      "added_date": "2026-12-25",
       "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "원신 2026 특별 라디오 실시간 방송",
-      "date_kst": "2026-12-31 21:00 KST",
-      "category": "방송",
-      "summary": "2026년의 마지막 날 공식 유튜브 채널에서 방송 진행, 실시간 특별 리딤코드 공개 예정",
-      "url": "https://www.hoyolab.com/article/48001692",
-      "source_name": "HoYoLAB 공식"
+      "title": "전반부 캐릭터 픽업 기원 (아나스타샤 & 다니카)",
+      "date_kst": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
+      "category": "픽업",
+      "summary": "5성 아나스타샤와 다니카, 4성 알료샤, 레일라, 설탕 확률 UP 픽업이 진행 중입니다.",
+      "url": "",
+      "source_name": "실시간 기원 캘린더"
     },
     {
-      "title": "「바람의 노래와 꽃의 이름」 메인 이벤트",
-      "date_kst": "2026-12-31 11:00 KST 시작",
+      "title": "「바람의 노래와 꽃의 이름」 이벤트",
+      "date_kst": "2026-12-31 11:00 ~",
       "category": "이벤트",
-      "summary": "나타 축제 이벤트 참여 시 한정 4성 무기 「양손검·라이언의 열정」 및 원석 획득 가능",
+      "summary": "이벤트 참여 시 한정 무기 양손검·라이언의 열정 및 원석, 지식의 왕관 등 풍성한 보상을 획득할 수 있습니다.",
       "url": "https://www.hoyolab.com/article/47991615",
       "source_name": "HoYoLAB 공식"
     },
@@ -79,28 +72,80 @@
       "title": "「지맥 제압전」 이벤트",
       "date_kst": "2026-12-23 11:00 ~ 2027-01-26 04:59 KST",
       "category": "이벤트",
-      "summary": "혼돈의 지맥 도전 콘텐츠 진행 중 (혼란 폭주 기간 ~01-02 04:59)",
+      "summary": "혼돈의 지맥을 향한 도전 콘텐츠로 혼란 폭주 기간과 함께 다양한 보상을 제공합니다.",
       "url": "https://www.hoyolab.com/article/47893012",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「따뜻한 겨울의 놀이공원」 별바다 세계 임무",
-      "date_kst": "2026-12-28 13:00 ~ 2027-01-15 04:59 KST",
+      "title": "「따뜻한 겨울의 놀이공원」 이벤트",
+      "date_kst": "2026-12-28 13:00 ~ 2027-01-15 4:59 KST",
       "category": "이벤트",
-      "summary": "임무 완료 시 구현의 수정, 영롱한 결정, 동작, 표정 보상 수령 가능",
+      "summary": "겨울 한정 임무를 완료하고 구현의 수정, 영롱한 결정, 동작, 표정 등 다양한 겨울 선물을 받아 가세요.",
       "url": "https://www.hoyolab.com/article/47959592",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "7.3 버전 제2회 캐릭터 이벤트 기원 (니콜 & 바르카)",
-      "date_kst": "2027-01-05 19:00 ~ 2027-01-26 15:59 KST",
-      "category": "픽업",
-      "summary": "5성 「니콜(불)」 및 「바르카(바람)」 픽업 오픈 예정",
-      "url": "https://www.hoyolab.com/article/48001187",
+      "title": "7.3 버전 천재 칼럼 공모전",
+      "date_kst": "2026-12-18 ~ 2027-01-26 23:59 (UTC+8)",
+      "category": "이벤트",
+      "summary": "스테이지 후기를 공유하고 분석하면 원석과 찬란한 쐐기석 획득 기회를 제공합니다.",
+      "url": "https://www.hoyolab.com/article/47857299",
       "source_name": "HoYoLAB 공식"
     }
   ],
   "briefings": [
+    {
+      "date": "2027-01-01",
+      "updated_at": "2027-01-01 06:21 KST",
+      "headline": "2027년 새해 첫날, 신년 리딤코드와 함께 7.3 버전 이벤트 및 후반부 기원 준비",
+      "items": [
+        {
+          "category": "방송",
+          "title": "원신 2026 특별 라디오 방송 및 리딤코드",
+          "summary": "2026년의 마지막 날을 기념하여 특별 라디오 방송이 진행되었습니다. 청취 이벤트와 함께 다양한 리딤코드가 공개되었으니 확인해 보세요.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/48001692",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/18/201b9f651813bb7139b1441467ae6516_1448697383631223569.png"
+        },
+        {
+          "category": "픽업",
+          "title": "7.3 버전 후반부 이벤트 기원 안내 (니콜 & 바르카)",
+          "summary": "오는 2027년 1월 5일부터 5성 한정 캐릭터 「마음의 소리·니콜(불)」과 「북풍 기사·바르카(바람)」의 이벤트 기원이 시작됩니다. 4성 프루네, 토마, 노엘이 함께 확률 UP됩니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/48001187",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/6eaba1c0d15eccf8f9f5d160c7399a8e_3366940392554000268.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「바람의 노래와 꽃의 이름」 메인 이벤트 오픈",
+          "summary": "나타 축제 초대장과 함께 시작된 대규모 이벤트로, 극·하늘 열차 등의 콘텐츠를 통해 이벤트 전용 무기 '양손검·라이언의 열정'을 획득할 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47991615",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0613d259b92d89449b874bfd9b6d8296_5243371967519922240.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "외부 프로그램 부정 사용 계정 제재 안내",
+          "summary": "운영팀은 게임의 공정성을 해치는 데이터 변조 및 불법 프로그램 사용에 대해 지속적으로 모니터링 중이며, 7.3 버전 업데이트 후 총 7,221개의 계정이 제재되었습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/48001694",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/31/9984b93841cb237ebdb01a3801a97ddf_1851211699709994493.png"
+        },
+        {
+          "category": "정보",
+          "title": "스토리 PV - 「떠올릴 수 없는 추억」 공개",
+          "summary": "제3 강림자의 마지막 유해 속에서 숨겨진 기억과 얼어붙은 미련, 그가 남긴 희망을 담은 감동적인 스토리 PV가 공개되었습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/48002343",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/31/0/f136dde9705c0f821837e749b9d8e032_2331772138014400134.jpeg"
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "updated_at": "2026-12-31 19:40 KST",
@@ -1854,7 +1899,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2026-12-31 19:40 KST",
+    "checked_at_kst": "2027-01-01 06:21 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1864,12 +1909,12 @@
       {
         "name": "2-1. 리딤코드 소스1 (HoyoCodes)",
         "status": "OK",
-        "detail": "8개 수집 완료"
+        "detail": "7개 수집 완료"
       },
       {
         "name": "2-2. 리딤코드 소스2 (Ennead)",
         "status": "OK",
-        "detail": "신규 0개 추가 병합 (누적 8개)"
+        "detail": "신규 0개 추가 병합 (누적 7개)"
       },
       {
         "name": "2-3. 픽업 기원 캘린더 (Ennead)",
@@ -1889,7 +1934,12 @@
       {
         "name": "3. AI 모델 자동 탐색",
         "status": "OK",
-        "detail": "후보 27개 (우선: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3.5-flash-lite)"
+        "detail": "후보 27개 (우선: gemini-3.5-flash, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash-lite)"
+      },
+      {
+        "name": "4. 모델 스킵 (gemini-3.5-flash)",
+        "status": "WARN",
+        "detail": "호출 실패 (RuntimeError) -> 다음 후보 전환"
       },
       {
         "name": "4. 모델 스킵 (gemini-3.8-flash)",
@@ -1907,49 +1957,49 @@
         "detail": "호출 실패 (TimeoutError) -> 다음 후보 전환"
       },
       {
-        "name": "4. Gemini AI 분석 (gemini-3.5-flash)",
+        "name": "4. Gemini AI 분석 (gemini-3.5-flash-lite)",
         "status": "OK",
         "detail": "실시간피드 요약 모드 성공"
       },
       {
         "name": "5. 데이터 저장",
         "status": "OK",
-        "detail": "모델: gemini-3.5-flash / 픽업 배너 2개(고유 이미지 2장), 리딤코드 8개 저장"
+        "detail": "모델: gemini-3.5-flash-lite / 픽업 배너 2개(고유 이미지 2장), 리딤코드 7개 저장"
       }
     ],
     "error_guide": ""
   },
-  "active_model": "gemini-3.5-flash",
+  "active_model": "gemini-3.5-flash-lite",
   "cafe_club_id": "29893655",
   "pickup_banners": [
     {
       "phase_label": "캐릭터 이벤트 기원",
-      "banner_title": "아나스타샤 픽업 기원",
+      "banner_title": "Character Event Wish",
       "featured_5star": "아나스타샤",
       "featured_4star": [
         "알료샤",
-        "레이라",
+        "레일라",
         "설탕"
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "5성 얼음 원소 한정 캐릭터 아나스타샤와 4성 캐릭터 알료샤, 레이라, 설탕 획득 확률 증가",
-      "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/6eaba1c0d15eccf8f9f5d160c7399a8e_3366940392554000268.jpeg",
+      "summary": "7.3 버전 전반부 한정 5성 캐릭터 아나스타샤 픽업 기원",
+      "image": "https://fastcdn.hoyoverse.com/static-resource-v2/2025/12/16/2d4cf4a3b6a12ee521765e413d4cb578_3503345003121309833.png",
       "url": ""
     },
     {
       "phase_label": "캐릭터 이벤트 기원-2",
-      "banner_title": "다니카 픽업 기원",
+      "banner_title": "Character Event Wish 2",
       "featured_5star": "다니카",
       "featured_4star": [
         "알료샤",
-        "레이라",
+        "레일라",
         "설탕"
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "5성 한정 캐릭터 다니카와 4성 캐릭터 알료샤, 레이라, 설탕 획득 확률 증가",
-      "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/75e3d0b5b2acee4ac663a7d295c37135_3079947583207394588.jpeg",
+      "summary": "7.3 버전 전반부 5성 캐릭터 다니카 동시 픽업 기원",
+      "image": "https://hyl-static-res-prod.hoyolab.com/upload/static-resource/2022/02/23/f5a37763f0f2080c0c43cca8638af024_5295925290813405198.webp",
       "url": ""
     }
   ]
