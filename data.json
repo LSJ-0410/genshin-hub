@@ -1,9 +1,9 @@
 {
-  "last_updated_kst": "2027-01-01 19:56 KST",
+  "last_updated_kst": "2027-01-02 06:40 KST",
   "redeem_codes": [
     {
       "code": "HAPPYNEWYEAR",
-      "rewards": "모라 x20,000, 영원의 서리 은혜 x1, 영웅의 경험 x3, 아침의 의식 x1, 혹한의 수프 x1, 무지개 빛 아리아 x1, 에너지 보충 식사 x1",
+      "rewards": "모라 x20,000, 영원의 서리의 은혜 x1, 영웅의 경험 x3, 아침의 훈령 x1, 서리 수프 x1, 무지개빛 아리아 x1, '체력 회복 식사' x1",
       "note": "신년 기념 리딤코드",
       "added_date": "2026-12-28",
       "is_new": false
@@ -24,69 +24,61 @@
     },
     {
       "code": "ULBBS93Q1I7R",
-      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광물 x5, 철판볶음 생선 국수 x5, 진주유경 닭고기 x5",
-      "note": "일반 리딤코드",
+      "rewards": "모라 x10,000, 모험가의 경험 x10, 정제용 마법 광석 x5, 볶음 생선 국수 x5, 절운고추 치킨 x5",
+      "note": "소모품 및 재화 코드",
       "added_date": "2026-12-17",
       "is_new": false
     },
     {
       "code": "IVYY41SS212I",
       "rewards": "보상 없음",
-      "note": "만료 또는 빈 코드",
+      "note": "코드 확인 필요",
       "added_date": "2026-12-25",
       "is_new": false
     },
     {
       "code": "BDDXLL2RKD9S",
       "rewards": "원석 x60, 모험가의 경험 x5",
-      "note": "이벤트 리딤코드",
+      "note": "원석 포함 핵심 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     },
     {
       "code": "ANASTASYA",
-      "rewards": "모라 x20,000, 영웅의 경험 x2, 정제용 마법 광물 x2",
-      "note": "아나스타샤 기념 리딤코드",
+      "rewards": "모라 x20,000, 영웅의 경험 x2, 정제용 마법 광석 x2",
+      "note": "캐릭터 연계 리딤코드",
       "added_date": "2026-12-05",
       "is_new": false
     }
   ],
   "schedules": [
     {
-      "title": "아나스타샤 & 다니카 픽업 종료 임박",
-      "date_kst": "2027-01-05 18:59 KST",
-      "category": "픽업",
-      "summary": "현재 진행 중인 7.3 버전 1차 캐릭터 이벤트 기원이 곧 종료됩니다.",
-      "url": "",
-      "source_name": "실시간 기원 캘린더"
-    },
-    {
-      "title": "7.3 버전 2차 이벤트 기원 오픈 예정",
-      "date_kst": "2027-01-05 19:00 KST",
-      "category": "픽업",
-      "summary": "니콜(불) 및 바르카(바람) 픽업과 4성 프루네, 토마, 노엘 확률 UP 기원이 시작됩니다.",
-      "url": "https://www.hoyolab.com/article/48001187",
-      "source_name": "HoYoLAB 공식"
-    },
-    {
-      "title": "「바람의 노래와 꽃의 이름」 이벤트 진행 중",
-      "date_kst": "2026-12-31 11:00 ~",
+      "title": "「바람의 노래와 꽃의 이름」 이벤트 오픈",
+      "date_kst": "2026-12-31 11:00 ~ 진행 중",
       "category": "이벤트",
-      "summary": "참여 시 이벤트 전용 무기 「양손검·라이언의 열정」 및 원석 보상을 획득할 수 있습니다.",
+      "summary": "나타 축제 초대장 이벤트로, 도전 목표 달성 시 양손검·라이언의 열정 및 원석 보상을 획득할 수 있습니다.",
       "url": "https://www.hoyolab.com/article/47991615",
       "source_name": "HoYoLAB 공식"
     },
     {
-      "title": "「따뜻한 겨울의 놀이공원」 임무 진행 중",
-      "date_kst": "2026/12/28 13:00 ~ 2027/01/15 4:59",
+      "title": "「따뜻한 겨울의 놀이공원」 임무 개방",
+      "date_kst": "2026-12-28 13:00 ~ 2027-01-15 04:59 KST",
       "category": "이벤트",
-      "summary": "겨울 한정 임무를 완료하고 구현의 수정, 영롱한 결정 등의 선물을 받아 가세요.",
+      "summary": "임무를 완료하고 여행 소감을 모아 구현의 수정, 영롱한 결정 등 겨울 한정 선물을 받아 가세요.",
       "url": "https://www.hoyolab.com/article/47959592",
       "source_name": "HoYoLAB 공식"
     },
     {
+      "title": "7.3 버전 제2회 이벤트 기원 예고",
+      "date_kst": "2027-01-05 19:00 ~ 2027-01-26 15:59 KST",
+      "category": "픽업",
+      "summary": "신규 5성 '마음의 소리·니콜(불)' 및 '북풍 기사·바르카(바람)' 기원이 곧 시작될 예정입니다.",
+      "url": "https://www.hoyolab.com/article/48001187",
+      "source_name": "HoYoLAB 공식"
+    },
+    {
       "title": "7.3 버전 천재 칼럼 공모전",
-      "date_kst": "2026년 12월 18일 ~ 2027년 1월 26일",
+      "date_kst": "2026-12-18 ~ 2027-01-26 23:59 (UTC+8)",
       "category": "이벤트",
       "summary": "스테이지 후기를 올리고 원석과 찬란한 쐐기석 보상을 노려보세요.",
       "url": "https://www.hoyolab.com/article/47857299",
@@ -94,6 +86,49 @@
     }
   ],
   "briefings": [
+    {
+      "date": "2027-01-02",
+      "updated_at": "2027-01-02 06:40 KST",
+      "headline": "7.3 버전 겨울 축제 이벤트 및 신규 리딤코드 러시 진행 중",
+      "items": [
+        {
+          "category": "정보",
+          "title": "원신 애니메이션 컷신 「사랑에서 태어난 존재」 공개",
+          "summary": "얼음 여왕이 강림자의 힘을 빌려 츄츄족의 저주를 풀고 희망을 남기는 감동적인 애니메이션 컷신이 공개되었습니다. 티바트 스토리의 깊이 있는 떡밥을 확인할 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/48016650",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/31/0/0f35d39fa887f4db552f932fb779ad49_8215138310663176206.jpeg"
+        },
+        {
+          "category": "이벤트",
+          "title": "「바람의 노래와 꽃의 이름」 한정 무기 이벤트 진행 중",
+          "summary": "나타 축제를 배경으로 한 다양한 콘텐츠가 열려 있습니다. 도전 목표를 달성하면 이벤트 전용 무기인 양손검·라이언의 열정과 풍성한 원석 보상을 챙길 수 있습니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/47991615",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/0613d259b92d89449b874bfd9b6d8296_5243371967519922240.jpg"
+        },
+        {
+          "category": "공식공지",
+          "title": "외부 프로그램 부정 사용 계정 제재 안내",
+          "summary": "운영팀은 공정한 게임 환경 조성을 위해 모니터링을 강화하고 있으며, 7.3 버전 업데이트 이후 규정 위반 계정 총 7,221개가 제재되었습니다.",
+          "importance": "보통",
+          "url": "https://www.hoyolab.com/article/48001694",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/31/9984b93841cb237ebdb01a3801a97ddf_1851211699709994493.png"
+        },
+        {
+          "category": "픽업",
+          "title": "7.3 버전 후반부 니콜 & 바르카 기원 안내",
+          "summary": "오는 1월 5일부터 니콜과 바르카의 확률 UP 이벤트 기원이 시작됩니다. 4성 프루네, 토마, 노엘도 함께 등장할 예정입니다.",
+          "importance": "높음",
+          "url": "https://www.hoyolab.com/article/48001187",
+          "source_name": "HoYoLAB 공식",
+          "image": "https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/6eaba1c0d15eccf8f9f5d160c7399a8e_3366940392554000268.jpeg"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "updated_at": "2027-01-01 19:56 KST",
@@ -1899,7 +1934,7 @@
   ],
   "system_status": {
     "overall": "OK",
-    "checked_at_kst": "2027-01-01 19:56 KST",
+    "checked_at_kst": "2027-01-02 06:40 KST",
     "steps": [
       {
         "name": "1. API 키 확인",
@@ -1963,7 +1998,7 @@
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "현재 진행 중인 아나스타샤 픽업 기원입니다.",
+      "summary": "한정 5성 캐릭터 아나스타샤 확률 UP 픽업 기간입니다.",
       "image": "",
       "url": ""
     },
@@ -1978,7 +2013,7 @@
       ],
       "period_text": "2026-12-16 08:00 ~ 2027-01-05 18:59 KST",
       "end_iso": "2027-01-05T18:59:00+09:00",
-      "summary": "현재 진행 중인 다니카 픽업 기원입니다.",
+      "summary": "한정 5성 캐릭터 다니카 확률 UP 픽업 기간입니다.",
       "image": "",
       "url": ""
     }
